@@ -4,7 +4,7 @@ const CFG={
   CAMPUS:16240,          // Miami Report Card, Oxford undergraduates, fall 2025
   WIN:.95,               // share of campus that must hear in one school year
   DAYS:21,               // decided by Andrew: three weeks on foot each fall, then planned weeks. Whole weeks only
-  HOUSES:[30,30,30,29,29,29,29,29], // Etheridge: eight houses, 235 students (housing page and campus worksheet)
+  HOUSES:[30,30,30,29,29,29,29,29], // Etheridge's 235 students, by floor and side; players only see floors
   REGULARS:360,          // GUESS: students who spend their days at Armstrong and live elsewhere
   TURN_MIN:7, TURN_ENERGY:5.5, FOLLOW_HOURS:48,
   REGULAR_MEETING:40, // vision plan: launch the weekly meeting at about 40 regulars
@@ -49,6 +49,7 @@ const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],DOWL=["Monday","Tuesday","
 const WEEK_NOTE=["Move-in is over and nobody has a routine yet. Doors are as open as they will ever be.","People are still looking for their group. Stay visible and stay kind.","Your last week on foot. After Sunday, you plan and your people carry it.","Labor Day week is behind you and habits are setting in.","The easy conversations are thinning out. Follow open doors into a floor.","First exams. Patience is shorter in every room.","Midterms, and fall break starts Friday. Campus empties until Monday.","Your last week on foot. After Sunday, you plan and your people carry it."];
 
 const MAJORS=["Finance","Marketing","Psychology","Nursing","Biology","Computer Science","Architecture","Teacher Education","Kinesiology","Political Science","Engineering","Undecided"];
+const FIELD=[0,0,1,1,1,2,2,3,1,3,2,-1]; // which majors are close: business, health and science, building things, people and public life
 /* Jane: fifty years in ministry at Miami (never give her age), single, on staff, from Arkansas. She teaches the player everything. */
 const JANE_LOOK=[0,7,6,0,3,1];
 const JANE_CUE={

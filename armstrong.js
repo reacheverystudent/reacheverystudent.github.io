@@ -25,6 +25,9 @@ const moved=(m,a,b)=>({g:m.g,cut:(x,y,...r)=>m.cut(x+a,y+b,...r),open:(x,y,...r)
   on(){m.g.save();m.g.translate(a*T,b*T);const p=m.block;m.block=(x,y,...r)=>p.call(m,x+a,y+b,...r);return()=>{m.block=p;m.g.restore()}}});
 const ascSign=(g,t,x,y,c='#46607e')=>label(g,t,x*T,y*T,'#fff',c);
 function ascStairs(m,x,y,w,h,flat){const g=m.g;for(let i=0;i<(flat?w:h)*16/12;i++)flat?R(g,i%2?'#cdbfae':'#e9ded0',x*T+i*12,y*T,12,h*T):R(g,i%2?'#cdbfae':'#e9ded0',x*T,y*T+i*12,w*T,Math.min(12,h*T-i*12));R(g,'#7d1626',x*T-3,y*T,4,h*T);R(g,'#7d1626',(x+w)*T-1,y*T,4,h*T);m.block(x,y,w,h)}
+/* Makes a staircase work: walk onto its open end (the bottom row, or the top row when top is set) or use it from beside it. */
+function flight(m,x,y,w,h,top,to,tx,ty,way){const g=m.g,r=top?y:y+h-1;m.block(x,r,w,1,0);m.doors.push({x,y:r,w,h:1,to,tx,ty,stair:1});m.use('stairs','Take the stairs '+way,x,y,w,h,{go:[to,tx,ty]});
+  const X=(x+w/2)*T|0,Y=(top?y+1.9:y+h-1.9)*T|0,d=way==='up'?-1:1;for(let i=0;i<6;i++)R(g,'#8e1a2b',X-i,Y+d*(6-i)-1,i*2+1,1);R(g,'#8e1a2b',X-1,way==='up'?Y-2:Y-7,3,8);label(g,'STAIRS '+way.toUpperCase(),X,top?Y+10:Y-21,'#fff','#46607e')}
 const ascDisc=(g,x,y,r,c)=>{g.fillStyle=c;for(let j=-r;j<=r;j++){const w=Math.sqrt(r*r-j*j)|0;g.fillRect(x-w,y+j,w*2,1)}};
 function ascCounter(m,x,y,w,c,t,k){F.counter(m,x,y,w,c);ascSign(m.g,t,x+w/2,y-1.4,c);if(k)m.use('food','Order at '+t.toLowerCase().replace(/(^|\s)\S/g,q=>q.toUpperCase()),x,y,w,1,{k})}
 /* Harry T. Wilks Theater, from Andrew's photos: a curved wooden stage with a white front, two stepped aisles, red seats,
@@ -104,7 +107,7 @@ function ascOne(){
   F.table(m,75,4);F.table(m,80,4);F.table(m,70,44);F.table(m,74,44);F.table(m,84,40);F.table(m,84,43);F.couch(m,61,44,3,'#8e1a2b');F.plant(m,87,36);R(g,"#8e1a2b",53*T,36*T+2,64,12);off();
   e.use('wilks','Look into Wilks Theater',36,26,4,1);e.use('survey','Survey table',46,30,2,1);e.use('cafe','Cross Cultural Cafe',61,24,2,1);
   // ---- lobby
-  m.lift(ASC_AT.lift);ascStairs(m,45,29,8,7);ascSign(g,'STAIRS',49,28);const cx=61*T,cy=43.2*T;for(const[r,c]of[[22,'#2b1a24'],[21,'#f5efe8'],[14,'#c8102e'],[11,'#e3d6c6']]){g.fillStyle=c;for(let j=-r;j<=r;j++){const w=Math.sqrt(r*r-j*j)|0;g.fillRect(cx-w,cy+j*.7,w*2,1)}}m.block(60,42,2,3);label(g,'INFORMATION',cx,cy-26,'#fff','#8e1a2b');
+  m.lift(ASC_AT.lift);ascStairs(m,45,29,8,7);flight(m,45,29,8,7,0,'asc2',49,32,'up');const cx=61*T,cy=43.2*T;for(const[r,c]of[[22,'#2b1a24'],[21,'#f5efe8'],[14,'#c8102e'],[11,'#e3d6c6']]){g.fillStyle=c;for(let j=-r;j<=r;j++){const w=Math.sqrt(r*r-j*j)|0;g.fillRect(cx-w,cy+j*.7,w*2,1)}}m.block(60,42,2,3);label(g,'INFORMATION',cx,cy-26,'#fff','#8e1a2b');
   for(let i=0;i<4;i++)R(g,i%2?'#cdbfae':'#f0e6da',42*T+i*9,39*T,9,8*T); // the wide steps down from South Hall
   for(const x of[42,48,54,60])m.pillar(x,47);
   // ---- dining hall, South Hall and the corner counter
@@ -133,7 +136,7 @@ function ascTwo(){
   F.couch(m,62,7,3,'#2f5d8a');F.couch(m,62,13,3,'#e2a32e');F.table(m,63,27);F.shelf(m,68,29,4);label(g,'BOOKS',70.5*T,28*T-6,'#fff','#6b4a2c');F.table(m,70,44);F.table(m,74,44);F.table(m,85,39);F.table(m,85,43);F.couch(m,61,44,3,'#8e1a2b');F.plant(m,66,4);label(g,'BRIDGE',55*T,17*T+2,'#fff','#46607e');off();
   // the seal, under the dome
   {const cx=41.5*T,cy=20.5*T;for(const[r,c]of[[92,'#cdbfae'],[88,'#efe4d6'],[50,'#8a4a34'],[46,'#f3ece4'],[41,'#1d2a4a'],[36,'#24355c'],[17,'#e4b84a'],[15,'#3f7fae']])ascDisc(g,cx,cy,r,c);for(let i=0;i<32;i++){const a=i*2.4,r=19+i*7%16;R(g,'#ffe9a8',cx+Math.cos(a)*r|0,cy+Math.sin(a)*r|0,1,1)}for(let i=0;i<30;i++){const a=i/30*6.283;R(g,'#a8553c',cx+Math.cos(a)*48-2|0,cy+Math.sin(a)*48-2|0,4,4)}R(g,'#b8a04a',cx-9,cy-7,8,6);R(g,'#b8a04a',cx+1,cy+1,7,6);R(g,'#f3ece4',cx-6,cy+4,6,4)}
-  label(g,'ROTUNDA',41.5*T,14.2*T,'#fff','#8e1a2b');ascSign(g,'SLANT WALK',14,13);ascStairs(m,46,34,7,6);for(const[x,y]of[[34,14],[34,26],[27,20]])m.pillar(x,y);
+  label(g,'ROTUNDA',41.5*T,14.2*T,'#fff','#8e1a2b');ascSign(g,'SLANT WALK',14,13);ascStairs(m,46,34,7,6);flight(m,46,34,7,6,1,'asc',49,37,'down');ascStairs(m,38,26,2,4);flight(m,38,26,2,4,0,'asc3',38,35,'up');for(const[x,y]of[[34,14],[34,26],[27,20]])m.pillar(x,y);
   R(g,'#8e1a2b',2*T+2,13*T,12,64);m.doors.push({x:2,y:13,w:1,h:4,to:'out',tx:37,ty:13});
   F.counter(m,11,33,4);m.use('coffee','Order coffee and rest',11,33,4,1);for(let i=0;i<4;i++){R(g,"#2b1a24",(11+i)*T+4,34*T+3,8,8);R(g,"#c8102e",(11+i)*T+5,34*T+4,6,5)}for(const y of[22,25,28,31,34,37,40])F.booth(m,4,y);F.booth(m,8,37);F.booth(m,8,40);F.booth(m,11,40);label(g,"PULLEY DINER",7*T,20.4*T);
   F.shelf(m,16,20,2);F.shelf(m,22,20,2);F.counter(m,17,25,4,'#2f7a6b');F.table(m,21,23,'#d8b27a');label(g,'EMPORIUM',20*T,18.2*T,'#fff','#2f7a6b');
@@ -150,9 +153,9 @@ function ascThree(){
   m.cut(32,11,18,26,'wood');for(let i=0;i<8;i++)m.cut(34+i,34,8,3+Math.min(i,3),'wood');m.cut(42,37,8,3,'wood');m.cut(50,34,36,6,'wood'); // Pavilion Lounge, round the rotunda and along the south windows
   m.cut(47,11,39,3,'tile');m.cut(52,16,35,17,'red');for(const x of[56,67,78])m.cut(x,14,3,2,'red'),m.cut(x,33,3,1,'red');m.cut(50,19,2,3,'red');m.cut(50,27,2,3,'red');        // the Fritz Pavilion, three halls that open into one
   m.disc(41,20,6,'void');m.done();
-  // the balcony rail round the dome, and the spiral stair
-  {const cx=41.5*T,cy=20.5*T;for(let a=0;a<400;a++){const t=a/400*6.283;R(g,'#f3ece4',cx+Math.cos(t)*104-1|0,cy+Math.sin(t)*104-1|0,4,4)}ascDisc(g,cx,cy,44,'#6b5a50');ascDisc(g,cx,cy,36,'#4a4a5c');ascDisc(g,cx,cy,12,'#8a7a40');for(let i=0;i<12;i++){const t=-2.5+i*.12;R(g,i%2?'#e9ded0':'#cdbfae',cx+Math.cos(t)*82-6|0,cy+Math.sin(t)*82-5|0,12,10)}}
-  label(g,'OVER THE ROTUNDA',41.5*T,28.4*T,'#fff','#8e1a2b');label(g,'PAVILION LOUNGE',43*T,36*T,'#fff','#6b4a2c');m.lift(ASC_AT.lift3);
+  // the balcony rail round the dome, and the stairs down to the rotunda
+  {const cx=41.5*T,cy=20.5*T;for(let a=0;a<400;a++){const t=a/400*6.283;R(g,'#f3ece4',cx+Math.cos(t)*104-1|0,cy+Math.sin(t)*104-1|0,4,4)}ascDisc(g,cx,cy,44,'#6b5a50');ascDisc(g,cx,cy,36,'#4a4a5c');ascDisc(g,cx,cy,12,'#8a7a40');}
+  label(g,'OVER THE ROTUNDA',41.5*T,28.4*T,'#fff','#8e1a2b');label(g,'PAVILION LOUNGE',43*T,36*T,'#fff','#6b4a2c');m.lift(ASC_AT.lift3);ascStairs(m,38,30,2,4);flight(m,38,30,2,4,0,'asc2',38,31,'down');
   R(g,'#6b3f22',82*T,19*T,5*T,11*T);R(g,'#8a5a34',82*T+3,19*T,5*T-3,11*T);m.block(82,19,5,11);m.use('pav','Look into the Pavilion',82,23,1,3);
   for(const x of[63,74]){R(g,'#6b3238',x*T+7,16*T,2,17*T);for(const y of[16,31]){for(let k=0;k<4;k++)R(g,k%2?'#d8cbbb':'#efe4d6',x*T+k*4,y*T-6,4,2*T+4);R(g,'#8e1a2b',x*T,(y+2)*T-5,16,3);m.block(x,y,1,2)}} // the folding walls, pushed back
   label(g,'PAVILION A',57.5*T,15*T-6,'#ffe9a8','#2b1a24');label(g,'PAVILION B',68.5*T,15*T-6,'#ffe9a8','#2b1a24');label(g,'PAVILION C',79.5*T,15*T-6,'#ffe9a8','#2b1a24');

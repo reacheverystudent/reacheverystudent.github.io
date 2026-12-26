@@ -9,7 +9,7 @@ const planRows=p=>p.R||(p.R=p.s.replace(/(\d+)([ #.a-i])/g,(_,n,c)=>c.repeat(+n)
 /* Doors on one floor: k is the door's own number, so the same student always lives behind the same door. */
 function hallDoors(h,f){const p=PLANS_H[HN[h]],c=(p.D||(p.D={}));if(c[f===1?1:2])return c[f===1?1:2];const a=[];for(let i=0;i<p.d.length;i+=3){const x=p.d[i],y=p.d[i+1];if(f===1&&x>=p.x[0]-1&&x<=p.x[0]+2&&y>=p.x[1]-1&&y<p.x[2])continue;a.push({k:i/3,x,y,s:p.d[i+2]})}if(f===1&&SUITES[HN[h]]){const o=d=>Math.abs(d.x-p.e[0])+Math.abs(d.y-p.e[1])*2,S=[];for(const d of a.filter(d=>d.s<2).sort((u,v)=>o(u)-o(v))){if(S.length<SUITES[HN[h]].length&&!S.some(q=>Math.abs(q.x-d.x)<4&&Math.abs(q.y-d.y)<6))S.push(d)}S.sort((u,v)=>u.s-v.s||u.x-v.x).forEach((d,i)=>d.su=suiteAreas(HN[h])[i])}return c[f===1?1:2]=a}
 const houseSide=d=>d.x>PLANS_H['Etheridge Hall'].w/2?1:0;
-/* A student's door. Etheridge students have a house, which is a floor and a side. */
+/* A student's door. In Etheridge, home gives the floor and the side. */
 function homeOf(s){const h=hallAt(s.area);if(h<0)return null;const f=s.home>=0?(s.home>>1)+1:s.fl,D=s.home>=0?hallDoors(h,f).filter(d=>houseSide(d)===s.home%2):hallDoors(h,f).filter(d=>d.su==null);return{h,f,d:D[s.seat%D.length]}}
 
 function hallMap(h,f){
@@ -38,13 +38,13 @@ function hallMap(h,f){
     else if(d.s===1){R(g,'#5a3422',X+1,Y-1,14,8);R(g,'#a8703f',X+3,Y,10,6);R(g,'#c28a55',X+3,Y,10,2);R(g,'#e4b84a',X+10,Y+3,2,2);R(g,mat,X+3,Y-6,10,4)}
     else{const q=d.s===2?X+9:X-1;R(g,'#5a3422',q,Y,8,16);R(g,'#a8703f',q+1,Y+2,6,12);R(g,'#c28a55',q+1,Y+2,2,12);R(g,'#e4b84a',q+3,Y+10,2,2);R(g,mat,d.s===2?X+18:X-6,Y+3,4,10)}
     if(d.su!=null){label(g,letters(AREAS[d.su][0]),X+8,d.s?Y+18:Y-19,'#fff','#46607e');m.use('dorm',AREAS[d.su][0]+' suite',d.x,d.y,1,1,{off:d.su,s:d.s,su:1});continue}
-    m.use('dorm','Knock on this door',d.x,d.y,1,1,{hall:h,f,k:d.k,s:d.s,...(h===ETH?{house:(f-1)*2+houseSide(d)}:{})})}
+    m.use('dorm','Knock on this door',d.x,d.y,1,1,{hall:h,f,k:d.k,s:d.s})}
   // elevator
   const[ex,ey]=p.e;R(g,"#2b1a24",ex*T-2,ey*T-10,36,26);R(g,"#aab3bf",ex*T,ey*T-8,15,24);R(g,"#c5ccd6",ex*T+17,ey*T-8,15,24);R(g,"#7d8896",ex*T+15,ey*T-8,2,24);R(g,"#e4b84a",ex*T+35,ey*T+2,2,3);m.use('elevator','Take the elevator',ex,ey,2,1);
   // lounges
   p.o.forEach(([x,y],i)=>{const c=(f+i)%2;F.rug(m,x,y,4,3,c?"#8e1a2b":"#2f5d8a");if(i%3<2)F.couch(m,x+(i%2),y,3,c?"#2f5d8a":"#8e1a2b");F.table(m,x+1,y+2)});
   const mid=W/2|0;m.zone('L',f===1?name.replace(/ (Hall|House|Lodge|Station)$/,'')+' lobby':'Floor '+f+' lounge',ex-5,ey,12,8);
-  if(h===ETH){m.zone('A','House '+f+'A',1,1,mid-1,H-2);m.zone('B','House '+f+'B',mid,1,W-mid-1,H-2)}else{m.zone('A',name+', floor '+f,1,1,mid-1,H-2);m.zone('B',name+', floor '+f,mid,1,W-mid-1,H-2)}
+  m.zone('A',name+', floor '+f,1,1,mid-1,H-2);m.zone('B',name+', floor '+f,mid,1,W-mid-1,H-2);
   label(g,(h===ETH?'ETHERIDGE ':'')+'FLOOR '+f,ex*T+16,ey*T-20,'#fff','#46607e');
   if(f===1){const[x,,y]=p.x;R(g,"#8e1a2b",x*T,(y-1)*T+2,32,12);R(g,"#e4b84a",x*T,(y-1)*T+2,32,1);const q=quadOf(HA[h]),b=q==='out'?null:quadPlan(q).B.find(b=>b.a===HA[h]);m.doors.push({x,y:y-1,w:2,h:1,to:q,tx:b?b.dx:12,ty:b?b.dy+2:25})}
   m.lights.push([ex*T+16,(ey+3)*T,100]);for(const[x,y]of p.o)m.lights.push([(x+2)*T,(y+1)*T,80]);
