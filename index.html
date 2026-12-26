@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="description" content="A pixel campus game. One campus, 16,240 students, and nobody who knows you yet.">
+<meta property="og:title" content="Reach Every Student"><meta property="og:description" content="A pixel campus game. One campus, 16,240 students, and nobody who knows you yet."><meta property="og:image" content="https://reacheverystudent.github.io/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6d1020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reach"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<title>Reach Every Student</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="cv" aria-label="The campus map. Tap a place to walk there, or use the arrow keys."></canvas>
+<div id="tag" hidden></div>
+<header id="hud" hidden>
+  <div id="when"><b id="date"></b><span id="clock"></span></div>
+  <div id="bars"><label><span id="enL">Energy</span><i><u id="en"></u></i></label><label id="gradeL"><span id="grL">Grades</span><i><u id="gr"></u></i></label><label>Welcome<i><u id="we"></u></i></label><label id="cashL">Budget<b id="cash"></b></label></div>
+  <div id="score"><b id="count"></b><span id="place"></span></div>
+</header>
+<div id="hint" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="stick" hidden aria-hidden="true"><b></b></div>
+<nav id="dock" hidden>
+  <button id="bPeople">People<em id="dueN" hidden></em></button><button id="bPlaces">Places</button><button id="act" class="go" hidden></button><button id="act2" hidden></button><button id="bStudy">Studies</button><button id="bSkip">Skip</button><button id="bPause">Pause</button><button id="bMenu">Menu</button>
+</nav>
+<section id="talk" hidden aria-label="Conversation"></section>
+<div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" tabindex="-1"></section></div>
+<main id="title">
+  <div class="card"><h1>Reach Every Student</h1><p>One campus, 16,240 students, and nobody who knows you yet. Raise up the people who will reach every one of them.</p><div id="titleBtns"></div><small>A fan-made game based on a campus vision plan. Not an official Miami University or Cru product. Every student in it is made up.</small></div>
+</main>
+<script src="sound.js"></script><script src="art.js"></script><script src="data.js"></script><script src="talk.js"></script><script src="conv.js"></script><script src="wbs.js"></script><script src="year.js"></script><script src="model.js"></script><script src="halls.js"></script><script src="campus.js"></script><script src="armstrong.js"></script><script src="years.js"></script><script src="game.js"></script>
+<script src="app.js"></script></body></html>
