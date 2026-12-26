@@ -7,10 +7,10 @@ const DOORSIDE=[[.5,1.3],[.5,-.2],[1.5,.7],[-.5,.7]]; // where somebody stands o
 const hallId=(h,f)=>h===ETH?'e'+f:'h'+h+'_'+f,hallNo=id=>id[0]==='e'?ETH:id[0]==='h'?+id.slice(1).split('_')[0]:-1,floorNo=id=>id[0]==='e'?+id[1]:id[0]==='h'?+id.split('_')[1]:0;
 const planRows=p=>p.R||(p.R=p.s.replace(/(\d+)([ #.a-i])/g,(_,n,c)=>c.repeat(+n)).split('/').map(r=>r.padEnd(p.w,' ')));
 /* Doors on one floor: k is the door's own number, so the same student always lives behind the same door. */
-function hallDoors(h,f){const p=PLANS_H[HN[h]],c=(p.D||(p.D={}));if(c[f===1?1:2])return c[f===1?1:2];const a=[];for(let i=0;i<p.d.length;i+=3){const x=p.d[i],y=p.d[i+1];if(f===1&&x>=p.x[0]-1&&x<=p.x[0]+2&&y>=p.x[1]-1&&y<p.x[2])continue;a.push({k:i/3,x,y,s:p.d[i+2]})}return c[f===1?1:2]=a}
+function hallDoors(h,f){const p=PLANS_H[HN[h]],c=(p.D||(p.D={}));if(c[f===1?1:2])return c[f===1?1:2];const a=[];for(let i=0;i<p.d.length;i+=3){const x=p.d[i],y=p.d[i+1];if(f===1&&x>=p.x[0]-1&&x<=p.x[0]+2&&y>=p.x[1]-1&&y<p.x[2])continue;a.push({k:i/3,x,y,s:p.d[i+2]})}if(f===1&&SUITES[HN[h]]){const o=d=>Math.abs(d.x-p.e[0])+Math.abs(d.y-p.e[1])*2,S=[];for(const d of a.filter(d=>d.s<2).sort((u,v)=>o(u)-o(v))){if(S.length<SUITES[HN[h]].length&&!S.some(q=>Math.abs(q.x-d.x)<4&&Math.abs(q.y-d.y)<6))S.push(d)}S.sort((u,v)=>u.s-v.s||u.x-v.x).forEach((d,i)=>d.su=suiteAreas(HN[h])[i])}return c[f===1?1:2]=a}
 const houseSide=d=>d.x>PLANS_H['Etheridge Hall'].w/2?1:0;
 /* A student's door. Etheridge students have a house, which is a floor and a side. */
-function homeOf(s){const h=hallAt(s.area);if(h<0)return null;const f=s.home>=0?(s.home>>1)+1:s.fl,D=s.home>=0?hallDoors(h,f).filter(d=>houseSide(d)===s.home%2):hallDoors(h,f);return{h,f,d:D[s.seat%D.length]}}
+function homeOf(s){const h=hallAt(s.area);if(h<0)return null;const f=s.home>=0?(s.home>>1)+1:s.fl,D=s.home>=0?hallDoors(h,f).filter(d=>houseSide(d)===s.home%2):hallDoors(h,f).filter(d=>d.su==null);return{h,f,d:D[s.seat%D.length]}}
 
 function hallMap(h,f){
   const name=HN[h],p=PLANS_H[name],W=p.w,H=p.h,Q=planRows(p).map(r=>r.split('')),m=new GameMap(hallId(h,f),name+', floor '+f,W,H),g=m.g,r=rng(h*13+5);
@@ -37,6 +37,7 @@ function hallMap(h,f){
     if(d.s===0)F.roomDoor(m,d.x,d.y,d.k);
     else if(d.s===1){R(g,'#5a3422',X+1,Y-1,14,8);R(g,'#a8703f',X+3,Y,10,6);R(g,'#c28a55',X+3,Y,10,2);R(g,'#e4b84a',X+10,Y+3,2,2);R(g,mat,X+3,Y-6,10,4)}
     else{const q=d.s===2?X+9:X-1;R(g,'#5a3422',q,Y,8,16);R(g,'#a8703f',q+1,Y+2,6,12);R(g,'#c28a55',q+1,Y+2,2,12);R(g,'#e4b84a',q+3,Y+10,2,2);R(g,mat,d.s===2?X+18:X-6,Y+3,4,10)}
+    if(d.su!=null){label(g,letters(AREAS[d.su][0]),X+8,d.s?Y+18:Y-19,'#fff','#46607e');m.use('dorm',AREAS[d.su][0]+' suite',d.x,d.y,1,1,{off:d.su,s:d.s,su:1});continue}
     m.use('dorm','Knock on this door',d.x,d.y,1,1,{hall:h,f,k:d.k,s:d.s,...(h===ETH?{house:(f-1)*2+houseSide(d)}:{})})}
   // elevator
   const[ex,ey]=p.e;R(g,"#2b1a24",ex*T-2,ey*T-10,36,26);R(g,"#aab3bf",ex*T,ey*T-8,15,24);R(g,"#c5ccd6",ex*T+17,ey*T-8,15,24);R(g,"#7d8896",ex*T+15,ey*T-8,2,24);R(g,"#e4b84a",ex*T+35,ey*T+2,2,3);m.use('elevator','Take the elevator',ex,ey,2,1);
@@ -52,28 +53,29 @@ function hallMap(h,f){
 const hallSpawn=(h,f)=>{const p=PLANS_H[HN[h]];return[p.e[0],p.e[1]+1]},hallFront=h=>{const p=PLANS_H[HN[h]];return[p.x[0],p.x[2]-2]};
 
 /* ---------- quads and streets ---------- */
-const Z=(...n)=>n.map(x=>areaOf(x)),HOUSE_ROW=g=>AREAS.map((a,i)=>i).filter(i=>AREAS[i][1]===g&&!/commuters/.test(AREAS[i][0]));
+const Z=(...n)=>n.map(x=>areaOf(x)),HOUSE_ROW=g=>AREAS.map((a,i)=>i).filter(i=>AREAS[i][1]===g&&!/commuters/.test(AREAS[i][0])&&!suiteHall(i));
 const QUADS={
   qA:{n:'Academic Quad',a:Z('Ogden Hall','Elliott Hall','Stoddard Hall','Bishop Hall','Wells Hall'),w:58,sub:'The oldest part of campus. Elliott and Stoddard were here before anything else.'},
   qN:{n:'North Quad',a:Z('Flower Hall','Hahne Hall','Brandon Hall','Hepburn Hall','McFarland Hall','Withrow Hall','Marcum Hall'),w:66},
-  qC:{n:'Central Quad',a:Z('Richard Hall','Scott Hall','Hamilton Hall','Minnich Hall','MacCracken Hall','Maplestreet Station'),w:66},
+  qC:{n:'Central Quad',a:Z('Richard Hall','Scott Hall','Hamilton Hall','Minnich Hall','MacCracken Hall','Maplestreet Station'),w:66,v:'goggin'},
   qS:{n:'South Quad',a:Z('Porter Hall','Dodds Hall','Tappan Hall','Anderson Hall','Morris Hall','Stanton Hall','Emerson Hall'),w:66},
-  qH:{n:'Heritage Commons',a:Z('Tallawanda Hall','Fisher Hall','Reid Hall','Blanchard House','Logan Lodge','Pines Lodge'),w:58},
+  qH:{n:'Heritage Commons',a:Z('Tallawanda Hall','Fisher Hall','Reid Hall','Blanchard House','Logan Lodge','Pines Lodge'),w:58,v:'rec'},
   qE:{n:'East Quad',a:Z('Symmes Hall','Collins Hall','Dennison Hall','McBride Hall','Dorsey Hall'),w:66},
   qW:{n:'Western Campus',a:Z('Young Hall','Havighurst Hall','McKee Hall','Hodge Hall','Clawson Hall','Hillcrest Hall','Peabody Hall'),w:66},
-  qG:{n:'Greek chapters',a:HOUSE_ROW(1),w:66,off:1},
+  qG:{n:'Fraternity houses',a:HOUSE_ROW(1),w:66,off:1},
   qM:{n:'Mile Square and apartments',a:HOUSE_ROW(2),w:66,off:1}};
-const QK=Object.keys(QUADS),quadOf=a=>QK.find(k=>QUADS[k].a.includes(a))||'out',mapName=k=>k==='out'?'Campus green':k==='field'?'Cook Field':k==='asc'?'Armstrong':QUADS[k].n;
+const QK=Object.keys(QUADS),quadOf=a=>QK.find(k=>QUADS[k].a.includes(a))||'out',mapName=k=>k==='out'?'Campus green':k==='field'?'Cook Field':k==='asc'?'Armstrong':k==='ath'?'Athletic fields':QUADS[k].n;
 /* Which way each path leads, laid out like the real campus: Central Quad across Spring Street, South Quad and Heritage beyond it,
    the Academic Quad and North Quad to the north, Cook Field, East Quad and Western to the east, uptown to the west. */
-const LINK={out:{N:'qA',W:'qS',S:'qC',E:'field'},field:{W:'out',E:'qE'},qA:{S:'out',N:'qN',W:'qM'},qN:{S:'qA',W:'qG'},qG:{E:'qN',S:'qM'},qM:{E:'qA',N:'qG'},qS:{E:'out',S:'qH'},qH:{N:'qS',E:'qC'},qC:{N:'out',W:'qH',E:'qW'},qE:{W:'field',S:'qW'},qW:{N:'qE',W:'qC'}};
-const OPP={N:'S',S:'N',E:'W',W:'E'},GATE={out:{N:[54,2],W:[2,29],S:[37,30],E:[66,28]},field:{W:[2,16],E:[54,22]}};
+const LINK={out:{N:'qA',W:'qS',S:'qC',E:'field'},field:{W:'out',E:'qE'},qA:{S:'out',N:'qN',W:'qM'},qN:{S:'qA',W:'qG',N:'ath'},ath:{S:'qN'},qG:{E:'qN',S:'qM'},qM:{E:'qA',N:'qG'},qS:{E:'out',S:'qH'},qH:{N:'qS',E:'qC'},qC:{N:'out',W:'qH',E:'qW'},qE:{W:'field',S:'qW'},qW:{N:'qE',W:'qC'}};
+const OPP={N:'S',S:'N',E:'W',W:'E'},GATE={out:{N:[54,2],W:[2,29],S:[37,30],E:[66,28]},field:{W:[2,16],E:[54,22]},ath:{S:[39,57]}};
 function quadPlan(k){const q=QUADS[k];if(q.P)return q.P;const B=[],rows=[];
   if(q.off)for(let i=0;i<q.a.length;i+=6)rows.push(q.a.slice(i,i+6));
   else{const L=q.a.slice().sort((a,b)=>AREAS[a][4]-AREAS[b][4]),per=L.length>6?3:L.length===6?3:L.length===5?3:2;while(L.length)rows.push(L.splice(0,Math.min(per,L.length-per===1?2:per)))}
   const RH=q.off?11:16,top=3;let y=top;
   for(const r of rows){if(!q.off)r.sort((a,b)=>AREAS[a][3]-AREAS[b][3]);const ws=r.map(a=>q.off?8:clampW(PLANS_H[AREAS[a][0]].w/6)),free=q.w-10-ws.reduce((a,b)=>a+b,0),gap=free/(r.length);let x=3+gap/2;
     r.forEach((a,i)=>{const w=ws[i],h=q.off?6:10,bx=Math.round(x),spine=q.w/2|0;B.push({a,x:bx,y:y+(q.off?1:1),w,h,dx:bx+(w>>1),dy:y+1+h-1});x+=w+gap});y+=RH}
+  if(q.v){const x=(q.w-18)>>1;B.push({a:-1,v:q.v,x,y:y+1,w:18,h:10,dx:x+9,dy:y+10});rows.push([]);y+=RH}
   const h=y+4,sx=1;q.P={B,w:q.w,h,rows:rows.length,RH,top,walks:rows.map((_,i)=>top+RH*i+(q.off?8:12)),gate:{N:[q.w-4,2],S:[q.w-4,h-3],W:[2,0],E:[q.w-3,0]}};
   const mid=q.P.walks[Math.floor((rows.length-1)/2)];q.P.gate.W[1]=mid+1;q.P.gate.E[1]=mid+1;return q.P}
 function clampW(v){return Math.max(9,Math.min(18,Math.round(v)))}
@@ -95,7 +97,7 @@ function quadMap(k,wk){
   if(link.S)for(let y=P.walks[P.walks.length-1];y<P.h;y++)for(let a=0;a<3;a++)add(sx+a,y);
   if(link.W)for(let x=0;x<4;x++){add(x,P.gate.W[1]);add(x,P.gate.W[1]-1)}if(link.E)for(let x=P.w-3;x<P.w;x++){add(x,P.gate.E[1]);add(x,P.gate.E[1]-1)}
   m.surf=(x,y)=>path.has(x+','+y)?'brick':'grass';brickPath(g,path);
-  for(const b of P.B)q.off?offHouse(m,b,q):hallFace(m,b);
+  for(const b of P.B)b.v?venueFace(m,b):q.off?offHouse(m,b,q):hallFace(m,b);
   const busy=new Set;for(const s in link){const G=P.gate[s],to=link[s];
     if(s==='N')addGate(m,k,s,to,[sx,0,3,1],[sx-2,2]);if(s==='S')addGate(m,k,s,to,[sx,P.h-1,3,1],[sx-2,P.h-3]);
     if(s==='W')addGate(m,k,s,to,[0,G[1]-1,1,2],[3,G[1]+2]);if(s==='E')addGate(m,k,s,to,[P.w-1,G[1]-1,1,2],[P.w-3,G[1]+2])}
