@@ -143,11 +143,11 @@ function outMap(wk,fair){
   for(let i=0;i<13;i++)if(i!==5&&i!==6&&i!==7){win(g,X+11+i*32,Y+76);win(g,X+11+i*32,Y+112)}for(let i=0;i<13;i+=2)if(i!==6){R(g,"#f3ece4",X+8+i*32,Y+30,16,16);for(let k=0;k<6;k++)R(g,"#59606e",X+8+i*32,Y+30-6+k,16,1);R(g,"#2f4a68",X+12+i*32,Y+34,8,10)}
   const dx=37.5*T;R(g,"#f6f0e8",dx-44,Y+66,88,8);pediment(g,dx,Y+42,96);columns(g,dx-42,Y+74,2,16,9*T-46);columns(g,dx+21,Y+74,2,16,9*T-46);R(g,"#f6f0e8",dx-20,Y+124,40,50);R(g,"#7d1626",dx-16,Y+128,32,46);R(g,"#2f4a68",dx-13,Y+132,11,20);R(g,"#2f4a68",dx+2,Y+132,11,20);R(g,"#e4b84a",dx-3,Y+156,2,4);R(g,"#e4b84a",dx+1,Y+156,2,4);cupola(g,dx,Y+2);
   R(g,"#d8cbbb",dx-26,12*T+2,52,5);R(g,"#bfae9b",dx-28,12*T+7,56,5);label(g,"ARMSTRONG STUDENT CENTER",dx,Y+101);m.block(24,1,26,12);m.block(36,12,3,1,0);m.doors.push({x:36,y:12,w:3,h:1,to:'asc',tx:51,ty:59});
-  // Etheridge
+  // King Library. Etheridge is in South Quad.
   X=3*T;Y=9*T;R(g,"rgba(30,30,10,.25)",X-4,24*T-6,19*T+8,8);roof(g,X,Y+6,19*T,40);brick(g,X,Y+46,19*T,15*T-46-6,"#ad463c");R(g,"#d8cbbb",X-1,24*T-12,19*T+2,8);
   for(let f=0;f<4;f++){R(g,"rgba(255,240,220,.35)",X,Y+46+f*44+40,19*T,1);for(let i=0;i<10;i++)if(!(f===3&&(i===4||i===5)))win(g,X+10+i*30,Y+56+f*44)}
   for(const i of[1,4.5,8]){R(g,"#f3ece4",X+10+i*30-4,Y+14,18,20);R(g,"#2f4a68",X+10+i*30,Y+18,10,12);for(let k=0;k<7;k++)R(g,"#747c8b",X+10+i*30-4+k,Y+14-k,18-k*2,1)}
-  const ex=12.5*T;R(g,"#f6f0e8",ex-20,24*T-58,40,8);pediment(g,ex,24*T-68,48);columns(g,ex-19,24*T-50,2,33,44);R(g,"#7d1626",ex-10,24*T-42,20,38);R(g,"#2f4a68",ex-7,24*T-38,14,16);label(g,"ETHERIDGE HALL",ex,24*T-82);m.block(3,9,19,15);m.block(12,23,1,1,0);R(g,"#d8cbbb",ex-14,24*T-6,28,8);m.doors.push({x:12,y:23,w:1,h:1,to:'e1',tx:16,ty:11});
+  const ex=12.5*T;R(g,"#f6f0e8",ex-20,24*T-58,40,8);pediment(g,ex,24*T-68,48);columns(g,ex-19,24*T-50,2,33,44);R(g,"#7d1626",ex-10,24*T-42,20,38);R(g,"#2f4a68",ex-7,24*T-38,14,16);label(g,"KING LIBRARY",ex,24*T-82);m.block(3,9,19,15);m.block(12,23,1,1,0);R(g,"#d8cbbb",ex-14,24*T-6,28,8);m.use('library','King Library',12,23,1,1);
   // staff house
   X=44*T;Y=18*T;R(g,"rgba(30,30,10,.25)",X-3,24*T-6,7*T+6,7);roof(g,X-4,Y,7*T+8,34);R(g,"#e9dcc8",X,Y+34,7*T,58);for(let j=0;j<58;j+=5)R(g,"#d3c3ab",X,Y+34+j,7*T,1);win(g,X+10,Y+48,14,16);win(g,X+7*T-26,Y+48,14,16);R(g,"#2f5d8a",X+48,Y+46,16,46);R(g,"#e4b84a",X+60,Y+68,2,3);R(g,"#a33b35",X+80,Y-10,12,20);R(g,"#6b2a28",X+79,Y-12,14,3);R(g,"#d8cbbb",X+44,Y+90,24,8);m.block(44,18,7,6);m.block(47,23,1,1,0);
   // Jane's house, "Come As You Are"

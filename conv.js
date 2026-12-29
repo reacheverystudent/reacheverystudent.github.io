@@ -1,4 +1,4 @@
-/* Conversations. Every student carries one story through the whole talk, and all four replies answer the last thing they said.
+/* Conversations. Every student carries one story through the whole talk, and every reply answers the last thing they said.
    Everything here is made up. No line comes from a real student.
 
    How to read a conversation:
@@ -6,7 +6,9 @@
      > line       how you start
      ! line       what they say if you meet again some days later
      = line       what the student says
-     then four replies:  mark reply | what they say back
+     then four replies:  mark reply | what they say back. The player sees three of them, so each one is a different way
+       to respond: ask about it (2), say something of your own (1), and one that pushes, fixes, argues or brushes it off.
+       When it is time for the gospel, the three are telling them the good news (2g) and two of the others.
    Marks: 2 hears them, 1 is kind, 0 is true but flat. A g means the reply tells the next part of the gospel
    (God's love, then sin, then Jesus, then the invitation).
    {t} is what they were just talking about, and {k} is the heart of their story. Both come from TALK_ABOUT below.
@@ -139,7 +141,7 @@ a If you'd really heard it, you'd be excited about it. | Okay, that's a little i
 p You can never hear it too much, though. | You can, actually. I promise.
 = I was so good. I led the middle schoolers. I didn't go to one party. Then my dad lost his job and my parents split up anyway.
 2 I'm sorry. You kept your side, and it fell apart. | Yeah. That's it. That's exactly it.
-1 That's a lot to have happen at once. | It was a really bad spring.
+1 I'm sorry. My family had a year like that, too. | Yeah? It was a really bad spring.
 p God must be teaching you something. | See, that's the part I got tired of.
 d My friend's parents split up, too. You get through it. | Good for your friend.
 = So you tell me. What was the point of being good?
@@ -168,7 +170,7 @@ f Go get it out tonight and read one chapter. | Maybe. Probably not, to be hones
 p It won't do you much good in a box. | Yeah, I walked into that one.
 = There's a trophy in there, and my old glasses, and the Bible. I wanted to show up here as somebody new. It's going fine. Nobody knows me at all.
 2 That last part sounded like it cost something. | It did. I didn't mean to say it like that.
-1 New is exciting for about a month. | It was three weeks, for me.
+1 I packed a box like that when I moved, too. | Did you ever open yours?
 d You'll make friends. Everybody does. | I have friends. That isn't what I said.
 f You should put the trophy up. Be yourself! | You sound like the poster in my hallway.
 = Does God know the box version or the new version? I'm sort of kidding. Sort of.
@@ -279,7 +281,7 @@ d That's a dark thought for three in the afternoon. | You started it.
 ! I told my dad about the major. He said the hat's adjustable.
 = Honestly? I think about whether I picked the wrong major. That takes up most of the space.
 2 What would it mean if you did pick wrong? | That I wasted a year. And a lot of my dad's money.
-1 What's the major? | Accounting. You can laugh.
+1 I switched majors once. It felt like failing. | Yeah. That's the feeling. Accounting, by the way.
 p God has the perfect major for you! | Is it accounting? Because I'm not feeling it.
 f You can switch. Go see your advisor. | I've seen her three times. She has a flowchart.
 = My dad drives a truck so I can be here. He tells everybody at the diner that I'm going to be an accountant. He has a hat.
@@ -482,7 +484,7 @@ p And you should be grateful. | I am. I feel sick about it. That's gratitude, ri
 ! I sat in the seat. Nobody said a word. My cousin just moved over.
 = My cousins all came here. There are nine of us. Are you with a church? I did my confirmation, and my grandma cried, and that was sort of the finish line.
 2 What did you think was past the finish line? | Nothing. That's what a finish line is.
-1 Nine cousins! Do you ever eat alone? | Never. I have to hide to eat a sandwich.
+1 I've got a big family, too. Somebody's always crying. | Ha. Yes. Usually at a baptism.
 a It's supposed to be a starting line. | You sound like Father Mike.
 p Did you mean it? | I was fourteen. I meant to get the money.
 = They all still go. Every Sunday they save me a seat, and I say I've got a lab. On a Sunday. They know there's no lab.
@@ -545,7 +547,7 @@ p Sure. You're a sinner, and you need a Savior. | Wow. You went for it.
 d Everybody has to find their own meaning. | That's what they say when they don't know, either.
 = I got As in it, too. I can name all the sacraments. My teacher asked me once if I believed it, and I said, "Is that on the test?"
 2 What would you have said if you'd told the truth? | That I was hoping somebody would talk me into it.
-1 What did your teacher do? | She laughed, and then she looked really sad.
+1 I gave answers like that in school, too. | She laughed, and then she looked really sad.
 a So it was all head and no heart. | That's kind of a cheap shot.
 f You should go back and talk to her. | She teaches in Peru now. So.
 = So, okay, you're up. No sacraments, no test. What's it for?
@@ -719,7 +721,7 @@ f You should drop a class. The deadline's soon. | I made a spreadsheet about it 
 p You'd have more peace if you put God first. | I can put him down for the spring.
 = I play the cello. It's the only hour nobody grades. I skipped it twice this week for a group project about teamwork.
 2 What happens to you in that hour? | I stop hearing the list. It's the only time.
-1 Ha. Was it at least good teamwork? | I did the whole thing by myself.
+1 I drop the good things first, too, when I'm busy. | Why do we do that? It's so dumb.
 d You've got to do what you've got to do. | Yeah. That's what I keep telling the cello.
 f You need better time management. | I have four planners.
 = If I stop moving, I remember everything I haven't done. My mom says I should rest. Rest on what? What do you guys even mean by that?
@@ -806,7 +808,7 @@ p You make time for what matters. | Wow. Okay.
 f Have you tried studying in shorter blocks? | Yes. I've tried every size of block.
 = I want to be a doctor because of my mom's nurse. She came in on her day off, just to do my mom's hair. I think about it all the time. I haven't talked to a person in four days.
 2 You came for that, and it's made you alone. | Yeah. Wow. Yeah.
-1 That nurse sounds amazing. | I don't even know her last name.
+1 A nurse like that sat with my family once. | Then you know. I don't even know her last name.
 d It'll be worth it in the end. | It's eleven years until the end.
 f You should volunteer at the hospital. | In which hour?
 = Why did she do that, though? She wasn't paid. My mom didn't even make it. What makes a person do something like that for somebody who's dying?
@@ -835,7 +837,7 @@ d Oh, nobody. I'm just being friendly. | People who are just being friendly don'
 a Does it matter? | It does to me.
 = I ask because the last people who sat there were really nice to me for a month. I said no to their retreat, and I never heard from them again.
 2 So they were counting, and you found out. | Yeah. That's it. I was a number.
-1 I'm sorry. That's not okay. | No. It wasn't.
+1 I'm sorry. I've been dropped like that, too. | Then you know. I still duck when I see them.
 a They probably just got busy. | All eleven of them?
 f You should give people another chance. | I'm giving you about three minutes.
 = So let me save us both some time. If I tell you right now that I'm never joining anything, do you still want to know my name?
@@ -888,7 +890,7 @@ f You just learn how to be tactful. | Tactful isn't what I'm asking about.
 ! I sang in the car. By myself. It was okay.
 = My last church wasn't a safe place. So. That's what I think about it.
 2 I'm really sorry. You don't have to tell me more. | People usually lean in at that part. You didn't.
-1 Thank you for telling me. That should never happen. | No. It shouldn't.
+1 I've been hurt in a church, too. I'm sorry. | Huh. And you still go?
 a They're not all like that. | I know that. I'm not stupid.
 f Have you reported it? | I'm not doing this with you.
 = People there knew. That's the part. They told my parents they'd be praying about it, and then they asked me to keep singing in the band.
@@ -951,7 +953,7 @@ p How about Jesus, then? | Wow! Okay! Straight in!
 d You should probably finish it, though. | Yeah, probably. Ugh.
 = I'm the one who knows everybody. I plan the thing, I bring the cups. Last Tuesday it was my birthday, and nobody said anything.
 2 Oh. The one person who knew all the dates. | I put it in the group calendar, too. I checked.
-1 Happy birthday. I mean it. | Thank you. You're the first one. It's Friday.
+1 I'd have brought you a cake. Happy birthday. | Thank you. You're the first one. It's Friday.
 d They probably just forgot. | I know they forgot. That's what happened.
 f You should have reminded them. | Then it's a party I threw myself.
 = I wasn't even mad. I just thought, if I stopped bringing the cups, would I have anybody? You're the God person, right? What does he do with that?
@@ -1004,7 +1006,7 @@ p Tell him you're sorry, and don't do it again. | I'm going to do it again. I kn
 ! I knocked. It was somebody from the third floor.
 = Ooh, good question. I know everybody on my floor, and I don't think any of us actually know each other. We know each other's snacks.
 2 What do you wish they knew about you? | Oh. Wow. That I'm not sleeping.
-1 What's your snack? | Pickles. From the jar. I'm not ashamed.
+1 I didn't know my neighbors, either. I knew their music. | Ha. Yes. Mine's all sad country.
 d That's how it goes in a dorm. | I guess. It's kind of sad, though, right?
 f You should start a floor dinner. | I started three.
 = Somebody was crying in the bathroom last night. Four of us were brushing our teeth. We all just looked at the sinks.
@@ -1038,7 +1040,7 @@ p Soup won't save you! | It's come pretty close.
 d We mostly do pizza. | Pizza's fine. It isn't soup.
 = Back home, the lady at the gas station knew my order. Here I said hi to a guy on the sidewalk, and he checked behind him.
 2 You're trying hard not to disappear. | I have. It's a lot of hi's.
-1 I'd have said hi back. | You did. That's why I'm sitting up straight.
+1 I grew up someplace small. I miss being waved at. | Right? A wave doesn't cost anything.
 d You'll get used to it. | I don't really want to get used to it.
 f Try joining a couple of clubs. | I joined nine.
 = I've never felt invisible before. At home, I thought being known was just how it was, like air. Do you think God's like the gas station, or like the sidewalk?
@@ -1096,7 +1098,7 @@ d Too late for what? You're, like, twenty! | Yeah. Never mind. It's dumb.
 p It will be, someday. That's why today matters. | That's sort of what I was scared of.
 = I told my youth pastor off in the parking lot. In front of everybody. He'd driven me to school every day for a year when my mom couldn't.
 2 What did he do? | He said, "Okay. The ride still stands." I never answered him.
-1 That one sticks, doesn't it? | I still have his number. I look at it.
+1 I owe somebody a call like that, too. | I still have his number. I look at it.
 f You should call him. | I know I should. I've typed it out about thirty times.
 d I'm sure he's forgotten about it. | That'd be worse, I think.
 = I keep thinking about that. "The ride still stands." Would God say something like that? Or is that just him being a nice guy?
@@ -1207,7 +1209,7 @@ d It's always going to be a little corny. | It didn't feel corny when I was the 
 ! I found my keys. And I said it at lunch, out loud.
 = I follow Jesus. I almost didn't come to Miami, because I was scared I'd lose my faith. So far I've just lost my keys.
 2 What did you think would take it from you? | Parties, I guess. It wasn't parties. It's more like it just got quiet.
-1 Ha. How many times? | Four. The front desk knows my name.
+1 It got quiet for me, too, my first fall. | It did? Okay. I thought it was just me.
 d You're not going to lose it. | That's what I tell my mom.
 f You have to read your Bible every single day. | I know. I fell off in September.
 = I used to be the brave one, in high school. I'd pray out loud at the flagpole. Here somebody said "Bible people" at lunch, and I laughed along.
@@ -1409,7 +1411,7 @@ a You should have started earlier. | I did! I'm the only one who did.
 p This matters more than a project. | To you, maybe.
 = I'm talking a lot. I never talk this much. You can tell me to stop.
 2 Please don't. I want to hear it. | Okay. Good. I wasn't done.
-1 You're fine. I've got time. | Okay. Me too, I guess.
+1 I talk a lot, too, when it matters to me. | Okay. Then we're fine.
 d Ha. Yeah, you do go on a bit. | Oh. Sorry.
 f Have you thought about seeing a counselor? | I was just talking. But okay.
 = What about you? Did you always believe all this?
@@ -1429,7 +1431,7 @@ f You know those are terrible for you, right? | They're fries. I know what fries
 d No, thanks. So, back to my question. | I thought we were just talking.
 = People usually change the subject by now.
 2 I don't want to. It matters. | Okay. Then I'll say the rest of it.
-1 I'm still here. | Yeah. You are.
+1 I used to change it, too. It scared me. | What stopped you? Actually, tell me after.
 d We can, if you want. Did you see the game? | And there it is.
 f Maybe try writing it all down in a journal. | I don't need a diary. I needed a person.
 = I have to meet somebody in twenty minutes. I'm not trying to get rid of you. I'm just telling you.
@@ -1449,7 +1451,7 @@ a They'd change their minds if they listened. | You haven't met them.
 d I get that all the time. Anyway. | Yeah. Anyway.
 = I don't know why I'm telling you this. I haven't told anybody this.
 2 Thanks for trusting me with it. | Sure. You've got one of those faces.
-1 Sometimes it's easier with somebody new. | Yeah. You can't bring it up at Thanksgiving.
+1 I told a stranger on a bus my whole life once. | Did it help? This is kind of helping.
 f You should really tell your family. | I knew you'd say that.
 p I think God sent me to you today. | Or you just walk around a lot.
 = You haven't tried to hand me anything yet. I keep waiting for the pamphlet.
@@ -1459,12 +1461,12 @@ d I do have one here, if you want it. | I really don't.
 a Some of them are actually very good. | I'm sure they are.
 = Somebody asked me about God last year, and it turned into a fight. This isn't like that.
 2 What happened? | He wanted to win. You don't seem to.
-1 I'm sorry it went like that. | It's okay. It was mostly him yelling.
+1 I've been in one of those fights. I'm sorry. | It's okay. It was mostly him yelling.
 a Well, what did you say to him first? | So it's my fault. Great.
 p He cared enough to argue, at least. | It didn't feel like caring.
 = Can I think for a second? I'm not used to saying this out loud.
 2 Take your time. I'm not going anywhere. | Okay. Thanks. Okay.
-1 Sure. | Okay. I've got it now.
+1 I stumble over this out loud, too. | Okay. Good. I've got it now.
 d While you think, do you like sports? | I lost it. Hold on.
 f I think I know what you're trying to say. | No. That's not it. Let me do it.
 = Do you get nervous, doing this? You don't look nervous.
@@ -1585,49 +1587,49 @@ f Sure. I've got a six-week plan. | "Is there a one-coffee plan?" they ask.
 d Knowing the words is most of it. | "I really don't think it is," they say. You agree to meet.
 @no
 = Thanks for telling me. It's not for me right now, but I get it now.
-2 Thanks for being honest with me the whole way. | "So were you," they say. "I noticed."
-1 Thanks for hearing me out. | "Anytime. Well. Not anytime."
+2 What part of it stayed with you? | "That he'd want me," they say. "I'll think about that."
+1 Can I pray for you this week? | "Sure," they say. "Nobody's asked me that before."
 p Can I ask why not? | "You can ask," they say, and they smile, and that's all.
 d No worries! | They look a little relieved, and a little something else.
 = I don't think I believe it. But you were kind about it.
 2 Thanks for the truth. Can I still ask about {k}? | "You'd better," they say.
-1 That's okay. I liked hearing about {k}. | "Yeah. I liked that, too. It was weird. Good weird."
+1 I took a long time to believe it, too. | "How long?" they ask. Longer than you'd think.
 a What part don't you believe? | "Most of it," they say. "But not all of it. Huh."
 p I'll be praying for you. | They think about it. "Okay," they say. "I don't mind."
 = I'm going to say no, and I hope that's okay with you.
 2 It is. I didn't sit down to win something. | Their shoulders come down about an inch.
-1 Of course. It's your answer to give. | "Thank you. People aren't always like that."
+1 It took me years to say yes. I'm still your friend. | "Thank you. People aren't always like that."
 p It's God you should be asking. | "I'll keep that in mind," they say, kindly, and they go back to what they were doing.
 d Totally fine! | "Okay. Good," they say. "Thanks for sitting down."
 = I'd be lying if I said yes, and I don't want to lie to you.
 2 I'd much rather have that. Thank you. | "You're easy to tell the truth to," they say.
-1 Then I'm glad you didn't. | They nod. It's quiet, and it isn't a bad quiet.
+1 I faked a yes once. This is a lot better. | They nod. It's quiet, and it isn't a bad quiet.
 a Are you sure you understood it? | "I understood it," they say. "That's why I'm not lying."
 d Ha. Fair. | "Fair," they say.
 = No. But that's the first time it's made sense to me.
-2 That means a lot. Tell me if it comes back to you. | "It might," they say. "It's kind of sitting there."
-1 I'm glad it did. | "Yeah. I'll probably think about it, which is annoying."
+2 What made sense this time? | "That it isn't about being good," they say. "Huh."
+1 I had to hear it a few times, too. | "Yeah. I'll probably think about it, which is annoying."
 p Then why not say yes? | "Because making sense and saying yes are different," they say. That's true.
 d Awesome! | "I did say no," they say, but they're smiling.
 = I don't think I'm ready to change my whole life on a weekday.
-2 Ha. That's honest. You do see how big it is, though. | "I do. I think that's what's in the way."
+2 What feels like the biggest part to change? | "Being in charge," they say. "I like being in charge."
 1 It'll still be true on the weekend. | "Is that a threat?" they say, and they laugh.
 p You don't know how many weekdays you've got. | "Wow," they say. "Okay. Bye."
 d No rush! | "Okay," they say. "Cool."
 = I think it's a beautiful idea. I'm just not sure it's true.
-2 If you ever want to look into it, I'm in. | "I might take you up on that. Not today."
+2 What would help you know if it's true? | "I'd have to read it myself, I guess." They mean it.
 1 I understand. I had to sort that out, too. | "How long did it take?" they ask. A while, you say.
 a It's not an idea. It's a fact. | "You were doing really well," they say.
 d At least it's beautiful! | "Yeah. At least there's that."
 = My family would have a hard time with that. I'm not there.
-2 That's a real cost. I won't pretend it isn't. | "Thank you. Everybody acts like it's nothing."
-1 I understand. Thank you for telling me. | They nod, and they look out the window for a second.
+2 What do you think your family would say? | "Nothing," they say. "That's the part I'm scared of."
+1 It cost me something at home, too. | They nod, and they look out the window for a second.
 f You could just not tell them. | "I tell them everything," they say. "That's the thing."
 p Jesus did say he'd come before family. | "That's not helping," they say, though not angrily.
 @found
 = I already follow Jesus. I just hadn't found anybody here. What you're doing? I want in.
 2 I've been hoping for you. Who's on your heart? | They say a name right away, as if it's been waiting.
-1 You're in. Let's meet this week. | "This week," they say. "This is really happening."
+1 I felt alone my first year, too. You're in. | "This week," they say. "This is really happening."
 d Great, there'll be a meeting at some point. | "I'd kind of like to start now," they say. You set a time.
 f You'll need some training first. | "Teach me while we go," they say. Fair enough.
 = I've believed that for years, and I've never told a soul on this campus. Teach me how.
@@ -1637,37 +1639,37 @@ a Why haven't you? | "I was scared," they say. "I'm still scared. I'm asking any
 d You'll pick it up! | "I'd rather you showed me," they say. You will.
 = I trusted him a long time ago. I've been waiting for somebody to do this with.
 2 Me too. Want to pray for your hall first? | You do, right there. It takes a while. There are a lot of doors.
-1 Now you've got somebody. | They let out a breath like they've been holding it since August.
+1 I prayed for somebody like you. | They let out a breath like they've been holding it since August.
 f We need somebody to do the snacks. | "I'll do snacks," they say. "But I meant this, too."
 p Good. There's a lot of work to do. | "I'm not scared of work," they say. "I was scared of doing it alone."
 @no
 = I'm not going to do anything with that today. But I'm glad I know.
-2 I'm glad you know, too. Thanks for the time. | "Sure," they say. "It was a better hour than I planned."
-1 That's fair. It was good to talk. | "Yeah. It was."
+2 What are you glad you know? | "That you'd sit here an hour and ask," they say.
+1 I carried it around for a while, too. | "Yeah. I might do that."
 p What are you waiting for? | "I don't know," they say. "Not that."
 d Cool, cool. See you around. | They nod, and they look like they had one more thing to say.
 = I like you. I don't think I like the idea of needing somebody, though.
-2 I didn't, either. Thanks for saying it. | "Didn't," they say. "Past tense. Okay."
-1 That's an honest answer. | "It's the only kind I've got."
+2 What's the hard part about needing somebody? | "They leave," they say. "Okay. That came out fast."
+1 I hate needing people, too. I still do. | "It's the only kind of honest I like," they say.
 a Everybody needs somebody. | "That's what a person who needs somebody would say."
 f You should probably work on that. | "On my day off," they say.
 = My family would be so upset with me. I can't. Not now.
-2 That's a lot to carry. I'm glad you told me. | "Thank you," they say, and they mean it.
-1 I'm sorry. That sounds really hard. | "It's okay. I like knowing, though."
+2 What would it be like to tell them? | "Loud," they say. "And then really, really quiet."
+1 I'm sorry. Can I pray for you and your family? | "Okay," they say. "You can do that."
 p Jesus said that would happen. | "I'm sure he did," they say, and they pick up their bag.
 a They might surprise you. | "They won't," they say.
 = Okay. I heard all of it. Can I just sit with it?
 2 As long as you want. I'm glad we talked. | They stay there, looking at nothing, for a long while.
-1 Of course. | "Thanks," they say, and they put one earbud in. Only one.
+1 I had to sit with it, too. Text me if you want. | "Thanks," they say, and they put one earbud in. Only one.
 p Just don't sit too long. | They put both earbuds in.
 d Sure! I've got to run, anyway. | "Okay," they say, after you've already turned around.
 = That's a good story. I just don't know if it's a true one.
-2 That's the right question. I hope you chase it. | "Maybe I will," they say. "You got me curious. A little."
+2 What would make you think it was true? | "I don't know," they say. "Maybe if I read it myself."
 1 I wondered that, too, for a long time. | "And then you didn't?" They think about that.
 a It's the best-proven thing in history. | "That's a big claim," they say, and they start packing up.
 d Well, it's all about what works for you. | "That's not what you said a minute ago."
 = No. But nobody's listened to me like that all week.
-2 Then it was a good day for me, too. | They smile at their shoes. "Me too," they say.
+2 Who usually listens to you? | They think for a long time. "I should call my sister," they say.
 1 Any time. I'm around. | "I'll look for you," they say.
 p So you owe me one! Come on Thursday. | "And there's the catch," they say, but they're smiling.
 d No problem. | "Okay," they say. "Well. Thanks."`;
@@ -1706,7 +1708,7 @@ a Those probably weren't real Christians. | "They'd say the same about you," {n}
 f Then you just need to meet some better ones. | "I'm sure they're lovely," {n} says.
 = {n} is quiet today, and keeps stirring a drink that's finished. "I read what you sent me. I'm just tired."
 2 Then let's not read. What's going on? | It comes out a little at a time. The reading never gets opened, and it's the best talk you've had.
-1 We can keep it short. I'm glad you came. | You sit for ten minutes. {n} says it was nice not to be asked anything.
+1 I get tired like that, too. Let's just sit. | You sit for ten minutes. {n} says it was nice not to be asked anything.
 p Jesus said, "Come to me, all who are weary." | "Yeah," {n} says. "I read that one."
 f Did you have any thoughts on the reading, though? | "It was good," {n} says, stirring.
 = "What if I believe it," {n} says, "and my family thinks I'm crazy?"
@@ -1722,17 +1724,17 @@ p Then decide, before you talk yourself out of it. | {n} looks at the door.
 @found
 = {n} already knows Jesus. "I want to help," {n} says. "I just don't know what I'd be for."
 2 Who hasn't heard? Let's go see one of them together. | {n} says a name before you're done asking.
-1 How did you come to know him? I'd like to hear it. | It's a good story. {n} has never told all of it before.
+1 I felt useless at first, too. Then I met one person. | {n} thinks about that. "One person. I could do one person."
 f We could use somebody to run the snack table. | "I could do that," {n} says, a little flat.
 d There'll be a meeting at some point. | "Okay," {n} says. "I'll wait to hear."
 = "I'm not really a leader," {n} says. "I'm more behind the scenes."
 2 Come once, and just watch. Tell me what you saw. | "I can do that," {n} says. "I notice a lot, actually."
-1 That's all right. I'm glad you're here. | {n} smiles, and goes back behind the scenes.
+1 I'm a behind-the-scenes person, too. | {n} smiles. "Then who's in front of the scenes?"
 a That's what everybody says who's scared. | "Well, yeah," {n} says. "I'm scared."
 f Here, I'll put you in charge of the group chat. | "Oh," {n} says. "Great."
 = "My friend from class keeps asking me hard things," {n} says, "and I keep saying I have to go."
 2 What if I came to lunch and let you talk? | "You won't take over?" {n} asks. You promise.
-1 What does your friend ask? | You talk through two of them. {n} writes on a hand.
+1 I still get asked things I can't answer. | "You do?" {n} looks relieved, and writes on a hand.
 f Bring your friend to me. I'll handle it. | "I kind of wanted to learn how," {n} says.
 d Hard questions are hard! | "Yep," {n} says. "They are."
 = {n} brings a map of the floor, with little crosses drawn on two of the doors. "That's everybody I know about."

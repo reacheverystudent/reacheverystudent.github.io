@@ -58,12 +58,12 @@ const QUADS={
   qA:{n:'Academic Quad',a:Z('Ogden Hall','Elliott Hall','Stoddard Hall','Bishop Hall','Wells Hall'),w:58,sub:'The oldest part of campus. Elliott and Stoddard were here before anything else.'},
   qN:{n:'North Quad',a:Z('Flower Hall','Hahne Hall','Brandon Hall','Hepburn Hall','McFarland Hall','Withrow Hall','Marcum Hall'),w:66},
   qC:{n:'Central Quad',a:Z('Richard Hall','Scott Hall','Hamilton Hall','Minnich Hall','MacCracken Hall','Maplestreet Station'),w:66,v:'goggin'},
-  qS:{n:'South Quad',a:Z('Porter Hall','Dodds Hall','Tappan Hall','Anderson Hall','Morris Hall','Stanton Hall','Emerson Hall'),w:66},
+  qS:{n:'South Quad',a:Z('Porter Hall','Dodds Hall','Tappan Hall','Anderson Hall','Morris Hall','Stanton Hall','Emerson Hall','Etheridge Hall'),w:66},
   qH:{n:'Heritage Commons',a:Z('Tallawanda Hall','Fisher Hall','Reid Hall','Blanchard House','Logan Lodge','Pines Lodge'),w:58,v:'rec'},
   qE:{n:'East Quad',a:Z('Symmes Hall','Collins Hall','Dennison Hall','McBride Hall','Dorsey Hall'),w:66},
   qW:{n:'Western Campus',a:Z('Young Hall','Havighurst Hall','McKee Hall','Hodge Hall','Clawson Hall','Hillcrest Hall','Peabody Hall'),w:66},
   qG:{n:'Fraternity houses',a:HOUSE_ROW(1),w:66,off:1},
-  qM:{n:'Mile Square and apartments',a:HOUSE_ROW(2),w:66,off:1}};
+  qM:{n:'Uptown and apartments',a:HOUSE_ROW(2),w:66,off:1,food:['taco','kof','slice'],sub:'Shops and restaurants on the first block, then the streets where most juniors and seniors live.'}};
 const QK=Object.keys(QUADS),quadOf=a=>QK.find(k=>QUADS[k].a.includes(a))||'out',mapName=k=>k==='out'?'Campus green':k==='field'?'Cook Field':k==='asc'?'Armstrong':k==='ath'?'Athletic fields':QUADS[k].n;
 /* Which way each path leads, laid out like the real campus: Central Quad across Spring Street, South Quad and Heritage beyond it,
    the Academic Quad and North Quad to the north, Cook Field, East Quad and Western to the east, uptown to the west. */
@@ -73,9 +73,11 @@ function quadPlan(k){const q=QUADS[k];if(q.P)return q.P;const B=[],rows=[];
   if(q.off)for(let i=0;i<q.a.length;i+=6)rows.push(q.a.slice(i,i+6));
   else{const L=q.a.slice().sort((a,b)=>AREAS[a][4]-AREAS[b][4]),per=L.length>6?3:L.length===6?3:L.length===5?3:2;while(L.length)rows.push(L.splice(0,Math.min(per,L.length-per===1?2:per)))}
   const RH=q.off?11:16,top=3;let y=top;
+  if(q.food){q.food.forEach((k,i)=>{const x=8+i*19;B.push({a:-1,fd:k,x,y:y+1,w:12,h:6,dx:x+6,dy:y+6})});y+=RH}
   for(const r of rows){if(!q.off)r.sort((a,b)=>AREAS[a][3]-AREAS[b][3]);const ws=r.map(a=>q.off?8:clampW(PLANS_H[AREAS[a][0]].w/6)),free=q.w-10-ws.reduce((a,b)=>a+b,0),gap=free/(r.length);let x=3+gap/2;
     r.forEach((a,i)=>{const w=ws[i],h=q.off?6:10,bx=Math.round(x),spine=q.w/2|0;B.push({a,x:bx,y:y+(q.off?1:1),w,h,dx:bx+(w>>1),dy:y+1+h-1});x+=w+gap});y+=RH}
   if(q.v){const x=(q.w-18)>>1;B.push({a:-1,v:q.v,x,y:y+1,w:18,h:10,dx:x+9,dy:y+10});rows.push([]);y+=RH}
+  if(q.food)rows.push([]);
   const h=y+4,sx=1;q.P={B,w:q.w,h,rows:rows.length,RH,top,walks:rows.map((_,i)=>top+RH*i+(q.off?8:12)),gate:{N:[q.w-4,2],S:[q.w-4,h-3],W:[2,0],E:[q.w-3,0]}};
   const mid=q.P.walks[Math.floor((rows.length-1)/2)];q.P.gate.W[1]=mid+1;q.P.gate.E[1]=mid+1;return q.P}
 function clampW(v){return Math.max(9,Math.min(18,Math.round(v)))}
@@ -97,7 +99,7 @@ function quadMap(k,wk){
   if(link.S)for(let y=P.walks[P.walks.length-1];y<P.h;y++)for(let a=0;a<3;a++)add(sx+a,y);
   if(link.W)for(let x=0;x<4;x++){add(x,P.gate.W[1]);add(x,P.gate.W[1]-1)}if(link.E)for(let x=P.w-3;x<P.w;x++){add(x,P.gate.E[1]);add(x,P.gate.E[1]-1)}
   m.surf=(x,y)=>path.has(x+','+y)?'brick':'grass';brickPath(g,path);
-  for(const b of P.B)b.v?venueFace(m,b):q.off?offHouse(m,b,q):hallFace(m,b);
+  for(const b of P.B)b.fd?foodFace(m,b):b.v?venueFace(m,b):q.off?offHouse(m,b,q):hallFace(m,b);
   const busy=new Set;for(const s in link){const G=P.gate[s],to=link[s];
     if(s==='N')addGate(m,k,s,to,[sx,0,3,1],[sx-2,2]);if(s==='S')addGate(m,k,s,to,[sx,P.h-1,3,1],[sx-2,P.h-3]);
     if(s==='W')addGate(m,k,s,to,[0,G[1]-1,1,2],[3,G[1]+2]);if(s==='E')addGate(m,k,s,to,[P.w-1,G[1]-1,1,2],[P.w-3,G[1]+2])}
@@ -114,6 +116,10 @@ function hallFace(m,b){ // red brick, white trim, slate roof, and as many rows o
   if(b.a%3===0&&W>200)cupola(g,D,Y-rh-14);else for(const s of[-1,1])R(g,'#8a2f2f',D+s*W*.32-4,Y-rh-6,9,14);
   R(g,"#f6f0e8",D-20,B-52,40,6);pediment(g,D,B-62,44);columns(g,D-17,B-46,2,30,38);R(g,"#7d1626",D-8,B-36,16,32);R(g,"#2f4a68",D-6,B-32,12,12);R(g,"#d8cbbb",D-14,B-5,28,7);label(g,A[0].toUpperCase(),D,B-76);
   m.block(b.x,b.y,b.w,b.h);m.block(b.dx,b.dy,1,1,0);const h=hallAt(b.a),[tx,ty]=hallFront(h);m.doors.push({x:b.dx,y:b.dy,w:1,h:1,to:hallId(h,1),tx,ty});m.lights.push([D,B-20,46,1])}
+/* A shop front uptown, with an awning and a sign. */
+function foodFace(m,b){const g=m.g,[n,,,,c]=FOODS[b.fd],X=b.x*T,W=b.w*T,B=(b.y+b.h)*T,D=b.dx*T+8,Y=B-78;R(g,"rgba(30,30,10,.25)",X-3,B-5,W+6,7);brick(g,X,Y,W,74,'#9a4a3a');R(g,'#f3ece4',X-3,Y-6,W+6,8);R(g,'#cdbfae',X-3,Y+1,W+6,2);for(const x of[10,48,W-62,W-24])win(g,X+x,Y+8,14,14);
+  R(g,'#2b1a24',X+8,B-38,W-16,30);R(g,'#ffe3a3',X+10,B-36,W-20,26);R(g,'rgba(255,255,255,.35)',X+10,B-36,W-20,5);for(let x=X+34;x<X+W-20;x+=26)R(g,'#2b1a24',x,B-38,2,30);R(g,'#2b1a24',D-10,B-38,20,34);R(g,c,D-8,B-36,16,32);R(g,'#cfe6f3',D-5,B-33,10,14);
+  for(let x=0;x<W;x+=8){R(g,x/8%2?'#f7f3ee':c,X+x,B-50,8,12);R(g,x/8%2?'#d8d0c6':shade(c,.8),X+x,B-40,8,3)}label(g,n.toUpperCase(),D,Y+26,'#fff',c);R(g,"#d8cbbb",D-14,B-4,28,6);m.block(b.x,b.y,b.w,b.h);m.use('food','Eat at '+n,b.dx,b.dy,1,1,{k:b.fd});m.lights.push([D,B-20,70,1])}
 function offHouse(m,b,q){ // a chapter house, a rented house, or an apartment block
   const g=m.g,A=AREAS[b.a],r=rng(b.a*7+1),X=b.x*T+6,W=b.w*T-12,B=(b.y+b.h)*T,apt=/Annex|Verge|Level|Grove|apartment|Apartment|Village|Commons|buildings/i.test(A[0]),gk=A[1]===1,col=gk?['#a33b35','#e9dcc8','#8d9aa6','#ad463c'][b.a%4]:apt?'#c4a98a':['#f3dfa2','#cfe0d0','#d9c3b0','#c7d3de','#e9dcc8','#d8b0a0'][b.a%6],D=b.dx*T+8,hgt=apt?70:54,Y=B-hgt;
   R(g,"rgba(30,30,10,.25)",X-3,B-5,W+6,7);const rc=['#59606e','#6d4a57','#5b4a3c','#4b5f5a'][b.a%4];
