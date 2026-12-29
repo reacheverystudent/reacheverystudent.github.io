@@ -140,3 +140,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 .touch #mini{bottom:auto;left:max(8px,env(safe-area-inset-left,0px));top:calc(var(--hud,60px) + var(--hint,40px) + 14px);width:136px;height:136px}.touch:not(.small) #mini{top:calc(80px + var(--hint,40px))}
 .touch #mini.fold{width:auto;height:44px;padding:0 14px;line-height:1.2;border-width:2px}#mini.fold canvas{display:none}#mini.fold span{display:inline}
 .side #mini:not(.fold){width:106px;height:106px}
+
+/* looking around from the home screen */
+.pvb,.pv #bars,.pv #bPeople,.pv #bPlaces,.pv #bStudy,.pv #bSkip,.pv #bPause,.pv #bMenu{display:none!important}.pv .pvb{display:inline-block!important}
