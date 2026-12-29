@@ -1788,6 +1788,2708 @@ Dev|being a counselor|choking|where to start|why it's all so broken|the corny pa
 the laugh|your keys|"Bible people"|being brave again|the laugh|the rest of it
 Marcus|your church's Wednesdays|the thirty people|what comes after "So"|Marcus being good|waiting
 the sentence|eleven days in a row|the stairwell|what the list left off|erasing "God?"|writing it back in`;
+/* The second set, December 2026. An opening (two things they say) and a turn toward God (three things they say) that share a theme are
+   dealt together, so the same whole talk does not come around twice. The first row of each, after #, is what they were talking about,
+   as in TALK_ABOUT: the heart of the story and its two lines for an opening, the three lines for a turn. Turns can use {k}.
+   Themes: L alone, P pressure, G guilt, Q questions, F family and hurt, B doing fine, H grew up with it, W already follows Jesus. */
+const TALK_OPEN=`@L
+# eating in the car|the empty hour|your car
+> Hey, I'm {me}. How's your week going, honestly?
+! I ate lunch inside today. At a table. Like a person.
+= Honestly? I ate lunch in my car today. It's not even a nice car.
+2 What made the car better than the dining hall? | Nobody can see you're alone in a car.
+1 I've eaten a whole pizza in a parked car. | Okay, that's a little worse than mine.
+f You should join a club. | I'm in four clubs.
+= There's this one hour, noon to one, when everybody else has somebody. I drive around so it looks like I have errands.
+2 How long have you been doing the errands? | Since the second week. I know every road in this town.
+1 I know that hour. It's a long one. | It's the longest hour they make.
+d An hour alone sounds great to me! | You can have mine.
+
+# the birthday text|turning nineteen|the text from the dentist
+> Hi, I'm {me}. What's the best thing that's happened to you this month?
+! My dentist texted again. I told them about you.
+= I turned nineteen on Tuesday. I got a very nice text from my dentist.
+2 Did anybody here know it was your birthday? | No. I didn't want to be the person who says it.
+1 Happy late birthday. I mean it. | Thanks. You're ahead of most people.
+d Birthdays don't matter much after eighteen. | I guess that's what I'm finding out.
+= I kept my phone out all day so somebody would ask what I was waiting for. Then I went to bed at nine.
+2 What did you want them to say? | Just, "Wait, today?" That's all I needed.
+1 I've left hints like that, too. | They never work, do they?
+a You could have just told people. | Then they'd be doing it because I told them.
+
+# the group photo|your friends at home|being cropped out
+> Hey there. I'm {me}. Who do you miss most from home?
+! They posted another picture. I liked it and put the phone down.
+= My friends from home posted a picture. All five of them. There used to be six in that picture.
+2 What was it like to see it? | Like walking past my own house with other people in it.
+1 I've stared at a picture like that. | You zoom in, right? I zoomed in.
+f Just mute them for a while. | I don't want to mute them. I want to be in it.
+= The weird part is there's a gap. They left a space where I'd stand. Or I'm making that up. I've looked at it a lot.
+2 Which one do you think it is? | I think they were just standing there. I think I need there to be a gap.
+1 I'd want it to be a gap, too. | Yeah. It's a nicer story.
+d They probably just didn't notice. | That's the version I was scared of.
+
+# waving at nobody|the wave|your hand in the air
+> Hi! I'm {me}. Have we met? You looked like you were about to wave.
+! I waved at somebody today, and it was the right person.
+= I was, and then I saw you weren't who I thought. So I fixed my hair instead.
+2 Who did you think I was? | Somebody from my floor. I've waved at the wrong person three times today.
+1 I once waved back at a stranger's friend. | And you still go outside? Good for you.
+d Ha, that's so awkward. | Yep. Thanks for confirming.
+= I think I just want somebody to look up when I come in. I know that's needy. I walk into rooms slow, in case.
+2 Who used to look up when you came in? | My dog. My mom. That's a short list, but it was a good one.
+1 I don't think that's needy. | It feels needy. It feels like begging with my eyes.
+a You can't expect everybody to notice you. | I don't need everybody.
+
+# the door you prop open|propping your door|the shoe
+> Hey, I'm {me}. What's one thing that surprised you about living here?
+! Somebody stopped at my door. They just wanted the shoe. But still.
+= They tell you to prop your door open so you'll make friends. I've got a shoe in mine. It's been a month. I've met the shoe.
+2 What do you do when somebody walks past? | I look really busy. Then I hear them keep walking.
+1 I like that you're still trying. | It's a good shoe. I give it that.
+f Try sitting in the lounge. | I did. We all sat there looking at our phones.
+= I can hear them all laughing down the hall. It's not mean. They just got started without me, and now it's too late to walk in.
+2 When did it start feeling too late? | About day four. There was a movie. I had a headache.
+1 I've felt too late to walk in, too. | It's like a jump rope that's already going.
+d It's only been a month. | Everybody says that. It's a long month.
+
+# the voicemails|saving your voicemails|her laugh on the message
+> Hi, I'm {me}. If your phone was about to die, who would you call first?
+! I called my grandmother instead of listening to her. She talked for an hour.
+= My grandmother. She leaves voicemails like it's 1995. I've saved forty of them. I play them when I walk home.
+2 What does she say in them? | Mostly weather. And then, "Well, that's all. I love you. This is Grandma."
+1 I'd save those, too. | "This is Grandma." Like I wouldn't know.
+d Voicemail! Nobody does that now. | She does.
+= I've got two hundred people in my phone, and at night I listen to weather from a month ago. What does that say about me?
+2 What do you think it says? | That I'd rather be loved by one person than liked by all of them.
+1 That somebody loves you a lot. | Yeah. She's six hours away, though.
+f You should call some of the two hundred. | And say what? "Hi, it's cloudy"?
+
+# being the funny one|the funny voice|dropping the bit
+> Hey, I'm {me}. You were making those people laugh just now. Do you always do that?
+! I didn't do the voice all day yesterday. One person noticed. One.
+= It's kind of my job. I do a voice. People come up to me and say, "Do the voice."
+2 Is it fun, being the one who does the voice? | It was. Now it's like a coat I can't take off.
+1 I'd ask for the voice, too, honestly. | Everybody does. It's a good voice.
+d Do it for me! | See? That's what I mean.
+= Last week I had a really bad day, and I told somebody, and they waited for the punch line. They stood there smiling. Waiting.
+2 What did you do? | I gave them one. It was a pretty good one, too.
+1 That sounds awful. I'm sorry. | Thanks for not laughing. I couldn't tell if you would.
+f Get some more serious friends. | They're good friends. They just met the wrong one of me.
+
+# the table by the window|your table|the group that took the table
+> Hi, I'm {me}. Do you come around here a lot?
+! They moved to a different table. I could have had mine back, and I didn't want it.
+= I had a spot, actually. A table by the window. I sat there every day until a group started using it.
+2 Did you ever think about sitting with them? | Every day. I'd slow down, and then I'd get a phone call. A pretend one.
+1 I get attached to a table, too. | It had good light! It wasn't just me!
+f Get there earlier. | It's not really about the table.
+= The bad thing is that they're nice. One of them waved me over once, and I said, "No, I'm good." I said it so fast. Why did I say that?
+2 Why do you think you did? | If I sit down, they might find out I'm nobody special. If I don't, they can't.
+1 I say "I'm good" when I'm not, too. | It just jumps out. Like a sneeze.
+a You did it to yourself, then. | I know. That's what I'm telling you.
+
+# your one good friend leaving|the transfer papers|packing her lamp
+> Hey, I'm {me}. How has this year been treating you?
+! We talked on the phone while she put the lamp together. It took two hours. It was great.
+= It was great until Sunday. My one real friend here is transferring. I helped carry her lamp to the car.
+2 How long have you two been friends? | Since the first day. We were both lost, looking for the same building.
+1 I'm sorry. One is a lot when it's the one. | Yes. That's exactly it.
+d You'll make another one. | I didn't want another one. I wanted that one.
+= I was happy for her out loud. Then I went back up and sat on my floor, and I thought, I don't know who I'd call if something happened.
+2 Have you told anybody that? | You. Just now. A person with no lamp.
+1 That's a scary thing to figure out. | It really is. I just sat there and did the math.
+f Put yourself out there more. | People keep saying "out there." Where is it?
+
+# pretending to be on the phone|the fake calls|the call with nobody
+> Hi! I'm {me}. Sorry, are you on the phone, or can I say hello?
+! I left my phone in my pocket on the way over here. It was a long walk.
+= Oh. No. I'm not on it. There's nobody there. I just hold it.
+2 How come? | It gives my face something to do.
+1 I've done that. I nodded and everything. | I say "totally." I say it to no one.
+a That's kind of a strange thing to do. | I know it is. Thanks.
+= Sometimes I say real things, though. Into the phone. "I had kind of a bad day." And it feels better, and nobody's even on the other end.
+2 Who would you want to be on the other end? | I don't know. Somebody who already knew the whole story.
+1 I think a lot of us need to say it. | It's embarrassing how much it helps.
+d You could just talk to yourself, then! | I guess that's what it is.
+
+@P
+# the B you hid|the B on your transcript|the call home
+> Hey, I'm {me}. What's been on your mind this week?
+! I told them about the B. They said, "Okay." I'd practiced for an hour.
+= I got a B. I know how that sounds. I turned my laptop around so nobody would see the screen.
+2 Who did you think would see it? | Nobody was there. I was in my room.
+1 I've hidden a grade before. | From your parents? I'm hiding mine from me.
+d A B is a good grade! | I knew you'd say that.
+= My family called, and I said, "Classes are good." My mom said, "We tell everybody about you." And I just thought, please stop.
+2 What do you think would happen if you told them? | They'd be fine. That's what's weird. I'm the one who wouldn't be.
+1 That's a lot to carry on one call. | It was four minutes long. I was sweating.
+f Just tell them the truth. | Sure. Easy.
+
+# the plan on the wall|the ten-year plan|the empty square
+> Hi, I'm {me}. What are you hoping to do after college?
+! I took one square down. The world didn't end. I checked.
+= Do you want the short one or the long one? I've got a plan on my wall. It goes to age thirty-one.
+2 What happens at thirty-one? | I don't know. That's where the paper ended.
+1 I can barely plan lunch. | I've got lunch planned until Friday.
+d Wow, you've got it all figured out. | That's what everybody says when they see it.
+= I missed one square. One internship. I've been staring at the plan, and everything after that square is just wrong now.
+2 What did you think the plan would give you? | A day when I could stop. I think it was supposed to be at thirty-one.
+1 I'd be staring at it, too. | I've started to hate the wall.
+f You can get a different internship. | I know. I've got eleven tabs open.
+
+# the scale in the bathroom|the number|starting over on Monday
+> Hey, I'm {me}. How are you doing today, really?
+! It's Monday, and I didn't start over. I just had breakfast.
+= I'm fine. I'm good. I'm starting over on Monday, so that'll be good.
+2 What are you starting over? | Everything. Eating right, running, being a better person. I do it every Monday.
+1 I've had a lot of Mondays like that. | By Wednesday I'm already saving up for the next one.
+d Mondays are the worst. | Not for me. Monday's the only day I like.
+= On Mondays I'm perfect until about four o'clock. Then one thing goes wrong, and it's like the whole week's already ruined.
+2 Who decides if it's ruined? | Me, I guess. I'm really strict.
+1 That sounds tiring. | It's so tiring. I'm tired of grading myself.
+f Try smaller goals. | I've got an app for smaller goals. I'm failing the app.
+
+# second place|the silver one|looking at the wrong name
+> Hi, I'm {me}. What's something you're proud of?
+! I told somebody I got second, and I didn't say "only."
+= I got second in something last week. It was a pretty big deal. I keep saying "only."
+2 What does the "only" mean? | That I looked at the list and read the other name first.
+1 Second is really good, you know. | You sound like my aunt.
+d So what happened to first? | That's what I've been asking myself for a week.
+= When I was little, I won a spelling thing, and my whole family stood up. I think I've been trying to get them to stand up again ever since.
+2 What did it feel like when they stood? | Like I was allowed to be there. In my own family. That sounds so sad out loud.
+1 I'd chase that, too. | The word was "necessary." I can still see it.
+a They love you no matter what, you know. | You haven't met them.
+
+# the scholarship|keeping the 3.5|the letter from the school
+> Hey, I'm {me}. You look like you're thinking hard about something.
+! I got a 3.52. I cried in a stairwell. It was a good cry.
+= Numbers. I lose my scholarship if I go under a 3.5. I'm at a 3.51. I think about that one all day.
+2 What happens if you lose it? | I go home. And everybody's very nice about it. That's the worst part.
+1 That's a thin line to live on. | It's one bad Thursday wide.
+f Have you tried tutoring? | I'm a tutor.
+= I can't tell what I like anymore. If I like a class, I drop it if it's hard. I'm not learning anything. I'm just not falling.
+2 What did you used to like? | Poetry. Don't tell anyone. I got a B-plus on a poem and never went back.
+1 "Just not falling." I know that one. | It takes all day, not falling.
+d At least it's free money. | It doesn't feel free.
+
+# your sister the doctor|your sister's diploma|the hallway of frames
+> Hi there, I'm {me}. Do you have any brothers or sisters?
+! My sister called me. She said she's jealous of me. Me!
+= One sister. She's a doctor. A real one. She's twenty-eight and she's saved, like, a person.
+2 What's it like, coming after her? | Teachers would say her name to me. Just her name, like a question.
+1 That's a hard one to follow. | She's so nice about it, too. I can't even be mad.
+d You could be a doctor, too! | I faint. I've fainted twice.
+= There's a hallway at home with all her frames. I've got one. It's from a swim team. It says "Participant."
+2 What do you wish yours said? | My name would be nice. It says "Participant," and then there's a line, and nobody filled it in.
+1 I had a participant ribbon, too. | Did yours at least have your name on it?
+a I'm sure they're proud of you, too. | They say so. They say it a little too fast.
+
+# saying yes to everything|the calendar|the thing you forgot
+> Hey, I'm {me}. How's your energy today, from one to ten?
+! I said no to something. I said, "No, thank you." I had to sit down after.
+= A four, but I'm presenting as a nine. I said yes to three things before breakfast.
+2 What happens if you say no? | They'd find somebody else. And they'd like them.
+1 I say yes and then regret it by the door. | I regret it during the word.
+f You need better boundaries. | I said yes to a workshop on that.
+= Last week I forgot a friend I'd promised to help. She said, "It's okay, I know you're busy." I'd rather she'd yelled at me.
+2 Why was that worse? | Because I've been doing all this so nobody would ever be let down by me.
+1 "I know you're busy" stings. | It does! It's so polite!
+d She said it was okay, though. | She said it the way you say it when it's not.
+
+# being on the bench|the bench|warming up for nothing
+> Hi, I'm {me}. Did you play any sports growing up?
+! I played pickup on Saturday. Nobody kept score. I kept asking what the score was.
+= I played basketball for ten years, and I sat for about nine of them. I was very good at clapping.
+2 Why did you stay so long? | I thought if I worked hard enough, somebody would look down the bench and say my name.
+1 Somebody has to be good at clapping. | I was the best. I was all-conference in clapping.
+d At least you made the team. | That's what's on the trophy, basically.
+= I think I'm still doing it. Sitting very straight, being ready. I get to every class early in case somebody picks me for something.
+2 Picks you for what? | I don't know! That's what I can't figure out. I'm just so ready.
+1 I've sat up straight for no reason, too. | My back hurts from it.
+f You should pick yourself. | That was on a poster in the gym.
+
+# the application|the word "unique"|the box for "other"
+> Hey, I'm {me}. Can I ask what you're working on, or is it a sore subject?
+! I sent the application. I wrote a real thing. It might be terrible, but it's real.
+= It's an application. It says, "Tell us what makes you unique." I've had that sentence open for three days.
+2 What have you written so far? | "I." And then I took it out.
+1 I hate that question. | Right? I'm supposed to be special in 250 words.
+f Just make something up. Everybody does. | I did. It was great. It just wasn't me.
+= I looked at everything I've ever done, and I did all of it so I could put it on this. I don't think I'm on here anywhere.
+2 If you were on it, what would it say? | That I like bad movies. That I'm scared. That I'd like somebody to pick me anyway.
+1 I think a lot of people feel like that. | They've got better verbs, though.
+d They only read those for ten seconds. | Great. So I've got ten seconds.
+
+# the clock in your chest|waking up at four|the thing in your chest
+> Hi, I'm {me}. How'd you sleep last night?
+! I slept until six. Six! I called my dad about it.
+= I wake up at four. Every night. My heart's going like I'm late for something. I'm not late for anything. It's four.
+2 What do you do when you're up? | I make a list of what could go wrong. It's alphabetical now.
+1 I've met four in the morning. It's not kind. | Everything's true at four in the morning.
+f No screens before bed. That helps. | I've heard that. From a screen.
+= The doctor says I'm healthy. I kind of wanted there to be something. Then I could fix it. I just feel like if I stop, it'll all fall down.
+2 What's going to fall down? | Everything I'm holding up. I don't even know who asked me to hold it.
+1 That sounds really heavy. | It is. And nobody can see it, so I look great.
+d Everybody's stressed right now. | Then everybody's awake at four. Where are they?
+
+@G
+# the text you didn't answer|leaving him on read|the blue bubble
+> Hey, I'm {me}. Is there anybody you've been meaning to call?
+! I texted him back. It only took me five months. He sent a thumbs-up.
+= Wow. Yes. A friend texted me in the spring, "You around?" I saw it. I still haven't answered.
+2 What do you think he needed? | I found out later. It was a really bad night. He's okay now. I wasn't around.
+1 I've got a text like that. | It just sits there. It doesn't get older, does it?
+f It's not too late to text him. | And say what? "Yes, I'm around"?
+= I was right there. I was watching a show. I thought, I'll get to it later. I think about how easy it would have been.
+2 What do you say to yourself about it? | That I'm the kind of person who sees it and keeps watching.
+1 I'd be thinking about that, too. | I can't even watch that show now.
+d You couldn't have known. | I could have asked.
+
+# cheating on the final|the answer key|your good grade
+> Hi, I'm {me}. If you could take back one thing from this year, what would it be?
+! I told my professor. I'm not going to say it went great. But I slept.
+= That's a big one for a hello. Okay. I cheated on something. It was a while ago. I got an A.
+2 What was it like to get the A? | Everybody said congratulations. I wanted to crawl under the table.
+1 Thanks for telling me. That took guts. | I don't know why I did. You asked like you wanted to know.
+a You know that's really wrong, right? | Yes. I'm the one who brought it up.
+= The worst part is that it worked. Nobody ever found out. So I've got this A, and every time I do well at something, I think, sure you did.
+2 It follows you around? | Like a price tag I can't get off.
+1 I think I'd feel that way, too. | I almost wish I'd been caught.
+d Lots of people cheat. | That's what I told myself while I did it.
+
+# the wall you punched|the hole in the wall|the poster over it
+> Hey, I'm {me}. How would your friends describe you?
+! I took the poster down. I'm going to learn how to fix a wall.
+= They'd say I'm really chill. I am. There's also a hole in a wall that says I'm not.
+2 What happened? | I got mad. About nothing. I put my hand through it, and then I put a poster over it.
+1 I've scared myself like that. | Yeah. Scared is the word. It was so fast.
+d Well, walls can be fixed. | It's not really the wall.
+= My dad used to do that. I promised I'd never. And I looked at my hand, and it was his hand. It looked exactly like his hand.
+2 What did you feel when you saw that? | Like it had been in there the whole time, waiting for its turn.
+1 That must have been awful. | I sat on the floor for an hour, holding ice.
+f Have you tried counting to ten? | I got to about two.
+
+# the lie about your job|the internship you made up|keeping the story straight
+> Hi, I'm {me}. Did you do anything good this summer?
+! I told one person the truth about my summer. They said, "Oh, thank goodness. Me, too."
+= Yeah, I had an internship. No. You know what, I didn't. I told everybody that. I worked at a car wash.
+2 Why'd you just tell me the truth? | I'm tired. And I don't know you.
+1 I'd like to hear about the car wash. | I found eleven dollars and a wedding ring.
+a So you've been lying to everybody? | When you say it like that. Yeah.
+= Now I've got to remember it. My boss had a name. I gave him a dog. People ask about the dog. I feel sick every time.
+2 What are you afraid would happen if you stopped? | They'd look back at everything I ever said and wonder about it.
+1 That sounds like a lot of work. | It's a full-time job. I should put it on my resume.
+f Just say you were joking. | For four months? About a dog?
+
+# what you said to your mom|slamming the car door|the ride back to school
+> Hey, I'm {me}. Have you been home lately?
+! I called my mom. I said it. She said, "I know, honey." She'd kept a plate for me.
+= Two weeks ago. It ended badly. I said something to my mom in the car, and I can't get it back.
+2 Do you want to tell me what it was? | I said, "This is why Dad left." It isn't even true. I just wanted to win.
+1 I've said something I couldn't get back. | It comes out so fast. And then it lives there.
+d Moms forgive everything. | That's sort of the problem.
+= She just drove. She drove me all the way back, two hours, and she carried my laundry up. She said, "Have a good week." That's what gets me.
+2 Why does that part get you? | Because I'd have left me on the side of the road.
+1 She sounds like she really loves you. | She does. That's why it's so bad.
+f Send her some flowers. | I looked. They don't make that card.
+
+# the party in October|the night you don't remember|the person in the pictures
+> Hi, I'm {me}. How was your weekend?
+! I stayed in on Friday. It was boring. I remember all of it.
+= I've got pictures of it. I'm in them. I don't really remember being there.
+2 What's it like to look at those? | Like somebody borrowed me and didn't clean me up after.
+1 I'm glad you're okay. | Yeah. I think I am. I had both my shoes.
+p You know that stuff will ruin your life. | There it is. I was waiting for that.
+= I said something to a girl on my floor that night. I don't know what. She won't look at me. I say sorry to her in my head every morning.
+2 Have you been able to ask her? | I'm scared she'll tell me. Right now it could still be something small.
+1 Not knowing sounds hard. | It could be anything. I keep filling it in.
+d She'll get over it. | You didn't see her face. I didn't, either, I guess.
+
+# stealing from your boss|the forty dollars|the envelope
+> Hey, I'm {me}. Have you ever had a job you really hated?
+! I mailed the forty dollars. No name on it. Then I mailed another letter with my name on it.
+= I had one I loved, actually. A hardware store. The owner taught me to cut keys. I took forty dollars out of the drawer once.
+2 Did he ever find out? | He counted it twice. Then he looked right at me and said, "I must have miscounted."
+1 I took something once, too. | Does yours still bother you?
+d It's only forty bucks. | He gave me a hundred for graduation.
+= He knew. I'm sure he knew. He let me keep working there, and he never locked the drawer. I'd have felt better if he locked the drawer.
+2 Why do you think he left it open? | I don't know. I've been trying to figure that out for two years.
+1 That would bother me, too. | It was open every single day. Just open.
+f Pay him back, and you're even. | I tried to picture it. It doesn't come out even.
+
+# the friend you dropped|walking past her|the back way to class
+> Hi, I'm {me}. What was high school like for you?
+! I took the regular way to class. She was there. I said hi. She said it back.
+= Good, once I got in with the right people. I had to drop somebody to do it. She goes here, too. That's my luck.
+2 What was she like? | Funny. Weird. She made me a birthday cake shaped like a shoe.
+1 I've traded a friend for a table, too. | It was a really good table. It wasn't worth it.
+a That was a rotten thing to do. | Yep. I've got no argument.
+= I take a long way to class so I won't pass her. She waved once. She's not even mad. I pretended to look for something in my bag.
+2 What would you say to her if you could? | "You didn't do anything. It was me." And then I'd run.
+1 I think I'd take the long way, too. | It adds nine minutes. I've been late since August.
+d That was high school. Everybody was awful. | She wasn't.
+
+# the search history|the thing you do at night|clearing it every morning
+> Hey, I'm {me}. Is there anything you'd change about yourself if you could?
+! I told one friend about it. A real one. He said, "Okay. Me, too."
+= Yeah, one thing. I'm not going to say it out loud. It's a thing I do at night, and I hate it, and I do it again.
+2 You don't have to say it. How long has it been? | Since I was thirteen. I've quit about four hundred times.
+1 I've got things I hate and still do. | Really? You don't look like it. I guess I don't, either.
+p You need to stop that. It's poison. | Wow, thanks. I hadn't thought of that.
+= In the morning I clear it all, and I go be a nice person. People say, "You're so nice." And I think, you wouldn't say that at one in the morning.
+2 Does anybody know about it? | Nobody. You're the first, and I didn't even tell you.
+1 Being two people is lonely. | That's it. They like the morning one.
+f There are apps that block that stuff. | I know how to get around all of them. I set them up.
+
+# the dog you were supposed to watch|the open gate|your little brother's face
+> Hi, I'm {me}. Did you have any pets growing up?
+! I told my brother it was me. He said he knew. He was eight. He's known the whole time.
+= We had a dog. Biscuit. I'm the one who left the gate open. I've never told anybody that.
+2 What did you tell them? | I said it must have been the wind. Everybody said, "Oh, that wind."
+1 I'm so sorry. How old were you? | Thirteen. Old enough to close a gate.
+d That happens to lots of dogs. | It happened to mine.
+= My little brother put up signs. He drew them. I helped him tape them up. I helped him, and I didn't say anything.
+2 What was that like, holding the tape? | I was hoping he'd look at me and just know, so I wouldn't have to say it.
+1 You were a kid, and you were scared. | I was. I'm not a kid now, though, and I still haven't said it.
+a You should have told him the truth. | I know. That's kind of the whole story.
+
+@Q
+# the stars app|the size of it|feeling like a dot
+> Hey, I'm {me}. Do you ever think about the big questions, or is that just me?
+! I went out and looked up again. I felt small, but it was a better small.
+= I've got an app that shows you the stars. I looked at it for an hour last night, and then I couldn't do my homework. What's homework to a star?
+2 What did it make you feel? | Small. Like a dot on a dot. It was sort of nice, and then it wasn't.
+1 I get that way outside at night. | Right? And then you go back in, and there's a quiz.
+d Ha. I've used that excuse, too. | I wasn't making an excuse.
+= So either all that is there for nothing, and we're a rounding error, or it's there on purpose. I can't decide which one's scarier.
+2 What makes "on purpose" scary? | Then somebody's got a purpose. And I'm just here eating cereal.
+1 I've gone back and forth on that, too. | How do people go to brunch?
+a It obviously didn't come from nothing. | "Obviously" isn't an answer. I'm in a science class.
+
+# the debate you won|the debate club|your closing argument
+> Hi, I'm {me}. What do you like to argue about?
+! I lost an argument on purpose. Well, I asked a question and listened. It felt like losing.
+= Anything. I did debate for four years. I once argued that God isn't real, and then I had to switch sides and argue that he is.
+2 Which side did you do better on? | I won both. That's what bothers me.
+1 I'd be scared to debate you. | You should be. I made a kid cry once.
+a So you'll just say anything to win? | That's the sport, yeah.
+= After you win both sides, you start to think there aren't any sides. There's just whoever talks faster. I don't like that. I'd like something to be true when I'm not talking.
+2 What do you wish was true? | That people matter. I can argue it. I'd like it to just be so.
+1 I'd want that, too. | Finally. Somebody who isn't taking notes.
+f You should read some good books on it. | I've read them. They argue faster than me.
+
+# the frog in biology|the frog|what you're made of
+> Hey, I'm {me}. Learn anything good in class lately?
+! I looked at my hand for a while today. I'm still not over it.
+= We cut up a frog. Everybody was grossed out. I thought it was the most beautiful thing I've ever seen, and I had nobody to tell.
+2 What was beautiful about it? | It's all folded up in there, and it all fits. Like somebody packed it who really loved packing.
+1 Tell me. I like a good frog story. | Its heart was the size of a pea. It had a whole job.
+d Gross! | Yeah, that's what everybody said.
+= But then the professor said it's just parts. And I'm just parts. And I thought about my little cousin, and I thought, no, she isn't.
+2 What makes her more than parts? | If she got hurt, I wouldn't say, "Oh, the parts." I'd run.
+1 I don't think she is, either. | I can't prove it, though. There's no lab for it.
+a Science can't explain everything, you know. | I like science. I'm not mad at science.
+
+# your list of bad things|the news|the list you keep
+> Hi, I'm {me}. What do you wish you could ask God, if he'd answer?
+! I added something good to the list. It's not a very long list, that side.
+= I've got a list. In my phone. Every time I read something awful in the news, I write it down, and I write, "Explain this one."
+2 How long is it? | Two hundred and six. I started it in ninth grade.
+1 I've got a few I'd put on there. | Go ahead. There's room.
+d The news is always bad. Turn it off! | It's still happening when it's off.
+= I don't do it to be mean. I think I started it because I thought somebody was going to answer. You don't write to somebody you think isn't there.
+2 Do you still think somebody might answer? | Some days. I still number them. So I guess I do.
+1 That sounds like a kind of prayer. | Don't tell anyone. I've got a reputation.
+a God has a reason for all of it. | For number forty? I don't think you want to say that.
+
+# all the religions|the world religions final|the chart
+> Hey, I'm {me}. Did you grow up with any kind of faith?
+! I found one that didn't fit in my chart. You know which one.
+= None. So I took a class on all of them. I made a chart. I got an A, and I'm more confused than before.
+2 What was on the chart? | What each one wants you to do. Pray like this, eat like that, be like this.
+1 I'd like to see that chart. | It's color-coded. You'd need a table.
+a They can't all be right, you know. | Thanks. That was the first slide.
+= They've all got a ladder. Different rungs, but it's always a ladder. And I'm sitting at the bottom of eleven ladders thinking, I don't like heights.
+2 What would you want instead of a ladder? | For somebody to come down, I guess. That'd be new.
+1 I'm no good at ladders, either. | People make it look easy. They post about their rungs.
+d They're all about being nice, basically. | They're really not. I've got a chart.
+
+# the coincidence|missing the bus|five minutes
+> Hi, I'm {me}. Has anything ever happened to you that you couldn't explain?
+! I'm keeping track now. That's three things this week. I'm not saying anything. I'm just counting.
+= Yes, and it bugs me. I missed a bus once, and I was so mad, and then the bus got hit. I was five minutes late to it.
+2 What did you do when you found out? | I sat down on the curb. I said thank you. I don't know who to.
+1 Wow. I'm glad you missed it. | Me, too. I've never been glad to be late since.
+d Lucky! | That's the word everybody uses. I don't think I like it.
+= But there were people on it. That's the thing. So if somebody made me late, why didn't they make everybody late? I can't be special. I was late because I couldn't find a sock.
+2 That's a heavy thing to be left with. What do you do with it? | I feel like I owe somebody something. I don't know what it is.
+1 I don't know the answer to that. | Good. Everybody else tells me one.
+f Try not to think about it too much. | I've tried. It's been three years. I still have the sock.
+
+# your robot friend|asking the computer|the box that says sorry
+> Hey, I'm {me}. Who do you talk to when you've got a real question?
+! I asked a person today. It took longer. They made a face I liked.
+= You're going to laugh. I ask the computer. I asked it last night if there's a God. It gave me five bullet points.
+2 What did you want it to say? | Yes or no. Or "Why do you ask?" It didn't ask me why.
+1 I won't laugh. I ask it things, too. | It's always there, and it's never busy. That's sort of sad, though.
+d Never trust those things! | I don't trust it. It just picks up.
+= So why do you ask? That's what I said to myself after. I was sitting there at one in the morning, asking myself what I was asking.
+2 What did you come up with? | I think I wanted to know if anybody's home. In the universe. Bullet points didn't cover it.
+1 I've had those nights. | They're quiet, aren't they?
+a You should have asked a real person. | Nobody's awake. Or they are, and they're asking it, too.
+
+# the museum|the old painting|crying at a painting
+> Hi, I'm {me}. What's the last thing that really moved you?
+! I went back and looked at it on my phone. It's not the same, but it's still something.
+= A painting. I went on a trip and saw this old painting of a woman holding a baby, and I cried in front of a tour group.
+2 What was it about her face? | She looked like she knew what was going to happen, and she was holding him anyway.
+1 I've cried at stranger things. | Like what? No, don't tell me. I'll feel normal.
+d I don't really get art. | I don't, either. That's why it was weird.
+= I don't believe any of it. I'm not anything. But somebody painted that five hundred years ago, and it got me right here. Why would a made-up thing do that?
+2 What do you think it was touching? | Something I don't have a word for. Like being homesick for a place I've never been.
+1 I've wondered about that, too. | It followed me around all day. In the gift shop, even.
+a Maybe it's not made up. | Maybe. You said that pretty fast.
+
+# the funeral|what they said at the funeral|"a better place"
+> Hey, I'm {me}. Do you think there's anything after this life?
+! I asked my aunt what she believes. She told me the whole thing. We burned the rice.
+= I went to a funeral this summer. Everybody kept saying, "He's in a better place." And I thought, how do you know? Who checked?
+2 Who was it? | My uncle Ray. He taught me to whistle.
+1 I've thought that at a funeral, too. | You can't say it, though. Everybody's holding a plate.
+d People just say that to be nice. | I know. I wanted it to be more than nice.
+= I wanted it to be true so badly that I didn't trust it. Do you know what I mean? If you want something that much, you'd believe anything.
+2 What would help you trust it? | Somebody who went and came back, I guess. That's not a lot to ask.
+1 I know just what you mean. | Good. I thought I was being cold.
+a Wanting it doesn't make it false. | It doesn't make it true, either.
+
+# the simulation|the video about the simulation|the glitch
+> Hi, I'm {me}. What's the strangest thing you've been thinking about lately?
+! I hugged my mom, and I thought, nope. That's not a program.
+= That none of this is real. There's a video. It says we're all in a computer, and somebody's running it.
+2 Do you believe it? | On Tuesdays. The rest of the time, I've got laundry.
+1 I went down that hole once. | Did you come out? I'm still in there.
+d Those videos are so dumb. | It had six million views.
+= But listen. If somebody made it, then somebody made it. I got to the end of the video, and I'd just gone the long way around to God. I was so annoyed.
+2 What would you want to know about whoever made it? | If they like us. Or if we're just on in the background.
+1 Ha! I like that you got there yourself. | It was forty minutes, with ads.
+a So you do believe in God, then. | I believe in a guy with a laptop. Let's not get carried away.
+
+@F
+# two houses|the two bedrooms|the bag that stays packed
+> Hey, I'm {me}. Where's home for you?
+! I unpacked the bag. All the way. I put it under the bed.
+= Which one? I've got two. Mom's on weekdays, Dad's on weekends. I've got two toothbrushes and no idea which one's mine.
+2 When did it turn into two? | I was ten. They sat us on the couch. The couch went to my dad.
+1 Two of everything sounds nice and isn't. | Yes. That. Everybody says, "Two Christmases!"
+d Two Christmases, though! | I knew you'd say that.
+= I still keep a bag packed. I live here, and I've got a bag by the door, like somebody's going to honk. I don't know who I think is coming.
+2 What would it take to unpack it? | A place where nobody's going to sit me down on a couch, I think.
+1 I'd probably keep one, too. | It's got one sock in it and a granola bar.
+f You should talk to a counselor. | I did. She told me to unpack it.
+
+# your dad's chair|the chair at the table|setting four plates
+> Hi, I'm {me}. What's your family like?
+! We moved the chair to the window. My mom sits in it now. It's better.
+= Loud. Good. There's four of us. Three of us. I still say four. My dad died two years ago.
+2 I'm sorry. What was he like? | He whistled. All the time. Badly. The house is so quiet now.
+1 I'm so sorry. I'd still say four. | Thank you. People usually go, "Oh," and look at their shoes.
+d He's in a better place now. | Everybody says that. I liked him in this place.
+= Nobody sits in his chair. Nobody ever said not to. My little cousin sat in it at Thanksgiving, and the whole table just stopped.
+2 What did you want to do? | I wanted to yell. And then I wanted her to stay there. Both. At the same time.
+1 I can picture how quiet that got. | You could hear the gravy.
+f It's good to start using it again. | It's not on a schedule.
+
+# the hospital waiting room|the vending machine|the surgery that didn't work
+> Hey, I'm {me}. Is there anything I could pray about for you?
+! She laughed on the phone. A real one. I'm not saying it was the praying. I'm just telling you.
+= That's a loaded one. I prayed once. For my mom. In a hospital, next to a vending machine. It didn't go my way.
+2 What happened? | The surgery didn't work. She's still here. She's just not the same person.
+1 I'm sorry. That's a hard place to pray. | It hummed the whole time. I can't stand that sound now.
+a God always answers, just not how we want. | Please don't do that one.
+= I didn't ask for a lot. I asked for one thing. I was really polite about it. And I haven't talked to him since. I figured we were done.
+2 What would you say now, if you did talk to him? | "Where were you?" I think that's it. Just that.
+1 I'd have stopped talking, too. | Thanks. I thought you'd argue.
+f You should try praying again. | You first.
+
+# the church that split|the parking lot meeting|the hymnals in the trash
+> Hi, I'm {me}. Have you ever been part of a church?
+! I drove past the building. I didn't speed up this time.
+= I was, until they had a fight about it. My family's church split in half. In a parking lot. I was twelve. There was yelling.
+2 What do you remember about that day? | My Sunday school teacher yelled at my dad. She used to give me gum.
+1 That's awful for a twelve-year-old. | I sat in the van with my brother and turned up the radio.
+d Every church has some drama. | It wasn't drama. It was my whole life.
+= Those people taught me "love one another." We had a song about it, with hand motions. And then they wouldn't look at each other at the grocery store.
+2 What did that do to how you see God? | I guess I thought if he couldn't get them to get along, what's he actually doing?
+1 I'd have a hard time with that song. | I still know the motions. I hate that.
+a You can't judge God by people. | They're who he sent, though.
+
+# your brother in jail|the visiting room|telling people he's traveling
+> Hey, I'm {me}. Do you have a big family?
+! I went to see him. He asked what you were like. I said, "Kind of nosy." He laughed.
+= One brother. He's traveling. That's what I tell people. He's in jail. I don't know why I just told you that.
+2 What's it like when you go see him? | He makes jokes the whole time. Then I get to the car, and I can't start it.
+1 Thanks for telling me. I'll be careful with it. | Okay. Thank you. Nobody here knows.
+p What did he do? | See, this is why I say he's traveling.
+= We had the same house, the same parents, the same bunk bed. He was on top. I don't get why I'm the one who's out here.
+2 Do you feel bad about being out here? | Every time I eat something good.
+1 I'd ask that question, too. | There's no answer. I just got the bottom bunk.
+d He made his choices, and you made yours. | You make it sound so neat.
+
+# the adoption papers|the folder|the name on the first page
+> Hi, I'm {me}. What's something most people don't know about you?
+! I asked my mom to show me the folder. We read it together. She cried more than I did.
+= I'm adopted. I don't mind people knowing. What they don't know is that there's a folder, and I've never opened it.
+2 What do you think is in there? | A name. A reason. I don't know which one scares me more.
+1 I'd have a hard time opening it, too. | It's blue. It's just a blue folder. It's not a bomb.
+f You should open it. You'll feel better. | Will I? You sound pretty sure.
+= I love my mom and dad. They picked me. Everybody says so. But you only get picked if somebody else put you down first. I think about that.
+2 What do you wish you could ask? | Did you look at me first? That's all. I just want to know if she looked.
+1 I think I'd wonder about that, too. | I'm fine! I'm just also not.
+d But you got a great family out of it! | I did. That's not the part I'm talking about.
+
+# being the translator|the bank letters|your mom's phone calls
+> Hey, I'm {me}. What's your family doing this weekend?
+! I told my mom I was tired. In her language. I'd never said it. She said, "Me, too, my heart."
+= Calling me, probably. I translate for my parents. I've been on the phone with the bank since I was nine.
+2 What was that like at nine? | I had a very serious phone voice. They used to call me sir. Or ma'am. Never kid.
+1 That's a lot of grown-up stuff for a kid. | I knew what a mortgage was before I knew how to ride a bike.
+d That's such a great skill, though. | Everybody says that. It's on my resume.
+= They came all this way for me. So I can't be tired, and I can't be sad, and I really can't fail. What would I even say? "Thanks for crossing an ocean. I'm bored"?
+2 Who looks after you? | Huh. I look after me. I'm good at it. I've got the voice for it.
+1 That's a huge thing to be somebody's reason. | It is. They don't mean it to be. It just is.
+f You need to put yourself first sometimes. | You've never met my grandmother.
+
+# the man at church|the man in the front row|nobody believing you
+> Hi, I'm {me}. How do you feel when somebody brings up God?
+! I told one more person. She believed me before I was finished.
+= Honestly? My stomach hurts. There was a man at our church. He hurt somebody I love. He sat in the front row.
+2 I'm so sorry. Did anybody do anything? | They asked us to pray for him. For him.
+1 That's evil. I'm so sorry. | Thank you for calling it that. Nobody would call it that.
+a Not all churches are like that. | I didn't say they were. I said ours was.
+= And people say God sees everything. So he saw that. That's supposed to make me feel better, and I've never once figured out how.
+2 What do you wish he'd done? | Stood up. In front of everybody. I wish somebody had just stood up.
+1 I don't have a quick answer for that. | Good. If you did, I'd leave.
+f You need to forgive so you can heal. | No. Don't. Don't do that.
+
+# your best friend's baby|the baby shower|being the one who left
+> Hey, I'm {me}. What's going on in your world lately?
+! She put the baby on the phone. It breathed at me. I'm in love.
+= My best friend from home had a baby. She's nineteen. I'm over here with a meal plan, and she's got a person.
+2 How's she doing? | She says she's great. She texts me at three in the morning, so I don't know.
+1 Wow. That's a big change for you both. | We used to split a milkshake. That was, like, a year ago.
+d That's what happens when you're not careful. | She's my best friend. Watch it.
+= We said we'd get out of there together. I got out. She held up the little shoes on the phone, and I said, "So cute!" and I felt like I'd left her on the side of a road.
+2 What do you wish you could do for her? | Be there at three in the morning. I'm four hours away with a chemistry book.
+1 I think I'd feel that, too. | I bought a tiny hat. That's all I've done. A hat.
+f Go visit her on the weekend. | I don't have a car. I've got a hat.
+
+# the inhaler|your little sister's breathing|the ambulance
+> Hi, I'm {me}. What scares you the most?
+! She ran a mile. A whole mile! She sent a video. She looked so mad.
+= That's not a small question. My little sister's asthma. I used to sleep on her floor and listen.
+2 What were you listening for? | The next one. You hear one breath, and you wait for the next one.
+1 She's lucky you were on that floor. | I'm not on it now, though. That's the thing.
+d They've got really good medicine now. | I know. I've read every label.
+= Now I'm at college, and my phone rings, and my whole body goes. Nobody's on the floor. I can't be here and there. I'm not big enough.
+2 What do you do with that at night? | I say her name. I don't know who I'm saying it to. I just say it till I fall asleep.
+1 I'd be scared of my phone, too. | I've got it on the loudest setting. People hate me in class.
+f Worrying won't help her. | You sound like my dad. He's awake, too.
+
+@B
+# the perfect parking spot|parking on Spring Street|the good spot
+> Hey, I'm {me}. How's your day going so far?
+! I found another good spot. I sat in it and thought about what you said. It was a very short sit.
+= Amazing, honestly. I got a parking spot. Right in front. I might not move the car until May.
+2 What would make it an even better day? | Nothing. This is it. This is the top. Is that sad?
+1 That's a real win around here. | Thank you! Nobody else gets it!
+d Ha. Must be nice. | It is nice. That's what I'm saying.
+= I told three people about the spot. And then I kind of ran out. I thought, okay, so that's what I've got. A spot. What did I want to happen?
+2 What did you want to happen? | I don't know. I got what I wanted, and it lasted until about lunch.
+1 I've run out of a good day before. | It's like when a song ends and you're just in a car.
+f Set some bigger goals. | I didn't have a goal. I had a parking spot.
+
+# the weekend|living for the weekend|Sunday at four
+> Hi, I'm {me}. What are you looking forward to?
+! It was Sunday at four, and I was okay. I noticed. I looked at the clock and everything.
+= Friday. It's always Friday. Ask me on Saturday, and it's still Friday, I just missed it.
+2 What happens on Friday? | The same thing as last Friday, but I've got a different shirt.
+1 I've lived from Friday to Friday, too. | It goes fast, doesn't it? I'm going to be forty.
+d Same! Weekends are the best. | Yeah. They're all right.
+= There's this thing that happens on Sunday, about four o'clock. It gets really quiet, and I feel like I forgot something. I check my pockets. It's not in my pockets.
+2 What do you think you forgot? | I don't know. That's what bugs me. It's something big. It's not my keys.
+1 I know that four o'clock. | You do? I thought it was just me and the laundry.
+f That's just the homework you put off. | I did my homework. I checked.
+
+# the money plan|being rich by thirty|the boat
+> Hey, I'm {me}. What would your perfect life look like?
+! I asked my uncle if the boat made him happy. He said, "Which one?"
+= A boat. A big one. I'm going to make a lot of money, and I'm going to be so relaxed.
+2 Who's on the boat with you? | Huh. I've never put anybody on it. It's just me and a really nice chair.
+1 I'd come out on the boat. | You can come. Bring snacks.
+p You can't take it with you, you know. | I'm nineteen. I haven't even got it yet.
+= My uncle's got one. A real one. He's in the driveway cleaning it every weekend. I don't think I've ever seen it wet.
+2 What's he like, your uncle? | Rich. Tired. He calls me to talk about the boat, and then he doesn't hang up.
+1 That's kind of a sad boat. | It's a beautiful boat! And yeah. It's so sad.
+d At least he's got one. | That's what I used to say.
+
+# the show you're watching|season nine|"Are you still watching?"
+> Hi, I'm {me}. Seen anything good lately?
+! It asked if I was still watching. I said no. I went outside, and it was still light out.
+= I'm on season nine of a show I don't like. I need to know what happens, and nothing's happened since season four.
+2 What keeps you going? | It knows when I'm done with one, and it starts the next one. Nobody asks me anything.
+1 I've finished some very bad shows. | Then you understand the commitment.
+d You're wasting your life! | Okay, Mom.
+= Then the screen goes black, and it says, "Are you still watching?" And I can see my own face in it. That's the part of the show I hate.
+2 What do you see when that happens? | Somebody lying down who's not tired. I don't know who asked for that.
+1 I hate that screen, too. | They should warn you. "This next part is you."
+f Delete the app. | I did. I know the password by heart.
+
+# being a good person|the shopping cart|the good person test
+> Hey, I'm {me}. Can I ask, do you think you're a good person?
+! I left a cart in the lot the other day. In the rain. I went back for it. I was mad the whole way.
+= Yeah, I do! I put my shopping cart back. Every time. You can tell everything about a person by the cart.
+2 Has the cart ever let you down? | Once. My ex put the cart back, and then, well. So it's not a perfect system.
+1 I put mine back when it's not raining. | Honest. I respect that. I'm keeping an eye on you.
+a Nobody's good enough for God, though. | Whoa. I'm just talking about carts.
+= I do think about it, though. I do the nice thing, and I look around a little to see if anybody saw. So was it for the cart, or was it for me?
+2 What do you think? | Some of both. More me. That's kind of ruined the cart for me.
+1 I look around, too. | Everybody does! There's a whole parking lot of us!
+d You're overthinking a shopping cart. | Probably. I've got a long walk back from it.
+
+# your backup plan|not picking|the fence
+> Hi, I'm {me}. How'd you end up here at school?
+! I picked something. It was a sandwich, but I didn't ask anybody first.
+= I got into four places, and I couldn't choose, so I let my dog pick. I put the hats on the floor.
+2 How do you feel about the dog's choice? | He went for the one that smelled like bacon. So, about the same as everybody.
+1 That's better than how I picked. | He was very sure of himself. I was jealous.
+a You can't make decisions like that. | It worked out! I think! I can't tell!
+= I do that with everything. I don't pick. People ask what I believe, and I say, "Oh, I'm open." I've been open since eighth grade. Nothing's come in.
+2 What are you afraid of, if you pick? | Being wrong. If I stand on the fence, I can see both yards.
+1 I like to keep my options open, too. | It's drafty, though. Isn't it?
+d Being open-minded is great. | Is it? It feels like a house with no doors.
+
+# your grandpa's farm|the farm|the tomato
+> Hey, I'm {me}. Are you a city person or a country person?
+! My grandpa mailed me a tomato. It didn't make it. I loved it so much.
+= Country. My grandpa's got a farm. He gets up at four and says good morning to the dirt. I'm a lot more normal than that.
+2 What does he say to the dirt? | "Well, let's see what you've got." Every day. Like it's a friend.
+1 I think I'd like your grandpa. | Everybody does. He'd give you a tomato in, like, a minute.
+d Four in the morning? No, thanks. | It's not for everybody.
+= He says grace over one tomato. One. Standing up, in the kitchen, with his hat off. I've got everything, and I don't think I've ever been that happy about anything.
+2 What do you think he's got? | I don't know. He knows who to thank. I just say "nice" and keep eating.
+1 One tomato. I love that. | He cries sometimes. Over the tomato! He's a big guy!
+f You should be more grateful. | I know. It says so on a mug I have.
+
+# the gym at six|the mirror|the guy who's never done
+> Hi, I'm {me}. What do you do to relax?
+! I skipped a day. I ate a waffle. Nobody came to get me.
+= I lift. Six in the morning, every day. It's not relaxing, but afterward I'm allowed to relax.
+2 Who's allowing it? | Me. I'm the boss. I'm a pretty bad boss, now that I think about it.
+1 Six in the morning! I'm impressed. | It's just me and an old guy named Walt. Walt's a machine.
+d I should really get to the gym. | That's what everybody says to me. Every time.
+= I got to the number I wanted. I'd been trying for a year. I looked in the mirror, and I waited to feel it. And I thought, okay, ten more pounds.
+2 What did you think you'd feel? | Done. I wanted to feel done. I don't think Walt's ever felt it, and he's seventy.
+1 It moved on you, didn't it? | It moved! I was right there, and it moved!
+f You need to learn to love yourself. | That's written on the mirror. It's a sticker.
+
+# the closet full of shoes|the packages|the new pair
+> Hey, I'm {me}. I like your style. Where do you shop?
+! I sent a pair back. I wrote "changed my mind" on the form. I really did.
+= Thank you! Everywhere. I've got a package coming. I've always got a package coming. The guy at the desk knows my birthday.
+2 What's the best part of getting one? | The day before. When it says, "Arriving tomorrow." That's the best day.
+1 I love getting mail, too. | It's like somebody remembered you! It's you, but still.
+p Do you really need all that? | No. Do you need to say it like that?
+= Then I open it, and I'm so happy, for about as long as it takes to fold the box. And then I'm on my phone again. I'm not even looking for shoes. I don't know what I'm looking for.
+2 If it came in a box, what would it be? | Something that's still good the next day.
+1 I know that fold-the-box feeling. | It's so quick! You could time it!
+d Retail therapy! It works. | It works until about dinner.
+
+# not needing anything|your list of nothing|the quiet when it's fine
+> Hi, I'm {me}. If you could ask for one thing, anything, what would it be?
+! I thought of something to ask for. It took me two days. I'm not telling you yet.
+= Nothing. I'm good. I've thought about it. My family's nice, my grades are fine, I had a good breakfast. I'm so boring.
+2 Do you ever wish you weren't? | Sometimes I think I'm supposed to be going through something. Everybody's got a story.
+1 That sounds like a really good life. | It is! I feel bad about it!
+d Must be nice. | It is nice. People say it like I stole it.
+= Here's the thing, though. If it's all this good, and I still lie there at night and think, "Is this it?" then I don't have an excuse. There's nothing left to fix.
+2 What do you do with "Is this it?" | I roll over. I've never said it to anybody. It sounds so spoiled.
+1 I don't think that's spoiled. | No? It feels like complaining about dessert.
+f Try volunteering somewhere. | I do. On Tuesdays. They're very nice. See? It's fine.
+
+@H
+# the Christmas play|being a sheep|the line you forgot
+> Hey, I'm {me}. Did your family go to church at all?
+! I remembered the line. It was "Don't be afraid." I'd been trying to think of it for ten years.
+= Christmas and Easter. I was a sheep in the play. Four years in a row. I never got promoted.
+2 What do you remember about being a sheep? | It was hot in there. I could see the baby through the ear hole. It was a real baby one year.
+1 I was a tree once. | So you know. It's lonely back there.
+d Everybody was a sheep once. | I was a good one, though.
+= One year I got to be the angel. I had one line. I got up there and looked at everybody, and it was gone. My mom was mouthing it at me from the third row.
+2 What did it feel like up there? | Bright. And I thought, I've got something really important to say, and I don't know what it is. I still get that.
+1 I'd have run. | I waved. The angel of the Lord waved at them.
+f You should go again this Christmas. | Maybe. I don't fit in the sheep anymore.
+
+# the offering envelope|the quarter|the man with the candy
+> Hi, I'm {me}. What's your best memory from when you were little?
+! I found out his name. The candy man. It was Harold. I sent a card.
+= There was a man at church who gave me a butterscotch every Sunday. I went for the butterscotch. I still think of God and I taste butterscotch.
+2 What was he like? | Old. He had huge hands. He'd say, "There's my friend," like he'd been waiting all week.
+1 That's a great way to think of God. | I never told anybody that. It sounds silly.
+d Free candy! That'd get me, too. | It wasn't just the candy.
+= Then we moved, and we didn't find another church, and nobody was waiting for me anywhere on Sundays. It just stopped. I didn't quit. I just never had another butterscotch.
+2 Do you miss it? | I didn't think so. Then I smelled it on somebody on the bus, and I almost followed them off.
+1 Things just stop like that sometimes. | Nobody even decided. That's what's odd about it.
+f There are lots of churches in town. | I know. I walk past them. I look at the doors.
+
+# your confirmation name|picking a saint|the cake
+> Hey, I'm {me}. Do you have a middle name? I collect them.
+! I looked up my saint. It turns out he was a mess for years first. I like him more now.
+= I've got two! One's from confirmation. You pick a saint. I picked mine because he had a sword.
+2 Did you ever find out who he was? | No. I wrote a whole page on him, too. I copied it. In church class.
+1 A sword's a pretty good reason. | I was thirteen. It was a really good sword.
+a You're supposed to take that seriously. | I was thirteen!
+= There was a cake with my name on it, and everybody clapped, and my aunt said, "Now you're an adult in the church." I haven't been back. I thought it was a graduation.
+2 What did you think you were graduating from? | God, I guess. Isn't that terrible? I thought, great, I passed.
+1 I think a lot of people felt that way. | There should've been smaller cake.
+f You could always go back. | I know where it is. That's not the hard part.
+
+# the summer mission trip|the house you painted|crying on the bus
+> Hi, I'm {me}. When was the last time you felt really close to God?
+! I messaged one of the kids from the trip. He's sixteen now. He remembered my name.
+= Oh, wow. You just go right for it. A mission trip, when I was sixteen. We painted a house. I cried on the bus home, and I said I'd never be the same.
+2 What was it that got to you? | The lady whose house it was made us lunch. She had nothing. She made us so much lunch.
+1 I've had a bus ride like that. | Everybody was crying. It was a very wet bus.
+d Those trips are such a rush. | Yeah, that's what I decided it was. A rush.
+= I was the same in about nine days. I counted. I yelled at my brother about a charger. I've been kind of embarrassed about it ever since, like I'd told God a big lie.
+2 Have you ever told him that? | No. I've sort of been avoiding him. Like when you owe somebody money.
+1 Nine days is longer than I'd have lasted. | Ha. Thanks. It was a really good nine days.
+p You've got to stay on fire for him. | Yeah. They said that on the bus.
+
+# praying before exams|the deal you made|only praying in October
+> Hey, I'm {me}. Do you ever pray?
+! I prayed, and I didn't ask for anything. It was so short. I didn't know what else to say!
+= Before exams. I'm very religious in October and December.
+2 What do you say? | "Hey, it's me. I know. I know. But listen." Every time.
+1 I've prayed some last-minute ones, too. | They're the most honest ones. I was sweating.
+a God isn't a vending machine. | Wow. I didn't say he was.
+= I made a deal with him once. I said, "If I pass this, I'll come back." I passed. I got a B! And I walked right out of there and got tacos.
+2 Did you ever think about that deal again? | Every time I have tacos. I think he's got it written down somewhere.
+1 I've broken a few of those deals. | What'd you get for yours? I got tacos.
+d Everybody makes that deal. | I bet they do. I wonder if anybody ever paid.
+
+# your parents' question|Sunday phone calls|what you had for lunch
+> Hi, I'm {me}. Do your parents ask you a lot of questions?
+! I told my mom I hadn't been going. She said, "I know, honey." How do they always know?
+= One. Every Sunday, one o'clock. "Did you go to church?" And I say, "It was good." I look up the sermon so I've got something to say.
+2 What do you think she's really asking? | If I'm okay, probably. And I'm telling her what the sermon was about.
+1 That's a lot of homework for a lie. | I take notes! I take better notes than people who go!
+a You're lying to your own mother. | Yes. I got there before you did.
+= Here's what's dumb. Some of them are good. I had one last week about a lost sheep, and I sat there on my bed and got all choked up. For research.
+2 What got you about the sheep? | That he went out and looked. I thought he'd just wait and be mad.
+1 I like that one, too. | It's a really dumb sheep. I felt for it.
+d Hey, watching online counts! | I was watching so I could lie. I don't think it counts.
+
+# youth group leader|the lock-in|the kids who looked up to you
+> Hey, I'm {me}. Were you a leader of anything in high school?
+! One of those kids texted me. I told her the truth. She said, "Okay. That helps, actually."
+= I led a small group at my church. Ninth graders. They thought I had it all figured out. I had a guitar.
+2 Did you feel like you did? | No. I'd look stuff up in the parking lot, and then go in and say it with my eyes closed.
+1 I bet they loved you. | They made me a shirt. I can't throw it out, and I can't wear it.
+d The guitar always works. | It does. That's kind of the problem.
+= Then I got here, and nobody knew I was that person. So I just wasn't. It took one weekend. If it was real, wouldn't it take longer than a weekend?
+2 What do you think was real about it? | Those kids. I really cared about those kids. The rest of it, I'm not sure.
+1 I've asked myself that, too. | You have? You've got the look of somebody who hasn't.
+f Get plugged in here, and it'll come back. | "Plugged in." I used to say that to people.
+
+# the Bible verse on your wall|the verse from your grandmother|reading past the poster
+> Hi, I'm {me}. Do you have any favorite quotes or anything?
+! I read the page before the verse, too. It's a whole letter. Nobody told me it was a letter.
+= There's one on my wall. It's a Bible verse. My grandmother stitched it. I've seen it every day for years, and I couldn't tell you what it says.
+2 What do you remember of it? | "I can do all things." And then the frame covers the end.
+1 I've got things on my wall I don't see, too. | It's got a little bird on it. I know the bird really well.
+a That one's about suffering, you know. | I did not know that. Thanks for that.
+= She gave it to me the day I left. She said, "Don't just hang it up." I hung it up. I hung it up that night. I even used a level.
+2 What do you think she meant? | That it's supposed to do something. And I made it a decoration. I think I'm sort of like that, too.
+1 She sounds like somebody I'd listen to. | You don't have a choice with her. She's four foot ten.
+f You should read a verse a day. | There's an app. It sends me a picture of a mountain.
+
+# giving something up for Lent|the chocolate|the forty days
+> Hey, I'm {me}. What's the hardest thing you've ever given up?
+! I had some chocolate and said thank you for it. Out loud. My roommate was worried.
+= Chocolate! For Lent! Every year! I'm not sure I even believe in it, and I've never once cheated. Isn't that strange?
+2 Why do you think you keep doing it? | It's the one thing I do for God that I can count. Forty days. Done. Check.
+1 I'd have cheated by lunch. | You've got to hide it from yourself. I've got a system.
+d Dark chocolate doesn't count, though. | It counts! I've looked into it!
+= On Easter I eat a whole rabbit. The ears, everything. And I feel so good, and then it's Monday, and I don't think about him again until next year. Do you think he likes the chocolate thing?
+2 What do you hope he thinks of it? | I hope he thinks it's sweet. I'm scared he's going, "That's it? Chocolate?"
+1 I've wondered that about things I do. | He's never said. I leave him room to say something.
+a He wants your heart, not your candy. | See, I don't know how to give that one up.
+
+# the ring from your grandparents|fifty-one years|the promise in the ring
+> Hi, I'm {me}. That's a neat ring. Does it have a story?
+! I told my grandpa I was wearing it. He said, "Good. It gets lonely in a drawer."
+= It was my grandmother's. They were married fifty-one years. They prayed together every single night. I could hear them through the wall.
+2 What did you hear? | Just the sound of it. Two voices, and then "Amen," and then he'd turn off the light.
+1 Fifty-one years. That's beautiful. | They argued about the thermostat for all of it.
+d People don't do that anymore. | I know. That's what I'm scared of.
+= I've never prayed with anybody in my life. I wear the ring, and people say, "Oh, is it religious?" And I say, "No, it's my grandma's." But it kind of is. It was the most religious thing I ever heard.
+2 What do you think they had? | Somebody else in the room. I used to think there was a third person in there.
+1 I'd want what they had. | Me, too. I don't know where you'd even buy it.
+f You'll find the right person someday. | I'm not talking about dating. I'm talking about the wall.
+
+@W
+# the prayer list|your prayer list|the first name on it
+> Hey, I'm {me}. What have you been praying about, if you pray?
+! I talked to the first name on my list. I crossed out "pray for" and wrote "keep going."
+= I do! I've got a list. It's on a sticky note inside my phone case. It's falling apart. I've prayed for the same name since August.
+2 Whose name is it? | Somebody I sit by. We share notes. They've got no idea they're in my phone case.
+1 I've got a list like that, too. | You do? I thought it was an old lady thing.
+d Aw, a sticky note! | It's a very serious sticky note.
+= The thing is, I talk to God about them every day, and I've never talked to them about God. Not one word. That seems backward, doesn't it?
+2 What do you think is in the way? | They like me. I'd like them to keep liking me. It's not any deeper than that.
+1 I've had it backward, too. | How'd you turn it around? I'd really like to know.
+p You need to be bolder. | I know. I've got that on a different sticky note.
+
+# the cross in the cup holder|driving everybody around|the back seat question
+> Hi, I'm {me}. What do you do when you're not in class?
+! Somebody asked about the cross again. I pulled over and told them. I pulled over!
+= I drive people places. I've got the only car. There's a little wooden cross in my cup holder, and people move it to put their drinks in.
+2 Does anybody ever ask about it? | One person did. I said, "Oh, that's my grandma's." It's not. It's mine.
+1 You're a good friend to have. | I'm a taxi with a cross in it.
+d Free rides! I'll remember that. | Everybody does.
+= They asked, and I had them for eleven whole minutes. It was raining. Nobody was going anywhere. And I turned on the radio.
+2 What were you afraid of? | That it'd get quiet, and I'd be stuck in the quiet with them. And I'm driving.
+1 I've turned on the radio, too. | It was a commercial for mattresses. I turned it up.
+a You lied about the cross, though. | I did. I lied about a cross. I know how that sounds.
+
+# leading worship back home|the guitar under your bed|humming in the kitchen
+> Hey, I'm {me}. Do you play anything? You were tapping on that pretty well.
+! I got the guitar out. Somebody came to the door, and I kept playing. It was a hymn, too.
+= Guitar. I used to play at church every week. It's under my bed now. There's a sock on it.
+2 What made you put it away? | I only know church songs. I didn't want anybody to ask what I was playing.
+1 I'd love to hear you play. | You'd be the first one here.
+f You should join the worship band! | I might. That's not really what's bugging me, though.
+= I hum, though. I can't help it. And my neighbor came in the kitchen and said, "That's pretty. What is it?" And I said, "It's from a movie." A movie!
+2 What was it really? | "It Is Well." There's no movie. Now they want to watch the movie.
+1 Oh, no. I'd have panicked, too. | I made up a plot and everything.
+d That's hilarious. | It is. And then I went and lay down, and it wasn't.
+
+# the only Christian on the team|the group chat you muted|what they think you think
+> Hi, I'm {me}. How'd you get to know people when you came here?
+! I told them why I leave early. One guy said, "Huh. Can I come with you?" I almost fell over.
+= My club, mostly. They're my best friends. I love Jesus, and they know it, I think. It's never come up. I just leave parties at eleven.
+2 What do they think that's about? | That I'm really into sleep.
+1 I've been the one who leaves early. | You find a coat, and you just walk backward.
+p You're supposed to be a light, you know. | I'm a light with a bedtime.
+= One of them told me I'm "the good one." I hated it. If I'm just good, then they think it's me. It isn't me. I'd be a nightmare. It's him.
+2 What do you wish they knew? | What I was like before. And who got to me. I've never told them there was a before.
+1 I'd hate that, too. | Right? It sounds like a compliment, and it's sort of a lie.
+d Hey, at least they like you! | They like somebody who doesn't exist.
+
+# your baptism picture|the picture on your shelf|the wet hair
+> Hey, I'm {me}. What's the best day you've ever had?
+! I told them what the picture was. They looked at it for a really long time.
+= Easy. The day I got baptized. I was seventeen. It was in a lake. There's a picture of it on my shelf. I look like a wet cat, and I'm so happy.
+2 What made you decide to do it? | I'd figured out it was all true. I couldn't sit still. I'd have done it in a sink.
+1 I love that. A wet, happy cat. | My dad's crying in the back of it. You can see his elbow.
+d A lake? Wasn't it cold? | It was June. That's your question?
+= People come by my room and say, "Fun! Were you at the beach?" And I say, "Yep!" It's the best day of my life, and I tell everybody I was at the beach.
+2 What would you tell them, if you could do it over? | "That's the day I started." And then I'd have to know what comes next.
+1 I've said "yep" to get out of things. | It's such a small word, and it takes up all the room.
+a You're hiding your baptism? | When you put it that way. Yeah. In a frame.
+
+# praying over your food|grace at lunch|scratching your forehead
+> Hi, I'm {me}. Do you eat with people much around here?
+! I prayed at lunch. Eyes shut. I opened them, and somebody had waited for me to start.
+= I do, and I've got a bad habit. I pray before I eat, and I pretend I'm scratching my forehead. I've done it since the first week.
+2 What do you think would happen if you just prayed? | Somebody'd say, "Oh, sorry!" and it'd be weird. That's the whole nightmare.
+1 I've done the fake sneeze one. | There's a sneeze one? You're a pro.
+d Ha! That's so sneaky. | God's probably not that impressed.
+= The other day the person across from me said, "Are you okay? You do that every day." They'd noticed. They were worried about me! They thought I had headaches!
+2 What did you say? | "Allergies." I told them I was allergic. To lunch, I guess.
+1 That's a kind thing to notice, though. | It is. They're really kind. I can't stop thinking about it.
+f Just say grace out loud next time. | You make it sound so easy, with your sneeze.
+
+# your brother who doesn't believe|the calls with your brother|"Does it work?"
+> Hey, I'm {me}. Who's on your mind today?
+! I called my brother. I got the whole thing out. He said, "Say the last part again."
+= My brother. I'm a Christian, and he isn't. We used to share a room. I'd pray with a flashlight, and he'd throw a pillow at me.
+2 What's he like now? | Tired. He works nights. He calls me on his break, and he's never got anything to say. He just calls.
+1 I've got family I pray for, too. | Then you know. It's different when it's your own.
+d Brothers are the worst. | He's not. That's why it matters.
+= Last week he said, "That stuff you do. Does it work?" He meant praying. My own brother. And I said, "Sometimes!" Like it's a coupon!
+2 What do you wish you'd told him? | That it isn't a thing that works. It's a person. And he'd like you. He'd like my brother so much.
+1 I'd have choked on that one, too. | I've replayed it about ninety times.
+a You had one job! | I know. I say that to myself on the stairs.
+
+# the study that fell apart|the empty lounge|one person showing up
+> Hi, I'm {me}. Have you tried to start anything on campus?
+! They came back. The one person. They said, "So where were we?" I'd saved the place.
+= A Bible study. I made a poster. I drew a lamb on it. Everybody thought it was a dog. One person came, and they thought it was for the dog.
+2 What did you do when they came? | I said, "It's not really about a dog," and they said, "That's okay," and they stayed.
+1 I'd have come for the dog, too. | It was a good lamb! It had wool!
+f You should use a better poster. | Yes. I've been told that. By a lot of people.
+= They stayed the whole hour. They asked what it was about. And I'd planned six weeks, with handouts, and I couldn't say it in a sentence. I gave them a handout.
+2 What was it like when they left? | They said, "Thanks!" and folded it up. I think they really wanted to know. I think I had them, and I gave them homework.
+1 I love a handout, too. | They're so safe! They've got margins!
+d At least somebody came! | That's what I keep saying. It was that one I let go.
+
+# working the front desk|the front desk|two in the morning
+> Hey, I'm {me}. Have you got a job on campus?
+! They came down again. I closed my book. I said it. We both forgot about the package.
+= I work the desk in my hall. Late. I read my Bible under the counter. It's really quiet, and then somebody comes down who can't sleep.
+2 What do they want, when they come down? | They say they're looking for a package. At two in the morning. Nobody's looking for a package.
+1 That sounds like a good spot to be in. | It is. I don't think I got it by accident.
+d Easy money, though, right? | It's eight dollars and a lot of crying.
+= There's one who comes every week. They told me they feel like nobody'd miss them. I got them help, a real person, that same night. They're okay. But I never told them who'd miss them.
+2 You did the right thing first. What do you want to say now? | That God would. That he'd come looking. I had that in my hand, under the counter.
+1 I'm really glad you were there. | Me, too. I shook for an hour after.
+p You should've shared the gospel then. | They needed a person to call. I'd do that part the same way.
+
+# your old friend from church|the friend who quit|the song that came on
+> Hi, I'm {me}. Is there anybody you wish you were still close to?
+! I called my friend. We didn't fix anything. But they laughed at the same part of the song.
+= Yes. We grew up at church together. We both came here. I still believe it, and they don't. They told me in a parking lot. I said, "Oh. Okay."
+2 What did they say happened? | They said it never got in. All those years, and it never got in. And I just stood there.
+1 I'd have said "okay," too. | It's what you say. It's the wrong thing, and it's what you say.
+a You should have fought for them. | I know that. I was holding my keys.
+= We had the same songs. One came on in a store, and we both knew it, and we both looked at the cereal. I miss them. I don't know how to tell somebody something they've already heard a thousand times.
+2 What do you think they never heard? | That it's for them. I think they heard it like the weather. Every week, for somebody else.
+1 That's a hard one. I don't know, either. | Thanks for not pretending. Everybody's got a book for me.
+f Send them a good sermon. | They've had six hundred sermons. I counted once.`;
+const TALK_TURN=`@L
+# being seen|leaving first|the open chair
+= Do you think God even notices stuff like that? Like {k}? There's a lot of people. I wouldn't notice me.
+2g He notices. God made you, and he loves you. |
+d There are eight billion of us. Who knows? | Yeah. That's about what I figured.
+f Just remember you're not alone! | That's on a mug in the dining hall.
+= If he sees me, then he sees all of it. I ghost people. I leave before anybody can leave me. I'd be lying if I said I was just unlucky.
+2g We've all walked out on him, too. That's sin. |
+d Oh, you're being too hard on yourself. | I'm not, though. I finally said a true one.
+p Then you need to stop doing that. | Yeah. I've tried stopping.
+= So I'm lonely, and I'm also the one who left. That's not great. Does he just save me a chair and hope?
+2g He came after you. Jesus died for you and rose again. |
+f Try showing up to church on Sunday. | And sit in the back and leave early? I know how I am.
+d Pretty much, yeah. | Huh. Okay. That's sort of sad for both of us.
+
+# somebody knowing you|the locked part|being let in
+= I'll tell you the truth. I'd like somebody to know me. All the way. And I'd hate it. Does that make any sense?
+2g It does. God knows you all the way, and he loves you. |
+d Nobody really knows anybody. | Well. That's the saddest thing I've heard today.
+f You should try writing in a journal. | I've got one. It's got a lock on it.
+= He knows me all the way? Even the stuff I'd never say? Then I'd think he'd keep some distance.
+2g Our sin does put a distance there. It's true for all of us. |
+d Everybody's got secrets. It's fine. | You didn't ask what mine were.
+a He's God. You can't hide from him. | That's not a comfort. You see that, right?
+= There it is. That's what I thought. So he knows me, he loves me, and he's still over there. Who's supposed to cross that?
+2g Jesus did. He died for our sin, and he's alive. |
+p You are. You need to get right with him. | I don't know how to do that. I can't even wave right.
+d That's what church is for. | A building's supposed to cross it?
+
+# being picked|the wall you put up|who takes it down
+= Can I say something dumb? I've been hoping for years that somebody would just pick me. Not because they need a fourth person. Just pick me.
+2g It's not dumb. God made you, and he wants you. |
+d You've got to pick yourself first! | You got that off a pillow.
+f Have you tried any of the clubs? | They need a fourth person.
+= Then why don't I feel picked? If he wanted me, wouldn't I know it? It's more like there's a wall, and I can hear people on the other side.
+2g There's a wall. We built it by going our own way. That's sin. |
+d Feelings come and go. | This one didn't go.
+a You're just not listening for him. | I listen all the time. That's most of what I do.
+= Okay. I've put up a lot of that wall. I'm good at it. I don't know how to get it down from this side.
+2g Jesus took it down. He died for us, and he rose. |
+f One brick at a time! | That's how I built it.
+p Then you'd better get started. | With what?
+
+# the empty seat|eating by yourself|the invitation
+= I keep going back to {k}. If God's real, was he there for that? Or is that just what people say?
+2g He was there. He loves you, and he's never missed one. |
+d I guess nobody can know for sure. | Then why'd you come over here?
+a Of course he was. He's everywhere. | "Everywhere" is kind of nowhere, if you're the one sitting there.
+= That's a nice thought. It really is. But I didn't ask him to come. I've never asked him to anything. I've acted like he wasn't there my whole life.
+2g That's what sin is. We shut him out, and it cut us off. |
+d I'm sure he understands. | Does he? I wouldn't. I'd be so hurt.
+f Start saying good morning to him. | And then go back to ignoring him by lunch?
+= I shut him out, and then I complained that nobody was there. That's so embarrassing. Would he even come if I asked now?
+2g He already came. Jesus died for you, and he's alive. |
+d It never hurts to ask. | It hurts a lot to ask, actually. That's the thing.
+p You should've asked a long time ago. | Yeah. I know what I should've done.
+
+# "I'm good"|pretending|telling the truth
+= You know I say "I'm good" about forty times a day? I just told you more than I've told my own family. Why's it so easy to lie about that?
+2g Maybe you think nobody wants the truth. God does. He loves you. |
+d Everybody does it. It's just manners. | I guess. It doesn't feel like manners.
+f Try saying how you really feel. | To who? They're already walking away.
+= If he wants the truth, okay. I'm not good. And it's not all somebody else's fault. I've been kind of awful to people who tried.
+2g Me, too. We've all turned from people, and from God. It's sin. |
+d You seem really nice to me. | You've known me for six minutes.
+p Then you owe some people an apology. | I know. It's a long list.
+= It feels good to say, and it feels terrible. It's just sitting there now. What do you do with it once you've said it?
+2g You give it to Jesus. He died for it, and he rose. |
+d Let it go! | Where? Where does it go?
+f Try to do better tomorrow. | That's what I said yesterday.
+
+# somebody staying|people leaving|the one who stays
+= Everybody goes, though. Friends, whoever. You'll go, too, in about ten minutes. Is there anybody who doesn't?
+2g God doesn't. He made you, and he loves you. |
+d That's just how life is. | Yeah. I was hoping you'd argue.
+f You've got to learn to be okay alone. | I'm great at it. I'm a professional.
+= People say that. "He'll never leave you." So why does it feel like he's in another state?
+2g It isn't him who moved. We all left him. That's sin. |
+d You just have to believe it. | I can't just believe things. I've tried.
+a He's right here. You're just not looking. | I'm looking pretty hard.
+= Huh. So I'm the one who leaves. I didn't have it that way around. If I left, why would he come looking?
+2g He loves you. Jesus died to bring you back, and he rose. |
+d He's nice like that. | "Nice" doesn't go out in the rain.
+p You'd better go back, then. | I don't remember the way.
+
+# your name|being forgettable|who remembers
+= Do you know a guy in my class has asked my name four times? I just say it like it's new. I wonder if anybody'd notice if I went home.
+2g God would. He knows your name. He made you, and loves you. |
+d I'm terrible with names, too. | I guess I'll tell you mine again next week.
+f Wear a name tag! | You're joking. Please be joking.
+= I'd like that to be true. But I've forgotten him, too. I went years without one thought about God. That's worse than forgetting a name.
+2g It's what we've all done. The Bible calls it sin. |
+d He's probably used to it. | That's awful. That's an awful thing to be used to.
+p Well, that needs to change. | Okay. I was already feeling bad.
+= So we've both been forgotten, except he didn't do it back. That's not fair to him. What did he do about it?
+2g He sent Jesus, who died for our sin and rose again. |
+d He forgives and forgets, I guess. | Just like that? It didn't cost anything?
+a He could have wiped us all out. | You really know how to cheer a person up.
+
+# home|being homesick|going home
+= I think I'm homesick. Except I went home last month, and I was still homesick. So what's that about?
+2g Maybe it's for God. He made you, and he loves you. |
+d You're just tired. Get some sleep. | I slept eleven hours. I was homesick in the dream.
+f Put some pictures up in your room. | I've got so many pictures up.
+= For God? I hadn't thought of that. If that's home, then I moved out a long time ago. I didn't even leave a note.
+2g We all moved out. That's what sin is, leaving him. |
+d You can still visit! | I don't think you visit God. Do you?
+p You'd better get back there. | You sound like my mother.
+= So how do you go home when you're the one who slammed the door? I'd stand on the porch all night.
+2g The door's open. Jesus died to open it, and he's alive. |
+f You just need to knock. | And say what? "It's me, the one who slammed it"?
+d Everybody slams doors. | Yes, but it was me, and it was that door.
+
+# the mask|what's under it|taking it off
+= Sometimes I think if people knew what I was really like, they'd be polite about it, and then they'd stop texting. Do you ever think that?
+2g I have. But God knows us, and he still loves us. |
+d Nah. People like you! | They like the trailer. They haven't seen the movie.
+f Be yourself! It's that easy. | Which one?
+= He'd still love me? Under all this it's not a hidden treasure or anything. It's jealous. It's kind of mean. It keeps score.
+2g Mine, too. It's called sin, and it keeps us from him. |
+d I bet it's not that bad. | You're being polite. This is the part where you stop texting.
+p You've got to deal with that. | I've been dealing with it. That's what the mask is.
+= So he sees under there, and it's bad, and it does matter. I thought you'd say it doesn't matter. What happens to me, then?
+2g Jesus took it for you. He died for it, and he rose. |
+d Don't worry about it too much. | You just said it matters!
+f Work on being kinder. | That'd just be a nicer mask.
+
+# somebody asking|not asking for help|letting somebody in
+= Nobody's asked me anything real in about a month. Did God send you, or do you just do this?
+2g Some of both. He made you, and he really loves you. |
+d I just do this. | Oh. Okay. Well, you're good at it.
+a Everything happens for a reason. | I hate that one. Sorry. I do.
+= If he loves me, he's got a funny way of getting hold of me. I guess I don't pick up. I've been doing fine on my own. I tell everybody that.
+2g That's the trouble. We all go without him. It's sin. |
+d You're strong. I can tell. | I'm so sick of being strong.
+f Next time, pick up! | You make it sound like there's a ringtone.
+= It isn't fine, though. I'm just used to it. I don't know how to need somebody. What would I even have to do?
+2g Nothing. Jesus did it. He died for you and rose again. |
+f Read your Bible, pray, go to church. | So, homework.
+p You have to surrender. | That's a scary word to say to somebody you just met.
+
+@P
+# being enough|the bar that keeps moving|who sets the bar
+= Do you know what I think about? If I got it all right, every bit of it, who'd be the one to say, "Good, you can sit down now"?
+2g God could. He loved you before you did a thing. |
+d You would! Be proud of yourself! | I'm the one who won't let me sit.
+f Take a break on the weekends. | I've got it scheduled. I'm behind on it.
+= Before I did anything? That doesn't make sense. Nothing works like that. I've missed so many things I meant to do. He'd have to be blind.
+2g He sees it. We've all fallen short of him. That's sin. |
+d You're doing better than most people. | That's what I tell myself. It wears off.
+a God doesn't grade like that. | Then what's all the "holy" stuff about?
+= So there is a bar. I knew it. And I'm under it. Okay, so what's the plan? How much do I have to make up?
+2g None. Jesus met it for you. He died, and he rose. |
+f Start with small steps. | I've been taking small steps since I was six.
+d Nobody's perfect! | Then why's everybody so tired?
+
+# putting it down|carrying it yourself|somebody else's hands
+= Can I ask you a real one? What if I'm working this hard so I don't have to find out if anybody'd love me without it?
+2g God does. He loves you without any of it. |
+d You're overthinking it. | I overthink professionally.
+f You should talk to somebody about that. | I thought I was.
+= Without any of it. That makes me kind of mad, actually. Then what did I do all this for? I've been running my own life pretty hard, you know.
+2g That's it. We run it without him. The Bible calls it sin. |
+d Hey, hard work pays off. | It pays off everybody but me.
+p That's pride, you know. | Wow. Okay. You could have eased into that.
+= I didn't think of it as sin. I thought it was being responsible. If that's what's wrong with me, I can't even fix it by working on it. That's what I do with everything.
+2g You can't fix it. Jesus died for it, and he's alive. |
+f You can work on working less. | I'd make a spreadsheet.
+d Then don't worry about it. | You've never met me.
+
+# falling behind|the race|the finish
+= I feel like everybody got a map, and I was in the bathroom. Even with God. Some people just seem to be ahead. Is there a way to be ahead with God?
+2g No ahead. He made you, and he loves you like you are. |
+f Read a chapter every morning. | See, those are the people who are ahead.
+d Everybody goes at their own pace. | That's what they say to the person in last.
+= I'd like to believe that. But I've cut some people off to get where I am. I've been nice about it, but I did it. I'd do it again.
+2g I've done it, too. That's sin, and it cuts us off from God. |
+d It's a tough world. You had to. | I didn't, though. I just wanted to win.
+p You need to make that right. | I don't even know their names.
+= So I've been running really fast in the wrong direction. That's perfect. Do I have to run all the way back?
+2g No. Jesus came to you. He died for you and rose. |
+f Yep. One day at a time. | I was afraid of that.
+d It's never too late! | It feels a little late.
+
+# the report card|God's red pen|the grade
+= I think God's a teacher I had once. Mrs. Pell. She never yelled. She'd just write "See me" at the top. I've been waiting for "See me."
+2g He does want to see you. Because he loves you. |
+d Ha! We all had one of those. | Did yours follow you to college?
+a God's nothing like that. | You didn't have Mrs. Pell.
+= Because he loves me? Nobody's ever written that at the top. What about all the red, though? There's a lot of red on mine. And I'm not just talking about school.
+2g The red's real. We've all sinned, and it keeps us from him. |
+d I'm sure it's not that much. | You haven't turned it over.
+f Ask for extra credit! | I've been doing extra credit my whole life.
+= See? You said it was love, but there's still the red. So he loves me, and I still fail. How's that work?
+2g Jesus took your grade. He died for it, and he rose. |
+d He grades on a curve. | So I just need to be better than somebody?
+p You've got to study harder. | You didn't just say that.
+
+# being needed|stopping|resting
+= If I stopped, if I just didn't do any of it for a week, do you think there'd be a person left? I'm not sure who'd be sitting here.
+2g You would. God made you, and he loves that person. |
+d Sure! A well-rested one! | I'm being serious.
+f Try it for one week. | I've got a thing on Thursday.
+= I'd like to meet that person. I've stepped on them a lot. I've stepped on other people, too. When I'm stressed, I'm not nice. Ask my roommate.
+2g I'm like that, too. It's sin, and it's between us and God. |
+d Everybody snaps when they're stressed. | I threw a stapler.
+p You should apologize to your roommate. | I did. It was about the fifth time.
+= The more I look at it, the worse it gets. This is why I stay busy. If I sit still, I've got to look at this. What do I do with it?
+2g Let Jesus have it. He died for it, and he's alive. |
+d Stay busy, I guess! | That's not funny. It's kind of funny. It's not funny.
+f Make a list of what to work on. | I've got a list. It's got a list.
+
+# earning it|the free thing|what it cost
+= {k}. I'm still thinking about it. I've got to earn everything. I'd earn the weather if I could. Is there one thing in the world you don't have to earn?
+2g God's love. He made you, and he loves you already. |
+d Free samples! | I walk past twice so they won't think I'm greedy.
+a Heaven, if you believe the right things. | That sounds like earning it with extra steps.
+= I don't trust free stuff. There's always a catch. And if he really knew me, he'd find it. I'm not as good as I look on paper.
+2g None of us are. We've all sinned, and it separates us. |
+d Nobody is! It's fine! | People keep saying it's fine.
+p Then you'd better get honest about it. | I'm trying. That's what this was.
+= Okay, so there's the catch. I knew it. I owe something, and I can't pay it. I hate owing people.
+2g Jesus paid it all. He died for you, and he rose. |
+f You can pay it back by doing good. | How much good? I need a number.
+d Don't think of it as owing. | What should I think of it as?
+
+# losing it all|holding on tight|letting go
+= What scares me is I could lose it all in, like, a day. One bad day. And then who am I? I'm asking you. I really don't know.
+2g You're somebody God made and loves. A bad day can't undo it. |
+d You won't lose it. You've got this! | "You've got this." What if I don't?
+f Always have a backup plan. | I've got three. I'm scared of those, too.
+= I'd like to be somebody like that. But I hold on to all of it so tight. I don't think there's room for God in there. I've told him so. Not in words.
+2g We all have. Choosing our way over his is sin. |
+d You've just got a lot going on. | Everybody lets me off so easy.
+a You can't serve two masters. | Is that a quote? It feels like a quote.
+= So I didn't just get busy. I picked. I picked the other stuff. Every time. Would he even want me now, with my hands full?
+2g He does. Jesus died for you like that, and he rose. |
+f Put something down first. | I don't know how! That's what I'm saying!
+p Not until you change. | That's what I thought.
+
+# the applause|who it was for|being quiet
+= Do you ever do something great, and nobody sees it, and it's like it didn't happen? I'd like to not need somebody to see it. I don't know how you get there.
+2g God sees you. He loves you when nobody's clapping. |
+d I'd just post it. | I did. I got nine likes. I counted.
+f Do things for yourself, not for others. | I tried that. I clapped for myself. It was sad.
+= That's nice, but then he sees why I did it. It wasn't great, on the inside. I help people so they'll say I'm helpful. He'd see that, wouldn't he?
+2g He does. Even our good stuff has sin in it. Mine, too. |
+d At least you're still helping! | That's what I say. It doesn't fix it.
+a Your motives have to be pure. | Whose are? Are yours?
+= Even the good stuff. Wow. Then I've got nothing. I was going to say, "Well, I volunteer." What do I bring him?
+2g Nothing. Jesus brought it all. He died for us and rose. |
+d Your best! That's all he asks. | You just said my best's got sin in it.
+f Volunteer for the right reasons. | I'll put "right reasons" on the form.
+
+# the inspection|hiding the mess|the closet
+= My mom used to check my room, and I'd shove it all in the closet. I think that's how I do God. Room looks great. Don't open that.
+2g He knows about the closet. He still loves you. |
+d Out of sight, out of mind! | It's not out of my mind, though.
+f You could clean it out. | It's not really about a closet.
+= He knows? It's bad in there. It's not socks. There's stuff I did that I've never told a person. And I walk around looking so clean.
+2g We've all got one. It's sin, and it keeps us from God. |
+d Everybody's got some skeletons. | You say that like it's a decoration.
+p You need to confess it. | To you? No, thank you.
+= I've been leaning on that door for years. I'm so tired of leaning on it. If I let go, it's all going to come out. And then what?
+2g Then Jesus takes it. He died for all of it, and he rose. |
+f Take it a little at a time. | It won't come out a little at a time.
+d It's probably not as bad as you think. | It is, though. I put it there.
+
+# Sunday off|the seventh day|"it is finished"
+= Didn't God rest? In the story? He made everything and sat down. I've never sat down. I don't think I'm mad at him. I think I'm jealous.
+2g He made you to rest with him. He loves you. |
+d He'd earned it! | So had I. I thought.
+a That's one of the commandments, you know. | Great. Now I'm failing at resting.
+= With him. I thought it was, do all this, and then I'll love you. That's how I treat people, too. I make them earn it. I'm awful to work with.
+2g That's how sin works in us. It broke us off from him. |
+d You just have high standards. | That's what I put on my application.
+f Try being nicer to them. | I've got it on a sticky note.
+= Okay, well, it's broken, then. And I'd usually say, "I'll fix it, I'll stay late." You're going to tell me I can't, aren't you?
+2g Jesus fixed it. He said, "It is finished," died, and rose. |
+f Stay late, and pray about it. | That's what I'd have done.
+d You can do anything you try at! | I'm so tired of that one.
+
+@G
+# being forgiven|what you deserve|paying for it
+= Do you think a person can do something like that and still be okay? With God, I mean. If there is one. I've never asked anybody.
+2g I do. He knows about it, and he still loves you. |
+d Oh, sure. You're a good person. | I just told you I'm not.
+p Only if you're really sorry. | How sorry? I've been sorry for a long time.
+= He loves me knowing about {k}? I don't. I'd need him to be mad first. If he's not mad, then it didn't matter, and it did.
+2g It matters. It's sin, and it cuts us off from him. |
+d He's not mad at anybody. | Then he's not paying attention.
+a He is mad. Read the Old Testament. | Okay. Thanks. I feel much better.
+= Good. I mean, not good. But thank you for not saying it's fine. So somebody's got to pay for it, right? That's how it works.
+2g Somebody did. Jesus died for it, and he rose. |
+f You make it up by doing good. | I've been trying. It doesn't come out even.
+d Karma works itself out. | It hasn't come for me yet. I keep waiting.
+
+# the stain|scrubbing at it|coming clean
+= I feel like it's on me. Like people could see it if the light was right. Do you ever feel like that?
+2g Yes. And I found out God sees it, and he loves me. You, too. |
+d You look fine to me! | That's what's so creepy about it.
+f Have you tried forgiving yourself? | Every night. I don't think I'm the one who can.
+= I don't see how he could look at it. I can't. I turn the mirror off, basically. Isn't God supposed to be, like, really clean?
+2g He is. That's why sin puts us so far from him. |
+d You're thinking of church ladies. | Ha. No. I meant God.
+a He can't be around sin at all. | Then he can't be around me. That's what I said.
+= Then I'm stuck. He's clean, and I'm this. I can scrub all I want. I've been scrubbing for years.
+2g Jesus washes it off. He died for it, and he's alive. |
+f You've got to want it more. | You think I don't want it?
+d Time heals everything. | It's just older. It's not cleaner.
+
+# the jury|being guilty|the verdict
+= I go to court in my head. Every night. I'm the lawyer, and I'm the judge, and I'm the guy. I always lose. What does God say, do you think?
+2g He'd say he made you, and he loves you. |
+d You should watch less TV. | It's a really good show, though. I'm in it.
+f Try some breathing exercises. | I did. I breathed, and then I was guilty.
+= Loves me. Okay. But is it, "I love you, not guilty"? Because that's not true. I was there. I'd be the witness, too.
+2g You're right. We're all guilty. Sin separates us from God. |
+d You're innocent till proven guilty! | I've got the proof. I'm the proof.
+p Then you know what you've got to do. | I really don't. That's why it goes all night.
+= Finally. Somebody said it. Guilty. It's almost a relief. So what's the sentence? I've been waiting for it for a long time.
+2g Jesus took it. He died in your place, and he rose. |
+f Community service! | I know you're kidding, but I've done that, too.
+d There isn't one. You're fine! | You can't say guilty and then say fine.
+
+# starting over|the same mistake|a new heart
+= Everybody says, "Learn from it and move on." I did learn from it. Then I did it again. What do you do with somebody like that?
+2g God loves somebody like that. He made you. |
+d Third time's the charm! | It was more like the thirtieth.
+f You need somebody to keep you on track. | I've had somebody. I lied to them.
+= I'd like to be loved like that. I just don't get it. It's like something in me is bent. I aim straight, and it goes left.
+2g It's bent in all of us. It's sin, and it bends us from God. |
+d You're just human. | I know. That's what's wrong.
+p You're choosing to do it. | Yes! And I hate it! Both of those!
+= So it's not only what I did. It's me. Okay. That's worse. You can say sorry for what you did. What do you do about what you are?
+2g Jesus died for you and rose, to make you new. |
+f Build better habits. | I've read the book. I've read it twice.
+d Just love who you are. | You haven't been listening.
+
+# the apology|saying sorry to God|the answer
+= If I said sorry to God, would it be weird? I don't really know him. It'd be like apologizing to somebody's dad.
+2g He wouldn't find it weird. He made you, and he loves you. |
+d Couldn't hurt! | It'd hurt a little.
+f Just say a quick one before bed. | A quick one? For that?
+= Why's it his business, though? It wasn't him I did it to. Is that rude? I just want to know why I feel like it was.
+2g He made them, too. Hurting them is sin against him. |
+d You're right. It's between you and them. | Then why do I feel him looking at me?
+a Everything's his business. | Okay. I was asking a real question.
+= That makes sense. I hate that it makes sense. If I said sorry, what does he say back? "It's okay"? It isn't okay.
+2g He says, "I paid for it." Jesus died and rose for you. |
+d He says, "It's okay." | It's not, though. I just said that.
+p He says, "Go and don't do it again." | I'd do it again by Friday.
+
+# keeping it quiet|the secret|the light
+= I feel sick, and I also feel better. I don't tell people that stuff. Doesn't it change how you look at me?
+2g No. God knows it, too, and he loves you. I've got my own. |
+d I've heard way worse. | It's not a contest. It was a lot, for me.
+p A little. But I'm glad you told me. | Okay. Well. Thanks for being honest.
+= What've you got? No, don't tell me. It's just, I thought people like you didn't have any. I thought that's how you got in.
+2g We've all got it. Sin keeps every one of us from God. |
+d Oh, I'm pretty good now. | Yeah. That's what I thought.
+a You don't have to be perfect to go to church. | I wasn't asking about church.
+= So nobody gets in. That's what you're telling me. Nobody. Then who's in there? I'm honestly asking.
+2g Anybody Jesus brings. He died for our sin and rose. |
+d People who try their best, I think. | Then I'm out.
+f People who repent every day. | I'd miss a day. I'd miss a lot of days.
+
+# punishing yourself|the penalty|being let off
+= I don't let myself have nice things after. I'll skip lunch or something. Like I'm paying it down. Is that crazy?
+2g It isn't crazy. But God loves you. He doesn't want that. |
+d Lunch is important! | I know. That's why I skip it.
+f You should be kinder to yourself. | I don't deserve kinder. That's the point.
+= I'd rather he wanted it. At least I'd know how much. I can't stand it just hanging there. It's real, isn't it? I'm not making it up?
+2g It's real. It's sin, and it's come between us and him. |
+d You're making it bigger than it is. | I might be. I don't think so.
+a Of course it's real. You did it. | Yep. Okay. Thanks.
+= Then it's got to go somewhere. That's all I know. It can't just go away because somebody's nice. Where does it go?
+2g It went on Jesus. He died for it, and he's alive. |
+d You just let go of it. | I let go, and it's still there.
+f Give some money to charity. | I did that. I gave forty dollars. I felt worse.
+
+# being like him|the family thing|a different father
+= My biggest fear is that it's just who I am. That it was always going to come out. Do you think people are stuck being what they are?
+2g No. God made you, and he loves you too much for that. |
+d People never really change. | That's what I was afraid you'd say.
+f You can be anything you want! | I wanted to be better than this.
+= He made me? Then I've messed it up pretty badly. He must look at me and think, what happened to that one?
+2g It happened to all of us. We turned from him. That's sin. |
+d I'm sure he's proud of you. | For what? Did you hear what I told you?
+p You can't blame it on him. | I'm not! I'm blaming it on me!
+= All of us. That helps, somehow, and it doesn't. We're all in the hole. Is anybody not in the hole?
+2g Jesus wasn't. He came down in it, died for us, and rose. |
+f We climb out together. | On what? We're all at the bottom.
+d Nope! Welcome to the club. | It's a terrible club.
+
+# the good side|the scale|balancing it out
+= I try to do nice stuff to balance it. I hold a lot of doors. How many doors do you think it takes?
+2g You don't need to hold doors. God loves you now. |
+d You're way ahead, I bet. | You don't know what's on the other side.
+f Doing good always helps. | It helps for about a minute.
+= Now? With it all lopsided? I don't buy that. If I were him, I'd want the thing to balance. Fair's fair.
+2g You're right. It doesn't balance. Our sin's too heavy. |
+d Good thing you're not him! | Yeah, I'd be tough.
+a God isn't fair. He's good. | That's a neat line. I don't know what it means.
+= Oh. I thought you'd say it did balance. So I could hold doors till I'm ninety, and it's still tipped. That's awful. Then why hold any?
+2g Jesus evened it. He died for all of it, and he rose. |
+d It's still polite! | Okay. That's true. It wasn't my question.
+f You hold them out of love, not guilt. | I've got a lot of guilt. It's strong. It's great for doors.
+
+# the person you hurt|two people|making it right
+= What about the other person, though? It's not only about me feeling better. They still got hurt. Does God care about that?
+2g So much. He loves them, and he loves you. |
+d You've got to focus on your own healing. | That sounds really selfish out loud.
+f You could write them a letter. | I've written nine.
+= Both of us? That's awkward. If I were them, I wouldn't want him loving me. I'd want him on my side.
+2g He is. What you did was sin. It hurt them, and him. |
+d There's two sides to everything. | No. There was one side on this one.
+a He doesn't take sides. | He should! I would!
+= Okay. That's good. I needed him to be mad about it. I'd think less of him if he wasn't. So how can he be mad for them and still love me?
+2g He took it himself. Jesus died for it, and he rose. |
+d It's a mystery. | You were doing so well.
+p He can't, till you make it right. | I can't make it right. That's the whole thing.
+
+@Q
+# whether anybody's there|the evidence|somebody writing back
+= So say there's somebody there. I'm just saying it. What would he want with us? I'd have lost interest by now.
+2g He made us because he loves us. He wants to know you. |
+d Nobody can really answer that. | I didn't ask nobody. I asked you.
+a It's all in the Bible, if you'd read it. | You didn't ask if I'd read it.
+= He wants to know me. That's a big claim for this part of the day. If it's true, why's it this hard to find him? I've been looking. Politely.
+2g We're cut off from him. We've all gone our own way. It's sin. |
+d Maybe you're looking too hard. | First I'm not looking, and now it's too hard.
+f You just need to have faith. | That's what people say when they run out.
+= That's a theory, at least. The line's cut, and it's on our end. I can work with that. So how would you ever fix it from here?
+2g You can't. He came here. Jesus died for us and rose. |
+d You keep searching, I guess. | Forever? With a cut line?
+f Pray harder. | On the cut line?
+
+# the maker|the thing being broken|who comes to fix it
+= Here's what I can't get around. People are amazing, and people are terrible. Sometimes it's the same person before lunch. Which one's the real one?
+2g The amazing part's real. God made us, and he loves us. |
+d It's just brain chemicals. | I'm not sure you'd say that to a chemical.
+a We're all terrible, deep down. | You must be fun at parties.
+= I like that. But then what happened? You can't hand me something beautiful with a big crack in it and not say a word about the crack.
+2g The crack's sin. We turned from him, and it broke things. |
+d Nobody's perfect. | That's not an explanation. That's a mug.
+p You've got one, too, you know. | I know. I was getting there.
+= Okay, the crack's us. I'll give you that. I've seen me. Did he just leave it broken? That's what I'd be mad about.
+2g He didn't. Jesus came, died for it, and rose again. |
+d He's letting us figure it out. | We're not figuring it out! Have you been outside?
+f He wants us to fix it. | With what? We're the crack.
+
+# proof|wanting it to be true|the one thing you'd check
+= If you had to pick one thing, just one, what makes you think any of this is true? Don't give me ten. I've got a list of ten already.
+2g He loves me. I met a God who loves people. You, too. |
+d I just feel it, you know? | I feel lots of things. I felt like a taco earlier.
+a There's more proof than you think. | That's not a thing. That's a trailer for a thing.
+= That's not proof, but it's a better answer than I usually get. I'll be honest, I think part of me doesn't want it to be true. Then I'd have to listen to him.
+2g Thanks for saying that. We all do that. It's called sin. |
+d At least you're honest! | Is that a yes, or a pat on the head?
+p So it's not about proof at all. | Some of it is! I said part!
+= So I'm not neutral. That's annoying. I've been telling everybody I'm neutral. Okay, if it all hangs on one thing, what's the thing?
+2g Jesus. He died for our sins, and he walked out alive. |
+d Love. It's all about love. | You had me, and then you said that.
+f Going to church and seeing for yourself. | That's a place. I asked for a thing.
+
+# the size of God|being small|God getting small
+= If God's as big as you'd need to be to make all this, I don't see why he'd bother with one person's stuff. {k}? Really? He's got galaxies.
+2g He's that big, and he loves you that much. Both. |
+d Yeah, it does seem like a lot. | So you don't know, either.
+a You can't put God in a box. | I'm trying to get him out of one!
+= That's either the best thing I ever heard or it's just nice. If he's that big and that good, then what about me? I'm not that good. I'd be scared to meet him.
+2g That makes sense. Our sin does keep us from him. |
+d Don't be scared! He's chill. | He made volcanoes.
+f You could try being a better person. | Compared to who? Him?
+= So the closer you get to who he really is, the worse it looks for us. That's what I always suspected. How's that good news?
+2g He got small. Jesus lived here, died for us, and rose. |
+d You've just got to stay positive. | About what?
+p It's bad news, if you don't change. | I noticed.
+
+# suffering|the "why"|God getting hurt
+= You haven't told me about the bad stuff yet. Everybody skips it. If there's a God, why's it like this? You can say you don't know.
+2g I don't know all of it. I know he loves us, and he hates it. |
+d Everything happens for a reason. | I'd like you to go say that in a hospital.
+a Without bad, you can't have good. | I'd have been okay with a little less good.
+= Thanks for not making something up. He hates it. Okay. Then why doesn't he just get rid of whoever's doing it?
+2g That'd be all of us. Sin's in me, too, not just out there. |
+d He will, one day. Wait and see. | People can't wait. They're in it.
+p He gave us free will. Blame that. | That's what they wrote on the board in class, too.
+= Oh. Ouch. So if he cleaned it up, I'd be gone, too. I never thought of it that way. Then what's he supposed to do?
+2g He took it on himself. Jesus died for us and rose. |
+d Give us time to be nicer. | We've had a lot of time.
+f Send good people to help. | He'd better send better ones.
+
+# all those opinions|the map|the one who came back
+= Everybody's got a version. My friends have one, the internet's got nine thousand. How do you know yours isn't just the one you got?
+2g Good question. For me, it's that God loves us first. |
+d They're all pretty much the same. | They're really not. Have you read them?
+a Because it's the truth. | They all say that. Word for word.
+= First. Before I do anything? That is different. I'll give you that. So why would I need to be fixed, if he already loves me?
+2g Because we broke it off with him. That's what sin is. |
+d You don't! You're great! | Then why'd you come over here?
+p Because you're a sinner. | You could've bought me a coffee first.
+= So he loves us, and we broke it off, and he still loves us. It's kind of a sad story. How does your version end?
+2g He comes for us. Jesus dies for our sin, and he rises. |
+f It ends however you choose. | That's how all the other ones end.
+d Nobody knows how it ends. | That's a bad thing to find out this far in.
+
+# meaning|making your own|the author
+= People tell me to make my own meaning. I tried. I made some. It was fine. It fell over as soon as I leaned on it. What do you lean on?
+2g God. He made me on purpose, and he loves me. You, too. |
+d My friends. Coffee, mostly. | That's what I've got. I came to you for more.
+f Try some new hobbies. | I've got a ukulele. I've got a bread thing.
+= On purpose. I really want that. But if there's a purpose, then I've ignored it for about nineteen years. That's got to count for something.
+2g It does. Going our own way is sin. It cuts us off from him. |
+d You're still young! | So it only counts when I'm old?
+p It does count. He's keeping track. | Great. Somebody's got a clipboard.
+= I'm oddly glad it counts. If it didn't count, I'd be back to the bread. But how do you get back into a story you walked out of?
+2g The author came and got us. Jesus died for us and rose. |
+f You just turn the page! | You practiced that one.
+d You write a new one. | I did. That's the one that fell over.
+
+# listening|the quiet|God talking
+= Suppose he's real. Why's he so quiet? I'd say something. I'd at least clear my throat.
+2g I think he's saying he loves you. He made all this to say it. |
+d He works in mysterious ways. | That's what you say when a bus is late.
+a He's not quiet. You're just loud. | Okay. Well, I'll stop talking, then.
+= Maybe. I did get kind of choked up at a tree once. But if he's talking, I'm not getting it. It's like a call with bad signal.
+2g It's sin that broke the line. We all hung up on him. |
+d It might just be a nice tree. | That's what I went with, too.
+f Try being still for ten minutes a day. | I fell asleep. I've got a crease on my face.
+= We hung up. Huh. That's not where I thought you were going. So did he call back? Or is that it?
+2g He came in person. Jesus died for us, and he's alive. |
+d He's waiting for you to call. | With what phone? You said we broke the line!
+p He's been calling. You won't answer. | You don't know that. You just met me.
+
+# dying|what happens after|somebody who came back
+= Can I ask you the big one? I don't like to say it out loud. What if you just stop? You just go out, like a lamp. What if that's all?
+2g I don't think it is. God loves you. He made you to last. |
+d Then you wouldn't know, I guess! | That's what's scary. Not what's comforting.
+a Then you'd better be ready. | See, that's why people don't ask.
+= I feel like I was made to last. I'm so offended by dying. Doesn't it feel wrong? Like it's not supposed to be here?
+2g It's not. It came in with sin, when we left him. |
+d It's all part of life. | It's the opposite of life! That's the definition!
+f Live every day like it's your last. | I'd never do laundry.
+= That's the first time anybody's agreed with me. It's not supposed to be here. So who's going to do something about it?
+2g Jesus did. He died for our sin, and he got up again. |
+d Scientists are working on it. | They're not working on it for me.
+f We live on in the ones we love. | I'd rather live on in me.
+
+# being wrong|the risk|walking out on it
+= What if you're wrong? I'm not being mean. You're out here telling people. Aren't you scared you made it up?
+2g I've asked that. But I couldn't make up a God who loves me. |
+d Then I had some nice talks. | That's kind of a shrug, isn't it?
+a I'm not wrong. | That's what the last guy said. About something else.
+= That's fair. I'd have made up a softer one. Does yours have any hard parts? If it's all soft, I won't believe you.
+2g He says I'm a sinner, and I can't get to him on my own. |
+d Not really. It's all love. | I knew it. Thanks anyway.
+p Hell's a hard part. | Wow. Straight to it.
+= Okay, that's a hard part. Nobody'd make that up to feel better. So what's the soft part that goes with it?
+2g Jesus came for sinners. He died for us, and he rose. |
+d You get to be happy! | I know some very sad Christians.
+f You get a great community. | I've got a bowling league.
+
+@F
+# where he was|being angry at God|him crying
+= So where was he for that? I'm asking you, since you brought him up. And I'd like you not to give me a pamphlet.
+2g No pamphlet. I think he was there, and he loves you. |
+a He's got a plan. You'll see it one day. | I'd rather not have been in the plan.
+d I don't really know. Tough one. | Yeah. Okay. It is.
+= If he was there, he could have done something. That's what I can't get past. You don't stand there. Who stands there?
+2g I don't know why. I know he hates it. Sin broke all this. |
+d Well, God helps those who help themselves. | I was a kid.
+f You need to let go of the anger. | It's the only thing holding me up some days.
+= You really don't know. That's better than most people. So it's broken, and he hates it. And he just hates it from up there?
+2g No. He came. Jesus died in the middle of it, and rose. |
+d He's watching over you, though. | Watching. That's the word I've got a problem with.
+p You have to trust him anyway. | I don't have to do anything.
+
+# being loved right|the kind of love you know|trying it again
+= When people say God's a father, or a family, or whatever it is, I sort of leave the room. In my head. {k} is what I think of. Is yours different?
+2g He is. He made you, and he loves you, and he stays. |
+d It's just a figure of speech. | Then they should pick another one.
+a You can't blame God for your family. | I didn't. I told you why I leave the room.
+= He stays. You say that so easily. I don't trust people who stay, either. I wait for it. I've been rotten to people who were good to me.
+2g That's in all of us. It's sin, and we do it to God, too. |
+d You've got good reason to. | Maybe. It's still me doing it.
+f You should see somebody about that. | I'm seeing you.
+= I do it to God? I guess I do. I'm waiting for him to leave, so I left. So we're both standing in the driveway. Who goes first?
+2g He did. Jesus died to bring you home, and he rose. |
+p You do. You've got to take the first step. | I knew it'd be me. It's always me.
+d Somebody's got to! | That's not an answer, that's a stalemate.
+
+# anger|the good kind of mad|what he did about it
+= Is it okay to be mad at him? I've never asked that out loud. I feel like the ceiling's going to do something.
+2g It's okay. He loves you. He can hear it. |
+d I guess! I wouldn't risk it. | Oh. Okay. I'll keep my voice down.
+a You shouldn't be. He's God. | Then I'll just be mad and lie about it.
+= Okay. I'm mad. Ceiling's still there. I'm mad about all of it. I'm mad at people. I'm mad at how I've been, too, since it happened.
+2g He's angry at it, too. What they did, what we do. It's sin. |
+d Breathe! It's okay! | I am breathing. I'm mad and I'm breathing.
+f Go for a run. That helps me. | I'm going to run right out of here.
+= I didn't know he got mad about it. I like him better. So what did he do with it? When I'm mad, I just slam things.
+2g He put it on himself. Jesus died for our sin and rose. |
+d He counts to ten, I guess. | You're kidding. I know you're kidding.
+p He'll judge everyone in the end. | Including me, though. Right? That's how that goes.
+
+# the wound|carrying hurt|healing
+= I'm not sad all the time. I want you to know that. I'm pretty fun. It's just there, like a bad knee. Does God do anything about a bad knee?
+2g He cares about it. He loves you, all of you. Knee, too. |
+d Time heals all wounds! | It's been a lot of time.
+f Have you tried being thankful? | For the knee?
+= Nobody ever loved the knee before. But I'll tell you something. I've used it. I've said, "You don't know what I've been through," to get out of things. I'm not all innocent.
+2g Me, either. We get hurt, and we hurt. It's sin, both ways. |
+d Everybody does that. You're fine. | You keep telling me I'm fine. Nobody's asking the knee.
+p You can't use that as an excuse forever. | I just said that! I said it first!
+= Both ways. Huh. So I need somebody to fix what was done to me, and also what I did. That's a lot of fixing. Who does both?
+2g Jesus. He was hurt for us, died for our sin, and rose. |
+f A counselor, for the first part. | She's good. She said she can't do the second part.
+d You just learn to live with it. | I know how to do that. I was asking about something else.
+
+# family names|breaking the chain|a new family
+= I worry I'll do it, too. Whatever's wrong with my family, I've got the same nose, so I've probably got that. Do you think God looks at families like that?
+2g He looks at you. He made you, and he loves you. |
+d It's all in the genes! | That's what I'm afraid of.
+f Just decide to be different. | My dad decided that. He told me so.
+= I'd like to be looked at like just me. But "just me" isn't so great, either. I've already said some things in that voice. You know? Their voice. It came out of me.
+2g It's in all of us, way back. It's sin. It cuts us off. |
+d That's normal. We all turn into our parents. | You say that like it's cute.
+p You've got to break the cycle. | How? You say it like there's a lever.
+= Way back. So it's older than my family. That's a relief, and it's awful. How do you get out of a family like that? The whole human one?
+2g Jesus joined it. He died for it, rose, and brings us in his. |
+f Work hard, and move away. | I did move away. It came with me.
+d You don't. You laugh about it. | We do laugh. It's a lot of laughing.
+
+# praying again|the unanswered one|what you'd say
+= If I talked to him again, I don't think I'd be polite. Do you think he only wants the nice ones? The nice prayers?
+2g No. He loves you. He'd want the real one. |
+d I'd keep it nice, just in case. | In case of what? He gets worse?
+f There's a good list of prayers online. | I don't want a list. I want him to say something.
+= The real one's pretty bad. It starts with "How could you?" And then, I don't know, it sort of turns around, and it's about me. I've walked by people who needed me, too.
+2g We all have. That's sin. It's why he feels so far away. |
+d Don't blame yourself! | I'm not. I'm just noticing.
+a At least you see it now. | You sound like my aunt.
+= So he's far, and it's not just that he left. I always thought he left. If it was us, does he even want to come back?
+2g He came back for you. Jesus died for us and rose. |
+d I'm sure he does. | You're sure? You don't look sure.
+p He's waiting on you. | I waited on him. In a hallway. Ask him how that went.
+
+# somebody strong|holding it all|being held
+= I hold everything together. If I put it down, somebody gets hurt. Who does God think is going to hold it, if I don't?
+2g Him. He loves you, and he loves them more than you do. |
+d You're so strong! | I know. Everybody claps, and nobody grabs an end.
+f Ask your family for help. | I'm who they ask.
+= More than I do? He'd better. I don't let anybody else touch it. I wouldn't let God, either. I'd say, "No, you'll do it wrong."
+2g We all take his place like that. It's sin. It shuts him out. |
+d That's just called being responsible. | It's got a good name. It's still killing me.
+p You're not in control, you know. | Don't say that to somebody holding this much.
+= I've got his job. That's what you're saying. And I'm bad at it. And I'm so tired. What if I gave it back, and he's mad I took it?
+2g He isn't. Jesus paid for that. He died for us and rose. |
+f Give back a little at a time. | I'd keep the good parts.
+d He'd probably understand. | "Probably" is a scary word at three in the morning.
+
+# the grave|saying goodbye|seeing somebody again
+= I'll just say it. I think about {k}, and I want to know if it ever gets put right. Not better. Right. Does it?
+2g I believe it does. God loves us too much to leave it. |
+d You learn to live with it. | That's "better." I said "right."
+a It all balances out in the end. | It doesn't, though. I've done the math.
+= I want that so much. But if he puts everything right, he's got to get to me sooner or later. I'm part of what's wrong with some people's stories.
+2g So am I. That's sin. None of us are on the right side. |
+d You? No way. | You've known me for nine minutes.
+p Then you should go fix that. | I would. Some of it's not around to fix.
+= So we need it put right, and we need to not get wiped out while he does it. That's a tricky one. Has anybody told him?
+2g It's why Jesus came. He died in our place, and he rose. |
+d Ha! Good one! | I wasn't joking.
+f We've all got to do our part. | My part's what's wrong with it.
+
+# trust|people who say "God"|a different God
+= People have said God's name at me my whole life, right before they did something lousy. How's yours not the same one?
+2g He isn't like them. He loves you. He never used you. |
+d People are just messed up. | Yes. I know. I've met them.
+a You're judging God by bad people. | I'm judging the people who said they knew him.
+= Never used me. That got me a little. But I'm not going to pretend I'm better than them. I've used people. I got good at it. I learned from experts.
+2g Thank you for saying that. It's sin. It's in me, too. |
+d You were just surviving. | That's what I tell myself. It works, mostly.
+p You need to forgive them, then. | We were almost having a nice talk.
+= You, too? You're supposed to be the one with the answers. So it's them, and it's me, and it's you. What kind of God goes near any of that?
+2g One who'd die for it. Jesus did, and he's alive. |
+d A patient one! | Patient's not enough. Somebody did things.
+f You've got to find the right church. | I'm not talking about a building.
+
+# questions kids ask|being a kid about it|a real answer
+= When I was little, I asked, "Does God know my address?" And everybody laughed. I still kind of want to know.
+2g He does. He made you, and he loves you. No joke. |
+d Ha! That's so cute! | See? Everybody laughed.
+a He knows everything. | I didn't ask what he knows. I asked if he knows where I live.
+= Okay. Thanks for not laughing. If he's got my address, then he knows we don't talk. I moved a couple times. I never sent him the new one.
+2g That's all of us. We left him. It's what sin is. |
+d Ha, I'm sure he found it. | You think? He hasn't been by.
+f Send him a prayer! | With my new address on it?
+= I left, and then I was sad he didn't visit. I was a dumb kid. I'm still doing it. Would he come over now? The place is a mess.
+2g He came. Jesus died for the mess, and he rose. |
+f Clean up first! | It'd take years.
+d Everybody's place is a mess. | It's not about the place.
+
+@B
+# wanting more|being full|the thing you were made for
+= Do you ever think we're supposed to want something bigger than this? I don't mean a bigger truck. I don't know what I mean.
+2g I do. I think God made you for himself. He loves you. |
+d A bigger truck would be nice. | It would, though. For a week.
+f You should travel! | I went to Spain. I was still there when I got there.
+= For himself? Huh. I've never thought about God wanting something. I don't really think about him at all. I don't hate him. I just forget he's there.
+2g That's the thing. We all leave him out. That's sin. |
+d Most people don't, really. | So it's fine if it's a lot of us?
+p You'll wish you had when it's too late. | That went dark fast.
+= That's it? That's sin? I thought it was robbing a bank. I leave him out every day. I did it this morning. What's he do about somebody like that?
+2g He came looking. Jesus died for you, and he's alive. |
+d Nothing. He's pretty easygoing. | So it doesn't matter, then. You sort of had me.
+f Put him on your calendar! | "Ten o'clock: God."
+
+# the good life|saying thank you|who to thank
+= I've got it good, and I know it. It feels like somebody left a big present on my porch, and there's no card. Who do you thank?
+2g God. He made all of it, and he loves you. |
+d Your parents! | I did. They said, "Don't thank us, we got lucky."
+f Keep a gratitude journal. | I'd just write "tacos" every day.
+= If it was him, that's a little embarrassing. I've had the present for years. I've been playing with it on the porch and not one word.
+2g We all do that. We take the gift and leave him. It's sin. |
+d He won't mind! | I'd mind. I'd mind so much.
+p That's pretty selfish, you know. | Yeah. I sort of just said that.
+= Now I feel bad about the porch. I'm not a bad guy. Or whatever. I'm just rude, I guess. For a whole life. What do you do about that? Send a card?
+2g He already forgave it at the cross. Jesus died and rose. |
+f Say thank you more often. | "Thanks for everything, sorry about the nineteen years"?
+d Better late than never! | That's what it says on the card.
+
+# being fine|under the fine|needing somebody
+= I don't really need God, though. I'm not trying to be rude. I'm fine. What would I even need him for?
+2g Maybe he's not a tool. He made you, and he loves you. |
+d If you're fine, you're fine. | Okay. That was easy.
+p You'll need him one day. Trust me. | That sounds like a threat from a dentist.
+= Not a tool. I like that. I do that with people, too. I call when I need a ride. I guess I'd do that to God. I kind of do.
+2g I've done that. It's sin, and it's put us far from him. |
+d Everybody likes a ride! | I'm trying to have a moment here.
+a He's the one who gives you breath, you know. | Okay, now I'm thinking about breathing.
+= So I'm not fine. I'm just comfortable. Those are two different things, aren't they? That's really annoying. How far off am I?
+2g Too far to walk. So Jesus came. He died for you and rose. |
+f Not far! Just turn it around. | I don't know which way I'm facing.
+d Comfortable's not so bad. | It isn't! That's what's wrong with it!
+
+# distraction|the noise|turning it off
+= I've usually got something playing. I'm scared of when it's off. What do you hear when it's quiet?
+2g Sometimes I remember that God made me, and he loves me. |
+d The fridge, mostly. | Mine's got a hum, too.
+f White noise. There's an app. | That's just quiet that's plugged in.
+= I hear, "You should be doing something with your life." In my own voice. Then I turn on a video of a guy fixing a clock. I know I'm hiding. I just don't know who from.
+2g From God, maybe. We all hide. That's what sin does. |
+d Those clock videos are great, though. | They are. He's so gentle with the clock.
+p You're wasting your life, then. | That's what the voice says!
+= That's a weird feeling. Like when you're a kid behind the curtain and your feet are showing. He could see me the whole time?
+2g Yes. And he came anyway. Jesus died for you, and he rose. |
+d Ha! He's not that nosy. | Isn't he? Isn't that sort of the point of him?
+f Come out when you're ready. | I've been "almost ready" for a while.
+
+# later|putting it off|today
+= I figure I'll do God when I'm old. I'll have a porch, I'll have time. Is that bad? Why'd you do it when you're young?
+2g I found out he loves me. I didn't want to wait on that. |
+d That's a good plan, honestly. | Is it? You're the first one to say so.
+p You might not get old. | Oh, good. I was having a nice day.
+= I always thought of it as giving something up. Like flossing. You make it sound like I'm the one missing out. I guess I've been telling him "later" for years.
+2g We all do. "Later" is just "no" with manners. It's sin. |
+d You've got loads of time! | People do keep telling me that.
+f Start small. Five minutes a day. | See? Flossing.
+= "No" with manners. I'm going to be mad about that all day. I've been very polite to him. So what did he do, sit and wait?
+2g No, he came. Jesus died for our "no," and he's alive. |
+d Yep. He's really patient. | I'd hoped you'd say something better than that.
+p He won't wait forever. | There's the flossing again.
+
+# winning|getting everything|losing yourself
+= If I got everything on my list, I think I'd just write another list. Is there anything that's just, like, enough?
+2g God is. He made you to know him. He loves you. |
+d A nap. | That's top five. You're not wrong.
+f Shorter lists! | I tried a sticky note. I wrote on the back.
+= I don't think he's ever been on the list. Not once. I've had "waffle maker" on there. That's bad, isn't it? That's him under a waffle maker.
+2g We put everything above him. It's sin. It breaks us off. |
+d Waffles are pretty good, though. | You're so easy to talk to, and you're no help.
+a That's called idolatry. | It's called a waffle maker.
+= So I swapped him for a waffle maker, and I'm not even full. That'd be funny if it wasn't me. Would he take me back after that?
+2g He would. Jesus died so you could come back. He rose! |
+f Sure, if you get rid of the waffle maker. | I can't tell if you're joking.
+d He'd laugh about it. | I hope so. I don't think that's all he'd do.
+
+# good people|the real test|the one good person
+= My thinking's always been, be nice, don't kill anybody, you'll be fine. If there's a God, he'd be okay with that. Wouldn't he?
+2g I think he wants more than okay. He loves you. |
+d Sounds good to me! | Really? I thought you were selling something.
+a That's not what the Bible says. | I figured. What does it say, then? You just stopped.
+= More than okay. Like how? I don't love God. I'm nice to him, like you're nice to a neighbor. I wave. Is that what you mean?
+2g Yes. We wave at the one who made us. That's what sin is. |
+d Waving's good! | It's a pretty small wave, though.
+p That won't get you into heaven. | See, I had a feeling that was coming.
+= I thought sin was the big stuff. If it's the wave, I'm in so much trouble. I've got nothing but the wave. What would make up for that?
+2g Nothing we do. Jesus did it. He died for us, and he rose. |
+f Wave bigger! | You're enjoying this.
+d Being sorry about it, maybe. | I'm a little sorry. Is a little enough?
+
+# who's driving|being in charge|handing over the keys
+= I like running my own life, though. I'm pretty good at it. If I let God in, isn't he just going to tell me what to do?
+2g He might. But he made you, and he loves you. |
+d Nah, you can still do what you want. | Then what's the point of him?
+p Well, yeah. He's God. You're not. | That's a tough sell.
+= My mom loves me, and she still reorganized my whole room. I don't like people touching my stuff. Even good people. I guess that's my whole problem with God.
+2g Mine, too. We want to be in charge. The Bible calls it sin. |
+d I hate it when people do that. | Thank you! It took me a week to find my socks!
+a It's not your stuff. It's his. | I'd like to see a receipt.
+= That's really it, though. I want to be in charge, and I'm not even doing a good job. There's stuff all over the road. What does he do, just take the wheel?
+2g He died for the wreck we made. Jesus did, and he rose. |
+f You have to hand it to him. | I'm holding on pretty tight.
+d Like the song! | I knew you were going to say that.
+
+# somebody else's faith|watching a believer|having it yourself
+= I know one person who really believes it. I mean really. And I don't get it, and I also can't stop looking. What've they got?
+2g I think they know God loves them. He loves you, too. |
+d Some people are just like that. | I don't think they are. They used to be a mess.
+f You should ask them! | I'd have to admit I've been looking.
+= I'd feel like a fake, though. They're good at it. I've spent my whole life not caring. You can't walk in off the street and care.
+2g None of us came in caring. We turned away. It's sin. |
+d Fake it till you make it! | I just said I'd feel like a fake.
+p You'd better start caring. | That's not how caring works.
+= Even them? Huh. Then how'd they get from there to here? Because they're different. I knew them before. Something happened.
+2g Someone did. Jesus died for them, and you, and he's alive. |
+d They grew up, probably. | It was over a summer.
+f They worked on themselves. | I've worked on myself. I don't look like that.
+
+# the end of the day|the last page|what lasts
+= Here's a weird one. I helped clean out an old guy's garage. He'd saved everything. And nobody wanted any of it. What's going to be left of mine?
+2g You will. God made you to last, and he loves you. |
+d You can't take it with you! | We took it to the dump. Three trips.
+f Leave a good legacy. | He had a legacy. It was all in jars.
+= I haven't done anything about that. The part that lasts. I've been working on the garage. I didn't even know there was another part.
+2g We all pick the garage over God. It's sin. It costs us him. |
+d You're young! Enjoy the garage! | I sort of want you to take this seriously.
+a Store up treasures in heaven. | Is that like the jars?
+= It costs us him. And I'd have traded it for jars. I don't want to be ninety and find that out. Can you trade back?
+2g Yes. Jesus paid for it. He died for us, and he's alive. |
+f Yes! Go do some good things. | So, better jars.
+d I wouldn't think about it so much. | You weren't at the dump.
+
+@H
+# his voice|the rules|the person behind them
+= I know the stories. I could tell you Noah right now, with the voices. But it was always about somebody else. Is it supposed to be about me?
+2g It is. God made you, and he loves you. You, by name. |
+d They're just stories with good morals. | That's what I decided, too. It's kind of flat, though.
+f Read them again! They're great! | I know how they end. The boat's fine.
+= By name. Nobody ever told me that part, or they did, and I was coloring. If it's about me, then I've been ignoring him with a crayon in my hand for years.
+2g Ha. Me, too. We all turned away. That's the sin part. |
+d You were just a kid. | I'm not one now, and I've still got the crayon.
+a They must have taught you wrong. | They were nice people. I wasn't listening.
+= I knew there was a sin part. I thought it was about lying to your mom. So I turned away from him. From him. That feels a lot worse than a rule.
+2g It is. And Jesus came for you. He died, and he rose. |
+f Start going again, and you'll feel better. | I'm not trying to feel better. I'm trying to get this.
+d Don't feel bad! It's all covered! | By what? You skipped the good part.
+
+# growing up in it|borrowed faith|your own
+= I think it was my family's thing, and I was standing next to it. Can you be next to God your whole life and not know him?
+2g Yes. I was. But he loves you, and he wants you to know him. |
+d Being close counts! | In horseshoes. I don't think it counts here.
+p Yes, and lots of people go to hell that way. | Wow. You don't warm up at all, do you?
+= That's scary, and it kind of explains everything. I know a lot about him. I know his birthday. I've never told him one real thing.
+2g That's how sin works. It keeps us polite and far away. |
+d I bet you know more than you think. | I know all the facts! That's what I'm telling you!
+f Tell him one tonight. | You make it sound like brushing my teeth.
+= Polite and far away. That's me. That's a photo of me. I thought I was fine because I wasn't mad at him. How do you get close, then?
+2g Jesus brings you. He died for our sin, and he's alive. |
+f Get involved! Join a group! | I've been in groups since I was four.
+d You just feel it one day. | I've been waiting to. It's been a while.
+
+# going back|being gone too long|the father running
+= I'd feel so dumb going back. It's been years. I'd walk in, and he'd be like, "Oh, look who it is." Wouldn't you?
+2g I'd worry about that. But he loves you. He's missed you. |
+d God doesn't hold grudges. | Everybody I know does.
+f Just slip in the back. | And slip right back out. I know me.
+= Missed me? I wasn't lost. I knew right where he was. I just had stuff to do. That's worse, isn't it? It wasn't an accident.
+2g It's what we all did. We left on purpose. It's sin. |
+d Everybody takes a break in college. | It didn't feel like a break. It felt like leaving.
+a At least you know you were wrong. | Yep. Got that part.
+= On purpose. That's hard to hear, and it's true. So I'd be coming home, and he'd know I picked everything else first. What would he even say to me?
+2g He'd run to you. Jesus died to bring you home, and rose. |
+p "It's about time." | That's exactly what I'm scared of.
+d He'd say, "Hey, long time!" | That's what I'd say to a dentist.
+
+# the feeling|chasing it|him, not the feeling
+= I used to feel something. In my chest. And then I didn't, and I figured he'd left. Did you ever have it stop?
+2g Yes. But he didn't stop loving me, and he hasn't with you. |
+d Feelings are overrated. | It was the only one I had.
+f Play some worship music. That helps! | I know all the words. I sing them, and I think about lunch.
+= So he can be there when I don't feel it? Nobody said that. I thought it was my fault. Some of it was my fault, though. I did some stuff I knew he'd hate.
+2g That's honest. It's sin, and it does come between us. |
+d God doesn't care about that stuff. | He'd better. I do.
+p There's your problem. | I know. I said it so you wouldn't have to.
+= So it wasn't all in my head. There was something in the way, and it was me. Can you get that feeling back, or is it a one-time thing?
+2g You get him. Jesus died to clear the way, and he's alive. |
+f Go on another retreat. | I've got the T-shirts from four of them.
+d It comes and goes! | That's not very comforting for the "goes."
+
+# keeping the rules|the list in your head|the reason for them
+= I had a list. Don't drink, don't swear, sit up straight. I did it for years, and one day I just got tired. Is that what God's like? A list?
+2g No. He's a Father who made you, and he loves you. |
+d Pretty much. But it's a good list! | Okay. That's what I thought. Thanks.
+a The rules are there for a reason. | Everybody says that. Nobody says the reason.
+= I'd have liked to hear that at twelve. But if it's love, then I didn't just break some rules. I broke somebody's heart. Is that how it works?
+2g That's just how it works. That's what sin is. |
+d Oh, I wouldn't say that. | I'd rather you did. The rules part didn't bother me.
+p You need to get back to the rules. | I did them for eleven years. I'm telling you, it wasn't that.
+= That hits me different. You can't pay a fine for that. I don't even know how I'd say sorry. What did he do when I left?
+2g He came after you. Jesus died for you, and he rose. |
+f He waits for you to start over. | With the list?
+d He's got a lot of other people. | Huh. So he didn't notice.
+
+# counting as a Christian|the box on the form|being born into it
+= When there's a form, I check "Christian." I don't even think about it. My hand just does it. What are you supposed to do to be one?
+2g It starts with him. God made you, and he loves you. |
+d If you check it, you're one! | That's a great deal. It can't be that good.
+a You have to be born again. | I've heard that. I don't know what it means. I don't think you do, either.
+= Okay, so he starts it. That's not how I had it. I thought you get born, and your grandma's one, so you're one. What did I miss?
+2g That we've all sinned. Nobody's born close to him. |
+d Not much! You're good! | You're the second person to tell me I'm good. I don't feel good.
+p Everything, it sounds like. | Well. Okay. I'll take my form back.
+= Not even my grandma? She'd say so, too, actually. She'd say, "Oh, honey, especially me." So how did she get close, if she wasn't born there?
+2g Jesus. She trusts that he died for her and rose. You can. |
+f She went to church a lot. | She'd laugh at you for that. She really would.
+d Grandmas get a pass. | She'd like you. She'd tell you you're wrong.
+
+# God being far|old photographs|him being near
+= When I was a kid, I thought God lived in the building. We'd drive by, and I'd wave. I don't know where he lives now. Do you?
+2g Closer than that. He made you, and he loves you right here. |
+d In your heart! | You got that off a bumper sticker.
+a He's everywhere. You should know that. | I know it. I don't know what it means.
+= Right here? I'd have cleaned up. No, really. There's stuff going on right here that I wouldn't want him seeing. I liked it better when he lived in the building.
+2g Most of us do. It's easier to sin with him over there. |
+d He's seen it all before. | You make him sound like a night nurse.
+f You could clean it up now. | I've got a real mess and a small broom.
+= That's what I did. I kept him in the building. I've got the key, and I never let him out. I can't believe I'm saying this. How do you let him out?
+2g He's out. Jesus died for our sin, and the grave's empty. |
+f Invite him in. | In where? He's in the building, or he's in here?
+d He never needed a key. | I know. It was a picture. I was picturing it.
+
+# being a disappointment|what he's thinking|the look on his face
+= I think God's just a little let down by me. He's not mad. He's like my coach. He just sighs. Do you ever get the sigh?
+2g I used to think so. But he loves you. No sigh. |
+d Oh, everybody lets him down. | So it's a really big sigh.
+f Do something to make him proud! | That's what I did for Coach. I still got the sigh.
+= No sigh? But I've earned it. I've said, "This time I mean it," so many times. I didn't mean it, or I did, and it didn't take.
+2g It never takes by trying. Sin's got us all, and we can't. |
+d Practice makes perfect. | It doesn't, though. I've practiced this one a lot.
+p You have to really mean it. | I did! I was crying! In a gym!
+= We can't. Well, that would've been good to know at the gym. So all that trying, and I was never going to get there. Then how does anybody?
+2g Jesus got there for us. He died for our sin, and he rose. |
+d Some people are just better at it. | I knew it. I knew they were.
+f Don't give up! Keep trying! | You just said we can't!
+
+# asking the question|having doubts|the scars
+= Can you believe it and also not believe it? In the same afternoon? I don't tell people at home that. They'd make a casserole.
+2g Yes. God loves you in the middle of it. |
+d You've just got to pick one. | I pick one every hour.
+a Doubt comes from the devil. | See, that's what the casserole says.
+= Then why do I feel so guilty about it? I think it's more than doubt. I think some days I just don't want him around, and I call it doubt. It sounds smarter.
+2g Wow. I do that, too. It's sin. It pulls us from him. |
+d You're too hard on yourself. | I'm finally being just hard enough.
+f Read up on it. There are good books. | I've read them. I underlined them.
+= Yeah. That's the word. I've got some honest questions, and I've also got a big "leave me alone." And he hears both. What does he do with somebody like that?
+2g He shows you his hands. Jesus died for you, and he rose. |
+d Waits for you to grow out of it. | Do people? My uncle's sixty.
+p He'll only put up with it for so long. | Then I should hurry up and pretend, I guess.
+
+# the thing you forgot|remembering|the bread
+= I miss it. I didn't know I missed it till you asked. I don't think it's the singing I miss. What do you think it is?
+2g Maybe it's him. He made you, and he loves you. |
+d The snacks. It's always the snacks. | They were good snacks. It's not the snacks.
+f You can get it back! Come on Thursday! | You move fast.
+= Him. I never thought you could miss God. I thought you could only skip him. If I miss him, why did I stay away this long?
+2g I think it's sin. We want him, and we run from him. |
+d Life gets busy. | It does. I had time for a whole show about cakes, though.
+p You had better things to do, I guess. | Wow. I guess I did.
+= Both at once. That's it. That's just what it feels like. I'm standing here with my shoes on, and I can't go in and I can't leave. What gets you through the door?
+2g Jesus is the door. He died for us, and he's alive. Come in. |
+f You just walk through it. | I've been trying to for years. My legs don't work.
+d Somebody inviting you, usually. | You're close. I think it's more than that.
+
+@W
+# starting|what they'd ask|the good part
+= I don't want to do it like a speech. I want to do it like me. If it's just the two of us, what would I even say first?
+2g "God made you, and he loves you. I should've told you." |
+f Tell them about our meeting. | I want to tell them about him. Then the meeting.
+d Whatever feels right! | "Yep" feels right. That's how I got here.
+= That's short. I could say it before I lost my nerve. And they'd look at me and go, "Okay. If he loves me, why don't I feel it?"
+2g "I didn't, either. We've all left him. That's sin." |
+a "You need more faith." | They haven't got any yet. That's a mean thing to need more of.
+d "You will!" | I can't promise that. They'd know I made it up.
+= "We." That's good. I'd be in it with them. I'd be standing there with my heart going, and I'd have to get to the good part before somebody walked in.
+2g "So Jesus came. He died for us, and he's alive." |
+d "Anyway, that's what I think." | I do that! I always say "anyway"!
+f "Here, I wrote it down for you." | In my handwriting? They'd need a pharmacist.
+
+# practicing|the hard middle|the end of it
+= Can you be them for a second? I'll be me. You're sitting there. You've got a sandwich. Okay. I'm coming over. What's my line?
+2g "Can I tell you something? God loves you. He made you." |
+d "Nice sandwich!" | I'd get stuck there. I'd talk about the sandwich for an hour.
+p "Do you know where you're going when you die?" | You'd choke on the sandwich.
+= Okay. You're chewing. You look kind of interested. You say, "I'm not really a God person." What do I do with that?
+2g "Me, either. I ran from him. The Bible calls it sin." |
+d "Oh, okay! Never mind!" | That's my best one. I'm so fast at that one.
+a "Everybody's a God person. Romans 1." | You'd put down the sandwich, and not in a good way.
+= Ha! "Me, either." They'd laugh. Then they'd say, "So what happened?" They would. They'd really ask. And I'd have to have the end.
+2g "Jesus came after me. He died for me and got up again." |
+f "I started going to church." | That's what I did. It's not what happened.
+d "Long story!" | It's not, though! It's a really short story!
+
+# getting it wrong|the part you skip|saying his name
+= What if I get it wrong, though? What if I'm their one shot, and I mix up the order or something? What's the very first thing they need to know?
+2g That God loves them. He made them. Start right there. |
+a You'd better get it right, then. | Oh, good. I feel much worse.
+d There's no wrong way! | There's got to be a wrong way. I've done most of them.
+= Okay. Loves you. Made you. I can do that in an elevator. I always skip the next part. I go from "he loves you" right to "so, yeah." What am I skipping?
+2g Sin. We walked away from him, and it cut us off. |
+d Nothing! That's the main thing! | Then why'd Jesus have to come? I'm skipping something.
+f You could give them a verse there. | I'd still have to say what it means.
+= Because it's awkward! It feels like I'm insulting them. But if I say it about me first, I guess I'm just telling the truth. And then I can't leave them there. What gets them out?
+2g Jesus. He died for that sin, and he rose. Say his name. |
+d Doing better, one day at a time. | That's how I'd say it if I got nervous. It isn't true, though.
+p They've got to repent. | Of course. But to who? I've got to tell them who.
+
+# the listening part|what they carry|somebody who comes
+= I think I talk when I'm nervous. I'd run right over them. If I listened first, I mean really listened, what would I be listening for?
+2g What hurts. Then, "God sees that, and he loves you." |
+d A good place to jump in! | Like jump rope? I'm bad at jump rope.
+f Whether they're open or not. | I don't think people come with a sign.
+= That'd get them. They've got a lot going on. They'd say, "If he sees it, he knows I made half of it myself." They're honest like that.
+2g "So did I. We've all turned from him. It's sin." |
+d "Don't say that! You're great!" | That's what everybody tells them. That's why they stopped talking.
+a "Well, sin has consequences." | I'd like them to still speak to me.
+= I'd be sitting there in it with them, then. Not up on something. I like that so much better. And when it gets quiet, what do I put in the quiet?
+2g "Jesus came for that half, too. He died, and he rose." |
+d "It'll be okay." | I've said that. I didn't know if it would be.
+f "You should come on Thursday." | That's a good second thing. It's a bad first thing.
+
+# telling your own story|before and after|who did it
+= Somebody told me to just tell my story. I don't think I've got one. I grew up nice. Nobody rescued me from a gang. Where does it even start?
+2g It starts with him. He made you, and loved you first. |
+d Make it a little more exciting. | I'd have to invent the gang.
+f Read somebody else's for ideas. | It's supposed to be mine!
+= Huh. So it's his story, and I'm in it. Okay. Then the next bit's me being nice. I was so nice. And I didn't care about him at all. Do I say that?
+2g Yes! That's sin, too. Nice people walk away from God. |
+d I'd leave that out. | That's the only true part so far.
+a You weren't that nice, I bet. | I ironed my jeans. I was very nice.
+= That's my before, then. Nice, and a long way off. I never saw it like that. That's kind of a good story. So what's the middle? What's the part that changed it?
+2g Jesus. He died for the nice ones, too, and he's alive. |
+d You got more serious about it. | I did. After. Something got to me first.
+f You made a decision! | I did, but I decided about somebody.
+
+# when they say no|doing it scared|leaving it with God
+= They might say no. They might say, "Please don't ever do that again." And I'd still see them every day. Is it worth it?
+2g I think so. God loves them more than you do. Tell them that. |
+d They won't say no! | You don't know them. They say no to dessert.
+p Are you ashamed of him? | No. I'm scared. It's a different thing. It feels the same in your stomach.
+= More than I do? That helps. It isn't all on me, then. So say they don't say no. Say they put down their fork and say, "Loves me? He doesn't know me." Then what?
+2g "He does. All of it. Even the sin that cuts us off." |
+d "Sure he does!" | They'd pick the fork back up.
+a "The Bible says he does." | They'd say, "Who asked it?"
+= They'd go white. They've got something. I don't know what it is, but I've seen it go by. I wouldn't want to leave them sitting there with it. What comes next?
+2g "Jesus died for it. He rose. You don't have to keep it." |
+f "Want to talk to our staff guy?" | They'd want me. I'm the one with the other fork.
+d "Everybody's got something." | That's a door closing. I've heard that door.
+
+# words you don't need|saying it plain|not saying "saved"
+= All my words are church words. I say "blessed" about parking. If I couldn't use any of them, how would I say it?
+2g "God made you, and he loves you." No church words in it. |
+d Just say it how you'd say it at home. | At home I'd say "covenant." I've said it at breakfast.
+f There's a list of words to avoid. | Is "covenant" on it?
+= Okay. That's clean. Now do "sin." That one's a real church word. They hear "sin," and they think of chocolate cake. What do I say instead?
+2g "We all went our own way and left him." Then say sin. |
+d Say "mistakes." | I leave my umbrella places. That's a mistake.
+a Say sin. It's in the Bible. | I will. I just want them to know what I mean.
+= "Left him." I felt that. I didn't even need the cake. Last one. "Atonement." Don't laugh. How do you say the biggest thing in the world in regular words?
+2g "Jesus died for us, so we can come back. He's alive." |
+d "He was a really good example." | That isn't smaller words. It's a smaller Jesus.
+f You could draw them a picture. | You haven't seen my lamb.
+
+# asking a question|waiting for them|the open door
+= What if I just asked them something? I like questions. I don't like speeches. What's a good question that gets me there?
+2g "What do you think God thinks of you?" He loves them. |
+a "Do you know you're a sinner?" | That's a question the way a slap's a high five.
+d "How's your day?" | I've asked them that two hundred times.
+= Oh, that's good. I'd want to know the answer. I bet they'd say, "Disappointed." Everybody does. And they'd be sort of right and sort of not. How do I say that?
+2g "He loves you. And we've left him. Both are true." |
+d "No, he's not! He's happy with you!" | They'd be nice about it. They wouldn't believe me.
+p "Well, are you living for him?" | They'd go find another table.
+= Both. And then I wait. I hate waiting. I count in my head. I'd get to about four. And they'd say, "So which one wins?"
+2g "Love. Jesus died for our sin, and he rose." |
+d "It depends on you!" | Oh, that's a terrible thing to tell a person.
+f "Come and find out on Thursday!" | Like a TV show? I'd be so mad.`;
+const TALK_FOUND=`@found
+> Hey, I'm {me}. What's that book you've got there?
+! I read a psalm with Priya. Out loud. In the laundry room. Over the dryers.
+= Oh! It's a Bible. I put it inside a chemistry book. I don't know why I told you. I guess you've got one of those faces.
+2 What makes you hide it? | I don't want to be the Bible person. I want to be a person, and also that.
+1 I've turned mine face down before. | Oh, good. I thought I was the only one.
+a You shouldn't be ashamed of it. | I'm not! I'm just shy about it!
+= The girl who does laundry when I do, Priya, she saw it once. She said, "Is it any good?" And I said, "It's okay." It's okay! The Bible! I said it's okay!
+2 What do you wish you'd said? | "It's why I got out of bed today." That's the truth. I went with "okay."
+1 I'd have said something like that. | We should start a club for it.
+d At least she asked! | She did ask. That's what keeps me up.
+= She'll be there on Wednesday. Same dryer. If she asks again, I want to be ready. How do I start, so I don't sound like a commercial?
+2g "It says God made you, and he loves you. It's really good." |
+f Bring her a Bible with a bow on it. | That's a commercial.
+d You'll think of something! | I'll think of "okay." We've been over this.
+= I can say that. I can say that over a dryer. And then she'd say, "Why would I need a book to tell me that?" She's quick.
+2g "Because we've all walked away from him. I did, too." |
+a Tell her the Bible's the word of God. | She'd fold her towel and go.
+d Say, "Just read it, you'll see." | It's really long, though.
+= She'd stop folding for that. I know she would. She's had a hard year. Then I'd have to tell her how it ends, and I always cry at this part.
+2g Cry. "Jesus died to get us back, and he's alive." |
+f Practice until you don't cry. | I've been practicing since I was nine.
+d You could stop there for that week. | And leave her there with the towels?
+
+@found
+> Hi, I'm {me}. Do you know a good place to be quiet around here?
+! I asked the guys on my team if I could pray before the game. Two of them took their hats off.
+= There's a bench behind the chapel. I go there to pray. I'm not weird. I mean, I might be. I play club soccer, too.
+2 What do you pray about there? | My team, mostly. I go down the roster. It takes the whole bench.
+1 I like a good bench. | It's a really good one. It's got a bird.
+d You should get out more. | I play club soccer! I just said that!
+= None of them know. We've been to nine games. They think I go to the library. I pray for a guy's knee, and then I hand him some ice, and I never say it.
+2 What would happen if you said it? | They might laugh. Or they might want it, and then I'd have to know what to do. That one's scarier.
+1 I've handed people ice, too. | It's good ice. It's not enough, though, is it?
+p If you don't tell them, who will? | I know. I think about that on the bench.
+= There's this one guy, Mateo. He asked me on the bus, "Why are you always so calm?" I'm not calm. I'm just prayed out. If he asks again, what's the first thing I say?
+2g "God loves me, Mateo. He made you, and he loves you, too." |
+d Tell him it's yoga. | I can't even touch my toes.
+f Tell him to come to church with you. | He asked me a question. I'd like to answer it.
+= He'd go quiet at that. He would. His dad's not around. And he'd say, "Man, you don't know the stuff I've done." I can hear him say it.
+2g "I've done stuff, too. It's sin, and it cuts us off." |
+d "Nobody's perfect, man!" | That's what everybody on the bus says to him.
+a "God knows. You can't hide from him." | On a bus? He'd get off the bus.
+= Yeah. I'd tell him mine. I've got some. He's never heard that from me, he thinks I'm the calm one. And then he's looking at me, and the bus is almost there. What's the last thing?
+2g "Jesus died for it. All of it. And he rose again." |
+f "We'll talk more later." | We've got about two stops. I don't want to say "later."
+d "Good game, though." | Oh, no. That's what I'd really say.
+
+@found
+> Hey, I'm {me}. How'd your summer go?
+! I told Dana I was a Christian. She said, "I know. I was waiting for you to say it."
+= Good! I worked at a camp. I prayed with kids every night. I was on fire, honestly. Then I came back here, and I haven't said the word "Jesus" out loud since.
+2 What's different here? | At camp, it's normal. Here I feel like I'd be breaking a window.
+1 It's easier when everybody's doing it. | So much easier. We had a bell for it.
+p You can't just turn it off, you know. | I didn't mean to. I looked down, and it was off.
+= I live with three people. They're great. We talk about everything. Dana told me about her parents splitting up, at two in the morning, and I made her toast. I could have said something. I made toast.
+2 What did you want to say? | That I know somebody who doesn't leave. It was right there. I put jam on it.
+1 Toast is a pretty good start. | It was good toast. I just wanted to give her more than that.
+a That was your chance, and you missed it. | I know. I know it was. I can't look at the toaster.
+= She's still up at two, most nights. I'm going to get another chance, I think. I don't want to give a talk. She's in pajamas. What do I say, in pajamas?
+2g "Dana, God sees you. He made you, and he loves you." |
+f Ask her to come to our Thursday meeting. | It's two in the morning.
+d Just be there for her. | I've been there. I've been there since August.
+= She'd say, "Then why's everything like this?" That's how she talks. She wants the real thing. I can't tell her it's all fine.
+2g "It's broken. We all left him. That's sin, and I did it." |
+d "It'll all work out." | She threw a sock at the last person who said that.
+f "Pray about it." | She doesn't know how. She'd just look at me.
+= I'd be telling her I'm broken, too. I've never told her that. I think she thinks I've got it all worked out, because of the toast. And then how do I finish it?
+2g "Jesus came for us. He died for it, and he's alive." |
+d "Anyway, want more toast?" | You're making fun of me. I deserve that.
+p "You need to accept him tonight." | She's in pajamas!
+
+@found
+> Hi, I'm {me}. Can I ask you a big question? What do you live for?
+! I wrote my grandpa and told him about you. He wrote back in all capital letters.
+= Jesus. Sorry. That came out really fast. I never get asked that. I've been waiting for somebody to ask me that for two years.
+2 Two years! Where have you been? | Third row, on the left, in every class I've got. Nobody asks.
+1 Best answer I've had all day. | It's the only one I've got!
+d Oh, cool, me, too. | You say that like I said "pizza."
+= My grandpa came to Christ because a guy sat next to him at a bus station. A stranger. The guy missed his bus. And that's why there's a me who knows Jesus. A bus.
+2 Do you ever think about that guy? | All the time. He never knew. He just thought he'd missed his bus.
+1 I got told by somebody, too. | So you've got a bus guy! Everybody's got a bus guy!
+d God would've found another way. | Maybe. He used that one, though.
+= So I'm sitting there in the third row, and I think, I'm somebody's bus guy, and I'm looking at my notes. If I just turned to the person next to me, how would I start it?
+2g "Can I tell you something? God made you, and he loves you." |
+f Leave a tract on their desk. | He didn't leave my grandpa a pamphlet. He missed his bus.
+d Wait for a sign. | I think you might be the sign.
+= Okay. And they'd take out one earbud. That's good. One's good. And they'd say, "Sure. I'm a pretty good person." Everybody in there says that.
+2g "I thought so, too. But I'd left God out. That's sin." |
+a "No, you're not. Nobody is." | They'd put the earbud back.
+d "I'm sure you are!" | And that'd be the end of it. That's a dead end.
+= That's nice, because it's about me first. I can say that. Both earbuds, now. Class is about to start. I've got maybe one sentence. What did the bus guy say, do you think?
+2g "Jesus died for you, and he rose. That's how he loves you." |
+d Probably talked about the weather first. | He missed his bus! He didn't have time for weather!
+f "Do you want to get coffee sometime?" | I'd like to do that, too. After my one sentence.`;
+const TALK_MORE2=`@J
+= So he's asking me something, isn't he? This isn't just information.
+2g He is. He's asking if you'll trust him. Will you? |
+d No, no. I just wanted to share it. | Oh. I could've sworn there was a question in there.
+p Yes, and you need to answer. | You don't have to lean in like that.
+= I keep waiting for the part where I have to do something. What do I do?
+2g Trust him. You can tell him that right now. Want to? |
+f Go to church, read, pray, tithe. | There it is.
+d Nothing, really. Go live your life! | That can't be it.
+= Nobody's ever told it to me like that. In order. I thought I knew this one.
+2g Now that you do, do you want to say yes to him? |
+d Well, now you can say you've heard it. | That's a funny place to stop.
+a I don't know how you missed it. | Thanks.
+= If I said yes to this, what would be different when I woke up tomorrow?
+2g You'd be his. Forgiven, for good. Do you want that? |
+f You'd have to quit some things. | I figured. Which ones?
+d You'd feel amazing! | Every day? I don't believe that.
+= What if I say yes, and then I mess it up by the weekend?
+2g He died for the weekend, too. Do you want to trust him? |
+f Then you'd need to start over. | I'm so tired of starting over.
+d You won't! I believe in you! | You really shouldn't.
+= That's a lot better than what I thought you were going to say.
+2g It's better than I thought, too. Do you want him? |
+d Ha! What did you think I'd say? | Something about dancing.
+p So there's no reason to say no. | I hadn't said no.
+= I want to say something smart, and I don't have anything. He did that for me?
+2g For you. Do you want to tell him yes? |
+d For everybody, really. | Oh. Right. For everybody.
+p And what have you done for him? | Nothing. That was why I asked.
+= I've got a knot in my stomach. Is that normal? Is that what this is?
+2g I had it, too. Do you want to talk to him about it? |
+d Probably lunch. | Yeah. Could be lunch.
+p That's God telling you to say yes. | How do you know? You can't see my stomach.
+= Do I have to understand all of it first? Because I've got maybe half.
+2g Half's fine. Do you want to trust him with that half? |
+f You should study up before you decide. | How long does that take?
+d Nobody gets it all. Don't worry about it. | I wasn't worried. I was asking if I could start.
+= So it's a gift. I'm bad at gifts. I always say, "Oh, you shouldn't have."
+2g He wanted to. Will you take it? |
+d Me, too. They're so awkward. | Yeah. Okay. Never mind, I guess.
+p You can't turn down a gift from God. | Then it's not much of a gift.
+= Why are you telling me this? You don't get anything out of it. Do you?
+2g No. I just want you to have him. Do you want him? |
+d I get to meet nice people! | Oh. That's it?
+a It's my job as a Christian. | You were doing so well.
+= That's either the truest thing in the world or somebody's really good at stories.
+2g I think it's true. If it is, would you want him? |
+a It's true. Look it up. | I wanted you to tell me.
+d It's a great story either way! | It isn't, though. Not if it's not true.
+= I could say yes, and nobody would even know. It'd just be me and him.
+2g He'd know. Would you like to tell him? |
+p You'd have to tell people, though. | Can I do one thing at a time?
+d Sure! Keep it to yourself! | Okay. Huh. That feels off.
+= Give me a second. I'm not being weird. I just need a second.
+2g Take your time. When you're ready, do you want to trust him? |
+d No worries, I've got to run anyway. | Now? You've got to run now?
+p Don't wait too long. | I said a second.
+= He's alive. You said that like it's nothing. Like he's down the street.
+2g He's nearer than that. Do you want to talk to him? |
+d You know what I mean. | I don't think I do.
+a Of course he is. That's Easter. | I know Easter! I didn't know it was for Tuesdays!
+= I think I'd be giving up being in charge. I don't love that part.
+2g It's scary. He's good at it, though. Would you trust him? |
+d You can still be mostly in charge. | Mostly? That's not what you said before.
+p It was never yours to begin with. | You're not helping your guy.
+= It's funny. I got up this morning, and this wasn't on my list at all.
+2g It may have been on his. Do you want to say yes to him? |
+d Ha! Mine, either! | I thought you did this all the time.
+f You could put it on tomorrow's. | I know what happens to things on tomorrow's.
+= My whole family's going to ask what got into me. What would I tell them?
+2g You could tell them who. Do you want to trust him? |
+f Don't tell them yet. | Is it that bad?
+d Say you made a friend! | That's true. It's not all of it, though.
+= So it's not about being good enough, and it's not about being too bad. What's left?
+2g Just him. Do you want to trust him? |
+d Being yourself! | You were so close.
+f Doing your best from here on. | That's being good enough again. You went in a circle.
+= I feel like I've been standing outside something for years, and you just said it's open.
+2g It's open. Do you want to go in? |
+d I've got more to tell you some other day. | You're going to leave me on the step?
+p So quit standing there. | You could say that nicer.
+= Is it the same for everybody? There's no special version for people like me?
+2g It's the same. Jesus, for all of us. Do you want him? |
+d Everybody finds their own way. | That's not what you've been saying at all.
+f You might need a few extra steps. | I knew it.
+= If it's true, it changes everything, and if it's not, it's nothing. There's no middle.
+2g You see it. If it's true, do you want him? |
+d You can take the good parts, though! | You just heard me say there's no middle.
+a It's true, so it changes everything. | You say it like you're closing a door.
+= I heard that whole thing, and I'm still here. I usually leave.
+2g I'm glad you stayed. Do you want to trust him? |
+d I noticed! You're a good listener. | That's all? Okay.
+p That's because God's got you now. | That makes me want to leave.
+= I wish I'd known this last year. I had a really bad last year.
+2g He was there, too. Do you want him for this one? |
+d This year will be better! | You can't promise that.
+f You should've come to one of our meetings! | Last year? I didn't know you.
+= So what happens if I say no? I'm not saying no. I just want to know what you'd do.
+2g I'd still be your friend. But do you want to say yes? |
+p You'd be separated from God forever. | You waited for me to ask, I'll give you that.
+d Nothing! It's all good. | Then I don't get why you told me.
+= Do people really just decide this? In the middle of a regular day?
+2g I did. Do you want to? |
+f It's better to do it in a church. | I haven't got a church on me.
+d Some do! People are wild. | Okay. I thought you'd be more for it.
+
+@W
+= I say "saved" at home, and nobody blinks. I'd have to say it like a person here.
+2g You just heard it like a person. Would you try it with me? |
+d Yeah, don't say "saved." | Then what do I say?
+f We've got a vocabulary sheet. | Of course you do.
+= I think I could do that. I think I could do it badly, and it'd still be true.
+2g That's all any of us do. Do you want to go do it with me? |
+p You have to do it. It's a command. | I was about to say yes on my own.
+d You'd be great! | You don't know that. That's nice, though.
+= There's one person I keep thinking of. The whole time you were talking. Same face.
+2g Let's pray for them, and go together. Would you? |
+f Send them a link. | A link? After all that?
+d Aw, that's sweet. | It's not sweet. I'm scared for them.
+= What if they ask me something, and I just stand there?
+2g Then you say, "I don't know, let's find out." Will you try? |
+a You should know the answers by now. | That's what I'm afraid they'll say.
+d They won't ask. People don't. | Then what am I practicing for?
+= Can I tell you something? I'd stopped. I hadn't told anybody I'd stopped.
+2g I'm glad you told me. Do you want to start again, with us? |
+p You need to get right with God first. | I know. I thought that's what this was.
+d It happens! | It happened to me, though.
+= You do this every day? Walk up to people? And you're still, like, a normal person?
+2g Mostly normal. Do you want to come see what it's like? |
+d Ha! It's not for everybody. | Oh. Okay. I was sort of asking.
+f You'd need some training. | How much training did the fishermen get?
+= I came here thinking I was the only one. I ate lunch thinking that. Today.
+2g You're not. Do you want to be in this with us? |
+d There are tons of Christians here. | Where? I've been looking!
+f You should've checked the club list. | I did. I walked by the table twice.
+= If my whole floor heard that, I don't know what'd happen. I'd like to find out.
+2g Me, too. Do you want to go door by door with me? |
+f Put up a flyer. | They've got a flyer for lost AirPods on top of the last flyer.
+d Good luck with that! | You're not coming?
+
+@S
+= Hold on, there's a bee. There's a bee. Is it gone? Okay. Sorry. What was I saying?
+2 You were telling me about {t}. | Right. Yeah. You were really listening.
+1 I'm scared of them, too. | Then we'd have both run. That'd be a short talk.
+d Ha! You should've seen your face. | Great. Thanks.
+= Can I ask what you'd be doing right now, if you weren't talking to me?
+2 Nothing better. What about you? | Pretending to read. This is a lot better than that.
+1 Eating, probably. | I've got half a granola bar. It's a little squished.
+p Talking to somebody else about God. | So I'm in a line. I see.
+= Somebody I know is looking right at us. Don't turn around. Okay, you turned around.
+2 Sorry! Who is it? | Somebody from class. They'll ask me about it later. I'll say you're my cousin.
+1 I'm terrible at that. | You really are. You waved.
+d Who cares what they think? | Me. I care.
+= It's starting to smell like somebody's popcorn, and I can't think. Are you hungry? I'm always hungry.
+2 What's your favorite thing to eat here? | The grilled cheese. I'd fight somebody for it.
+1 I'm always hungry, too. | We're going to be good friends or go broke.
+a Try to focus. This is important. | I am focused. On two things.
+= You've got a good face for this. You don't look shocked. Do you practice that?
+2 Nope. I just like hearing it. What else? | See, that. That's what I mean. You said "what else."
+1 I've done dumber things, that's all. | Someday I want to hear about those.
+d Oh, nothing shocks me. | I wasn't trying to shock you.
+= Wait, is this for a class? Are you going to write a paper about me?
+2 No paper. I just wanted to know you. Is that okay? | Yeah. It's okay. It's kind of nice.
+1 If I did, you'd get an A. | I'd take an A in something.
+d No, it's for our club's survey numbers. | Oh. So I'm a number.
+= I just realized I've been holding this empty cup the whole time. I've been sipping it.
+2 I saw. I didn't want to interrupt you. | You let me drink air for ten minutes!
+1 I've done that for a whole meeting. | It's a good cup. It's a good prop.
+d Yeah, I was wondering about that. | You could've said something.
+= My little brother asks questions like you do. He just waits. He's seven.
+2 What does he ask you? | "Are you sad, or is that your regular face?" He's brutal.
+1 I'll take that as a compliment. | It is one. He's the smartest person I know.
+d Ha! So I'm a seven-year-old? | I was being nice.
+= I should tell you I might cry, and it doesn't mean anything. My eyes just do it.
+2 That's fine by me. Do you need a minute? | No. Keep going. If you stop, I'll really do it.
+1 Mine do that at commercials. | The one with the dog? Don't even talk to me about the one with the dog.
+f Think of something funny. | It doesn't work like that.
+= What did you think I'd say, when you walked up? Honestly.
+2 I didn't know. That's why I asked. | Huh. People usually think they know.
+1 I thought you'd say, "No, thanks." | I almost did! I had it all ready!
+a I figured you weren't a believer. | You figured? From what? My backpack?
+= Is it okay if we walk? I think better when I'm walking. We can go in a circle.
+2 Sure. Which way do you usually go? | Around that tree and back. The tree knows everything.
+1 I'm the same way. | Then let's go. Slowly. I'm not dressed for it.
+d I'd rather stay here, if that's okay. | Oh. Sure. Okay.
+= I've told you all this stuff, and I don't know one thing about you. What's one thing?
+2 I used to be scared to talk to anybody. Were you ever? | Every day. I'd never have guessed that about you.
+1 I can't whistle. | At all? Okay. I trust you now.
+d Oh, I'm not that interesting. | That's not one thing.
+= My laptop's at two percent, and my outlet's over there, and I don't want to move. What a day.
+2 Do you want to go plug it in and keep talking? | Would you? It's a good outlet. It's got a chair.
+1 I live at two percent. | It's no way to live!
+f You should charge it at night. | Thank you. I'd never thought of electricity.
+= I thought this would be a lot weirder. I had an excuse ready and everything.
+2 What was the excuse? | A dentist. I was going to look at my watch. I don't have a watch.
+1 I get nervous before I say hi. | You do? You walked over like you owned the place.
+d Most people say that. | Most people? How many people?
+= Do you think everybody's got something like this? They all look so normal, walking by.
+2 I think so. What made you wonder? | You're the first person I told, and you didn't look surprised.
+1 I've got mine. | Yeah. I guess you would. You just look so okay.
+a Some people have it a lot worse. | I know that. I didn't say they didn't.
+= Sorry, I had to answer that. It was my mom. She sent a picture of a squash.
+2 Is it a good squash? | It's a really good squash. She's so proud of it.
+1 My family sends me things like that, too. | I've got a whole folder. It's mostly squash.
+d Anyway, back to what I was saying. | What you were saying? I thought I was talking.
+= You know, my horoscope said I'd meet somebody today. I don't believe in it. I just read it every day.
+2 What were you hoping it'd be? | Somebody tall. No offense. This is good, too.
+1 I read my fortune cookies out loud. | You've got to! It's the rules!
+a You shouldn't mess with horoscopes. | It's next to the crossword. Calm down.
+= I'm supposed to be at a thing right now. I'm not going to the thing.
+2 Is that okay? What's the thing? | A meeting about planning a meeting. They'll be fine.
+1 I love not going to a thing. | It's the best feeling in the world.
+f You should go. I can wait. | You're supposed to say, "Stay."
+= Do you ever say something, and then hear it, and think, oh, wow, is that what I think?
+2 Yes. Did you just do that? | About a minute ago. I'm still looking at it.
+1 That's half of why I talk. | It's cheaper than thinking.
+d Ha, no. I think before I talk. | Good for you.
+= It's so loud over there. What are they doing? Is that a trombone?
+2 I think it is. Do you want to move? | No, I kind of like it. It's like a movie with the wrong music.
+1 I played a trombone once. For a day. | They took it away from you, didn't they?
+d I can't hear myself think. | I was asking about the trombone.
+= I'm going to ask you something, and you can say no. Are you happy? Like, as a person?
+2 Not every day. But yes. What about you? | I'm thinking about it. Nobody ever says "not every day."
+1 I'm happy right now. | That's a good answer. I'm sort of happy right now, too.
+d Always! God is good! | Always? Okay. Now I don't believe you.
+= Look at that dog. Look at him. He's having the best day of anybody here.
+2 What do you think he knows that we don't? | That somebody's got him. He's just walking. He's not even looking at the leash.
+1 I'd like to be that dog. | He doesn't have a test. He's never had one.
+d Cute. So, anyway. | You're not a dog person, are you?
+= I'm glad you're not one of those people who just nods. I had a friend who just nodded.
+2 What did you want your friend to say? | Anything! "That's dumb." I'd have taken "That's dumb."
+1 I'll tell you if I'm lost. | Good. Raise your hand.
+d I nod a lot, too, actually. | You're doing it right now. Now I can't stop seeing it.
+= Do you smell that? It's going to rain. I love that smell. I don't know why I'm telling you.
+2 What does it make you think of? | Being about six. On a porch. Not in trouble yet.
+1 I love it, too. | It's the best one. It's better than bread.
+d I hope not. I didn't bring a coat. | You'd be a lot of fun at my house.`;
+const TALK_END2=`@decision
+= Okay. Yes. I'm saying yes. Do I say it to you, or do I say it to him?
+2 To him. I'll be right here. | They shut their eyes, open one to check on you, and shut it again. It's short and it's real.
+1 I was shaking when I did it. | "I'm shaking," they say, and laugh, and then they pray.
+d Either way! Congrats! | "Oh. Okay," they say, and pray by themselves, very quietly.
+= I didn't think I'd say yes when I got up this morning. But yes. I want him.
+2 Tell him that, just like that. | "I want you," they say, out loud, to God. Then they look surprised.
+1 I'm so glad. Let's pray together. | You pray, and they pray, and nobody's in a hurry.
+f Great! Here's a list of what to do next. | They take the list. "Can we pray first?" they say.
+= It's quiet in here. In me, I mean. I think that's a yes.
+2 Do you want to tell him so? | They do. It takes about four words.
+1 I remember that quiet. | "Is it always like that?" they ask. You tell them the truth, and then you pray.
+d Good! Quiet is good! | "It's more than quiet," they say, and they pray.
+= I want to be forgiven. I want it so much I can't stand here right. Can I just ask him?
+2 That's all it is. Ask him. | They ask. You can hear them mean it.
+1 He loves to say yes to that. | "He does?" They ask him, and then they wipe their face on a sleeve.
+p Are you sure you mean it? | "Yes," they say, a little hurt, and they pray anyway.
+= I don't have any more questions. I've got, like, nine more questions. But yes.
+2 Bring all nine. What do you want to tell him? | "Yes," they say to God. "And I've got nine questions."
+1 I still have some, too. | "Good," they say. Then they bow their head like they've seen it done in a movie.
+a The questions will go away. | "I hope not," they say. "I like them." And they pray.
+@interest
+= Would you be around later this week? I don't want to do this in one sitting. It's too big.
+2 Any day you want. What's still in the way? | I just need to walk around with it. Then I'll have more questions.
+1 I had to come back to it, too. | How many times? Never mind. Tell me when we meet.
+p Don't put it off too long. | I'm not. I asked you to meet.
+= I'm not saying yes. I'm saying don't go away.
+2 I won't. When do you want to talk? | Soon. Before I talk myself out of it.
+1 I'll save you a seat. | Okay. Next to the outlet, please.
+d Okay! Think it over! | That sort of sounds like you're going away.
+= What would I read, if I wanted to read about him? Him, not about people talking about him.
+2 John. Do you want to read it with me? | Yeah. I'd do that. I'd have a lot to say.
+1 I started with John. It's short. | Short's good. Let's start there.
+f All of it! Start at page one! | That's a really big book.
+= I've got to be honest. I like it more than I believe it. Can you do anything with that?
+2 I'd love to. What do you like about it? | That he came. I want to hear more about the part where he came.
+1 I liked it before I believed it, too. | Yeah? How long did that take? Tell me when we meet.
+a You have to believe it, not like it. | I know the difference. That's why I said it.
+= My friend's going to want to hear this. Can I bring somebody next time?
+2 Please do. What's your friend like? | Loud. You'll like them. They'll ask you everything.
+1 Two's better than one. | Okay. I'll warn them. I'll warn you, too.
+f Let's stick with just you for now. | Oh. Okay. I guess.
+= I feel like you just opened a window, and I'm not sure if I want it open. Don't close it.
+2 I'll leave it. What came in? | Air, I think. I don't know. Ask me again in a couple of days.
+1 It's a little cold at first. | It is! It's nice, though.
+d Ha. Okay. Whatever works. | I was being kind of serious.
+@nominal
+= I've been wearing the jersey and I've never played. That's what this is. Can we talk about that?
+2 I'd love to. What made you see it? | You said "trust him," and I thought, I've never once done that.
+1 I wore it for years. | You're the first person who's ever said that to me.
+a A lot of so-called Christians are like that. | I'm standing right here.
+= I know I'm supposed to say I already did this. I don't think I did. Is that bad?
+2 It's honest. What do you want to do about it? | Go slow, and do it for real this time.
+1 I had to figure that out, too. | Really? Okay. Then I want to hear how.
+d I'm sure you did! | I just told you I don't think so.
+= I've got the whole thing memorized, and I think today's the first time I heard it.
+2 What did you hear? | That it's for me. I had it down as general.
+1 It snuck up on me, too. | It's sneaky! It's been right there!
+f Memorize some more! | I've got plenty memorized.
+@no
+= I can tell you really believe that. I don't. But I can tell.
+2 Thanks for hearing me out. What doesn't fit? | The part where I'd need it. I'll think about that.
+1 I'm glad we talked. | Me, too. I mean it.
+p You'll see it one day. | That's not very nice, you know.
+= It's a no. I don't want you to walk away thinking it's a maybe.
+2 Thank you for telling me straight. | You're taking it really well.
+1 I'd rather have an honest no. | Then we're good. Have a good day, okay?
+a Then you didn't really understand it. | I did, though. That's sort of the thing.
+= I've got a religion already. It's my family's, and it's mine. But I liked hearing yours.
+2 I'd love to hear about yours sometime. | You would? Okay. You asked for it.
+1 Thanks for letting me tell you. | Thanks for not being pushy about it.
+a But only one can be true. | And here we were, having a nice time.
+= I'd have to be a different person to say yes to that. I kind of like this one.
+2 I like this one, too. Can I still say hi? | You'd better. I know your face now.
+1 I felt that way for a long time. | Huh. And then you didn't? Don't tell me. Next time.
+p You won't like this one forever. | Wow. Okay. Bye.
+= I'm too tired to decide anything that big. I can't pick a cereal.
+2 No rush at all. Are you getting any rest? | Not really. Thanks for asking that, though.
+1 I've had weeks like that. | Then you get it. See you around.
+p You can't put God behind cereal. | I can put a lot of things behind cereal. Watch me.
+= If you're right, I'm in trouble. I don't think you're right. I hope you're not.
+2 What do you hope is true? | That it's all okay in the end, somehow. I should probably think about why.
+1 I'm glad you told me that. | Yeah. I'm going to go sit down for a bit.
+p You are in trouble. | Great talk.
+= It's not him I've got a problem with. It's everybody who'd clap if I said yes.
+2 Who'd be clapping? | My whole hometown. I'd never hear the end of it.
+1 Nobody's clapping here. | Ha. Okay. That helps. It's still a no today.
+d Who cares what they think? | I do. I just told you.
+= That's the best version of it I've ever heard. I'm still going to pass.
+2 What was different about it? | You didn't make it about what I do wrong. You said it about both of us.
+1 I had a good time talking to you. | I did, too. Isn't that weird?
+a If it's the best version, why pass? | I don't have to defend it.
+= I don't have a reason. I just know it's a no right now. Is that allowed?
+2 Of course. Thanks for listening to all of it. | Thanks for not asking me for a reason.
+1 I've had a no like that. | What happened to it? You know what, never mind. Bye!
+a You should at least have a reason. | See, now I've got one.
+= I think if I said yes, I'd be doing it because you're nice. That's not a good reason.
+2 That's really wise. What would be a good one? | If I thought it was true. So I'll think about if it's true.
+1 I'd rather you didn't do it for me. | Good. Then we're still friends.
+d Whatever gets you there! | No. I don't think that's how it works.
+@found
+= I gave my life to him when I was twelve, and I've never once been useful. Is there something I can do?
+2 There's so much. Who do you already know here? | My whole hall. I know everybody's name. I just don't know what to say.
+1 I felt that way, too. | And then somebody gave you something to do? Give me something to do.
+p It's about time you got started. | Yeah. I guess I deserve that.
+= I've been praying for one Christian friend. One! I was going to stop asking on Friday.
+2 What have you been hoping you'd do together? | Pray, mostly. Out loud. With another voice in the room.
+1 I'm so glad you didn't stop. | Me, too! It's only Wednesday or whatever!
+d There's lots of us around! | Where were you all in September?
+
+@no
+= I keep looking for the reason to say yes, and it's not there yet. It might be later. It's not now.
+2 What would you want to be sure of first? | If he's really there. I'd need to start with that one.
+1 I looked for a long time, too. | Okay. So I'm not just slow. Thanks.
+p Later might not come. | Somebody told me that about a couch sale.
+= I'm good. I mean it this time. But thank you for the walk-through.
+2 I'm glad you let me. How are you leaving this? | Curious. A little. Don't make a big thing of it.
+1 Thanks for your time. I liked meeting you. | You, too. You're not what I expected.
+a You're not good, though. That was my point. | Annnd we're done.
+= You make it sound like he'd be glad to see me. I don't think I believe that part.
+2 What makes that part hard? | Nobody's face ever looks like that when I come in.
+1 I had trouble with that part, too. | Did you get over it? Don't answer. I'll think about it.
+p It doesn't matter if you believe it. | It sort of matters to me.
+= If I'm honest, I stopped listening at the part about the grave. I don't do graves.
+2 Thanks for telling me. Is it a sad thing for you? | Yeah. It's a sad thing. Maybe another time.
+1 I'm sorry. I didn't know. | You couldn't have. It's all right.
+f You should face it sometime. | I'm going to go now.
+= I like where I am. I know that's not deep. I just like it here.
+2 What do you like best about it? | It's mine. I guess that's what you were talking about, huh. Still a no.
+1 I get that. It's hard to leave a good spot. | It is! Thank you for not making it a thing.
+p It won't last. | You sound like my financial aid office.
+= I'd want to talk to my grandfather first. He's the one who decides that stuff for us.
+2 What do you think he'd say? | He'd ask who you are, and then he'd ask if you ate.
+1 That makes sense to me. | He'd like you. He'd still say no.
+a It's your decision, not his. | You don't know my family.
+= I followed all of it. I could say it back to you. I just don't feel it.
+2 Would you want to, if you could? | Huh. I don't know. I'll let you know.
+1 I couldn't feel it at first, either. | Okay. I'm glad it's not just me.
+d Feelings aren't everything. | They're a pretty big part of my day, though.
+= I think you're wrong, and I think you're nice. I can think both, right?
+2 You sure can. What do you think I've got wrong? | That there's somebody up there keeping up with all this. I think it's just us.
+1 I'd take both. | Then we're even. See you around.
+a I'm not wrong, though. | You're a little less nice now.
+= Can I say no without you being sad? You've got a sad face about it. Kind of.
+2 You can. I'm really glad we talked. Are you okay? | Yeah. I'm okay. That's a much better face.
+1 I'm a little sad. I still like you. | That's honest. I still like you, too.
+p It should make you sad. | I'm going to go be sad over there, then.
+= I've been told a lot of things that'd fix me. This was the nicest one. I'm still going to pass.
+2 What were the others? | Vitamins. A guy with a pyramid. You're way ahead of the pyramid guy.
+1 I don't think you're a project. | Oh. Okay. Nobody's ever said that. Thanks.
+a This one really works, though. | So did the vitamins.
+= Not today. And you don't have to come find me tomorrow. I'll find you if I want to.
+2 I'd like that. I'm usually around here. | Okay. I might. I might not. But okay.
+1 That's fair. It was good to meet you. | It was. Surprisingly.
+p I'll be praying you do. | You can do that. I can't stop you.
+= I think I'd need to see it work on somebody I know. Up close. For a while.
+2 What would you be looking for? | If they're the same person when they're tired.
+1 That's how I'd do it, too. | So I'm watching you now. No pressure.
+a You're supposed to have faith without seeing. | Then I don't have it.
+= Everything in me wants to argue, and I'm out of arguments, and it's still a no. Weird, right?
+2 Not weird. What do you think that's about? | I don't know. I'm going to be mad about it on the bus.
+1 I've been out of arguments before. | It's a funny place to be. Anyway. Bye.
+p Then you know it's true. | I know I'm late.
+= I don't want to be a different kind of person at home and a different one here. So, no.
+2 What would they think at home? | They'd laugh. And then they'd stop, and that'd be worse.
+1 That's a hard spot to be in. | It is. Thanks for seeing it.
+d They'd get used to it! | You've never been to dinner at my house.
+= I got a little scared in the middle there, because I almost said yes. I'm going to say no.
+2 What was the scary part? | How much I liked it. I don't trust things I like that much.
+1 It scared me, too. | Yeah? Good. I mean, not good. You know.
+p That was God. You just told him no. | Then he and I can talk about it. Alone.
+= I'd rather have questions than an answer that big. I don't have anywhere to put it.
+2 What's the biggest question? | Why me. If I ever get to that one, I'll come find you.
+1 It's a big one to carry home. | Right? I've got a really small room.
+d Questions are good, too! | They are. I was hoping you'd fight for it a little more.
+= You asked me straight, so I'll tell you straight. No. But I'm not mad that you asked.
+2 I'm glad. Is there anything I could've said better? | No. You said it fine. It's not about how you said it.
+1 I'd rather ask and hear no. | Same. I respect it. Have a good one.
+a I think you'll regret it. | I regret most things. Get in line.
+= I think that's for people who've already tried everything else. I've still got a few things to try.
+2 Which one's next? | Moving to a city. Ask me how it goes.
+1 I tried a few first, too. | How many did you get through? No, let me find out.
+p None of them will work. | Probably not. I'd like to see for myself.
+
+@interest
+= I've got to go in a minute, and I don't want that to be the end of it. Is it the end of it?
+2 Not even close. When can we pick it up? | Tomorrow? Is tomorrow weird? Let's say tomorrow.
+1 No way. I've got more to ask you, too. | Good. You ask, then I ask.
+d It's up to you! | I just asked, though. I'm saying I want to.
+= I think I want him to be real. I didn't want that this morning. What do I do with that?
+2 Hold on to it. Want to look at him with me? | Yeah. I'd like to see him up close.
+1 That's right where I started. | Really? Then you know what's next. Tell me next time.
+p You could just decide right now. | I could. I want to look first.
+= Which part's the part I'm supposed to start with? If I only do one thing before I see you again.
+2 Read one page about him. Which story sounds good? | One where he talks to somebody like me.
+1 I'd start by saying hi to him. | Just hi? I can do hi. I'll tell you how it goes.
+f All of it. I'll send you a plan. | One thing. I said one thing.
+= I don't know if I'm interested in God, or if I just like that somebody asked. Can it be both?
+2 It can be both. Do you want to find out? | Yes. Let's find out. And you can keep asking.
+1 It was both for me. | Okay. That makes me feel better about it.
+d Whatever brings you in! | I'd kind of like to know which one, though.
+= I've got a no in one hand and a yes in the other. I'd like to put them both down and get a sandwich with you.
+2 I'd love that. What's in the no? | I'll tell you over the sandwich. It's a big no. It's not bigger than the yes.
+1 I'm always up for a sandwich. | Good. Bring your Bible. And napkins.
+p You can't hold both forever. | I just want to hold them till lunch.
+
+@found
+= I came to college thinking I'd keep my head down and not lose it. My faith, I mean. I never thought about giving it to anybody.
+2 What changed just now? | I said it out loud, and nothing fell on me. I'd like to do it again.
+1 I had that same plan. | How long did yours last? Mine lasted until today.
+d Well, not losing it is good, too! | It is. I think I'd like more than that, though.
+= My small group back home had matching mugs. I miss it so much. Do you have anything like that? It doesn't have to have mugs.
+2 We're building it now. What did you love about it? | They asked me how I really was. And then they'd wait. I'd do that for somebody.
+1 No mugs yet. Come help us start. | I'm in. I'll look into mugs.
+f You should start one yourself. | By myself? That's the part I've been stuck on.
+= I'm a pretty new Christian. Eleven months. Is that long enough to be any use to anybody?
+2 More than enough. What do you remember about before? | All of it. I guess I'm the only one around here who does.
+1 I started when I was brand new, too. | Yeah? What'd you know? Never mind. I know that much, too.
+a You should get grounded first. | I've been getting grounded. I'm in the ground.
+= I've got a whole bunch of friends who'd listen to me and wouldn't listen to you. No offense. What do I do with that?
+2 None taken. Who's the first one? | Somebody who fixes bikes. They ask me stuff. I always say I've got to go.
+1 That's worth more than anything I've got. | Then you'd better show me how to use it.
+p Don't waste it. | That's what I'm trying not to do.
+= I thought you were going to ask me for money. Then I thought you were going to ask me to hand out flyers. What are you asking me?
+2 To do this with me. What do you think? | I think I've been waiting for a real job.
+1 I'd love for us to do this together. | That's a lot better than flyers.
+d Flyers might come later! | Ugh. Okay. For Jesus.
+= Could we pray for the people I live by? Right now? I've never done it with anybody, and I've got the whole thing in my head like a map.
+2 Yes. Walk me down it. Who's behind the first door? | They tell you. It takes a long time, and they know every door.
+1 I'd love that. You start. | They start. They don't stop for a while.
+f Let's put it on the calendar. | "Okay," they say. "It's just that I'm right here."`;
+const TALK_FOLLOW2=`@decision
+= {n} has read all of John since you talked. "He keeps asking people what they want," {n} says. "Nobody ever has a good answer."
+2 What would you say if he asked you? | {n} thinks about it for a long time. "To stay," {n} says.
+1 I never noticed that. Show me. | {n} finds four places. You write them down.
+f Great! Now start on Romans. | "Can I stay in this one for a bit?" {n} asks.
+= "I told my mom," {n} says. "She was quiet, and then she said, 'Are you in some kind of trouble?'"
+2 What did you tell her? | "I said I used to be." {n} grins. "She's still thinking about that."
+1 My family worried, too. | "Did they stop?" {n} asks. You talk about it for a long time.
+d She'll come around! | "Maybe," {n} says. "You don't know her."
+= {n} is annoyed. "I got mad at a guy in line today, and then I felt bad about it. I never used to feel bad about it."
+2 What do you think that is? | "Him," {n} says. "It's him, isn't it? Great. He's in line with me."
+1 That happened to me, too. | "Does it stop?" {n} asks. It doesn't. You both laugh.
+p Good. You should feel bad. | {n} nods, and doesn't bring it up again.
+= "I tried to pray, and I fell asleep," {n} says. "In the middle of a sentence. To God."
+2 What were you telling him? | "About my day," {n} says. "I got to about noon."
+1 I've done that so many times. | {n} looks so relieved. "I thought he'd be offended."
+f Try kneeling. It keeps you awake. | "I'll fall over," {n} says.
+= {n} is wearing the same shirt as last time. "I don't feel it today. Yesterday I felt it. What if yesterday was the real one?"
+2 What do you know today, even if you don't feel it? | {n} counts on one hand. "He died. He rose. He's got me." Then {n} looks at the hand for a while.
+1 I have a lot of days like today. | "You do? You never said." You should have. You say it now.
+d Tomorrow you'll feel it again! | "But what if I don't?" {n} says.
+@interest
+= {n} waves you over. "I've been arguing with you in the shower," {n} says. "You're winning, and I don't like it."
+2 What was I saying? | "That he'd want me even if I was wrong about everything." {n} sighs. "You were very good."
+1 I argue in the shower, too. | "Everybody's so smart in there," {n} says, and pulls out a chair for you.
+a That's because it's true. | "You were nicer in the shower," {n} says.
+= "Can he hear people who aren't sure he's there?" {n} asks. "Asking for me."
+2 What did you say to him? | "I said, 'If you're there, hi.'" {n} goes red. "That's all of it."
+1 He heard me when I wasn't sure. | {n} doesn't say anything, but writes that down.
+d Sure! Why not! | "I'd like a bit more than 'why not,'" {n} says.
+= {n} has been watching you. "You were nice to that lady at the counter, and she was awful. Is that part of it?"
+2 What did you think when you saw it? | "That you weren't faking," {n} says. "I was sort of hoping to catch you faking."
+1 I'm not always. You caught a good day. | "That's a better answer than yes," {n} says.
+d Oh, I'm just like that. | "Okay," {n} says. "So it's not God. It's just you."
+= "I read the part where he touches the sick guy," {n} says. "He didn't have to touch him. He could've just said it."
+2 Why do you think he did? | "I bet nobody had, in years." {n} has to look at something else for a minute.
+1 That part always gets me, too. | "Right?" says {n}. "Nobody warned me about that part."
+f Now read the next chapter. | "I'm not done with this one," {n} says.
+= {n} has a cold and came anyway. "I only want to know one thing. Is it okay if I just listen today?"
+2 Sure. Do you want to hear a story he told? | You tell the one about the lost son. {n} says, "Again," like a little kid.
+1 I brought you some tea. | "You brought tea," {n} says, and holds it for the whole hour.
+p We've got a lot to cover, though. | {n} blows their nose and tries to keep up.
+= "Okay, what about dinosaurs?" {n} says. "I'm kidding. Kind of. I've got a real one after that."
+2 I'll take the real one. | "Would he be mad that it took me this long?" {n} asks. You tell {n} about the shepherd and the sheep.
+1 I love dinosaurs. | You talk about dinosaurs for ten minutes. Then {n} asks the real one.
+a The Bible covers dinosaurs, actually. | {n} never gets to the real one.
+@found
+= "I did it," {n} says. "I told somebody. My voice went really high, but I did it."
+2 What did they say? | "They said, 'Tell me the rest tomorrow.' So now there's a tomorrow." {n} can't sit down.
+1 Mine goes high, too! | "It was like a bird," {n} says. "It was the gospel, by a bird."
+f Next time, slow down a little. | "Oh," {n} says. "Yeah. Okay."
+= {n} looks tired. "I invited four people. Nobody came. I bought chips."
+2 What was that like, sitting there? | "Long," {n} says. "I prayed for them, though. By name. I had time."
+1 I've eaten those chips. | You eat the chips together. {n} invites a fifth person while you're there.
+d Better luck next time! | "Sure," {n} says, and folds up the bag.
+= "Who told the person who told you?" {n} asks. "And who told them? I've been thinking about how far back it goes."
+2 How far back do you think? | "All the way," {n} says. "It has to. It goes to somebody who saw him."
+1 I only know two back. Let's find out. | You text somebody, and they text somebody. You get five names deep before dinner.
+d Ha! Who knows! | "I'd really like to know," {n} says.
+= "I don't pray well out loud," {n} says. "I say 'just' forty times. I counted once. It was thirty-one."
+2 Who are you talking to when you pray? | "Him," {n} says slowly. "I guess I was talking to the room."
+1 I say "just" all the time. | "'Lord, we just,'" you both say, and you can't stop laughing, and then you pray.
+f Write it down first, then. | {n} writes it down. It has eleven "justs" in it.`;
 const readTalks=t=>{const out=[];let T,N;for(const l of t.split('\n')){const k=l[0],v=l.slice(2);if(!l)continue;if(k==='@')out.push(T={k:l.slice(1),n:[]});else if(k==='>')T.o=v;else if(k==='!')T.b=v;else if(k==='=')T.n.push(N={s:v,r:[]});else{const m=/^([012pdfa])(g?) (.*?) \|(?: (.*))?$/.exec(l);N.r.push({v:m[1],g:!!m[2],t:m[3],x:m[4]||''})}}return out};
-const CONV=readTalks(TALKS),ABOUT=TALK_ABOUT.split('\n').map(l=>l.split('|')),POOL={},ENDS={},VISIT={};
-for(const q of readTalks(TALK_MORE))(POOL[q.k]=POOL[q.k]||[]).push(...(q.n.length?q.n:[]));for(const q of readTalks(TALK_END))(ENDS[q.k]=ENDS[q.k]||[]).push(...q.n);for(const q of readTalks(TALK_FOLLOW))VISIT[q.k]=q.n;
+const readParts=t=>{let k;return t.split('\n\n').map(b=>{const m=/^@(\w)\n/.exec(b);if(m){k=m[1];b=b.slice(m[0].length)}const i=b.indexOf('\n');return{...readTalks('@'+k+b.slice(i))[0],a:b.slice(2,i).split('|')}})};
+const OPENS=readParts(TALK_OPEN),TURNS=readParts(TALK_TURN);
+const CONV=readTalks(TALKS).concat(readTalks(TALK_FOUND)),ABOUT=TALK_ABOUT.split('\n').concat(["hiding the Bible in the chemistry book|the chemistry book|telling Priya it's okay|starting with Priya|what Priya would say|how it ends", "the bench behind the chapel|the bench|handing him ice|Mateo on the bus|what Mateo would say|the last thing you'd tell him", 'the toast|being on fire at camp|making Dana toast|Dana at two in the morning|what Dana would ask|finishing it', "the bus guy|what you live for|the stranger who missed his bus|being somebody's bus guy|the one earbud|your one sentence"]).map(l=>l.split('|')),POOL={},ENDS={},VISIT={};
+for(const q of readTalks(TALK_MORE+'\n\n'+TALK_MORE2))(POOL[q.k]=POOL[q.k]||[]).push(...(q.n.length?q.n:[]));for(const q of readTalks(TALK_END+'\n\n'+TALK_END2))(ENDS[q.k]=ENDS[q.k]||[]).push(...q.n);for(const q of readTalks(TALK_FOLLOW+'\n\n'+TALK_FOLLOW2))(VISIT[q.k]=VISIT[q.k]||[]).push(...q.n);
+/* Which themes suit which kind of student. */
+const THEMES={nominal:'HBGP',catholic:'HGPF',indifferent:'BPL',curious:'QFL',busy:'PBL',guarded:'FQG',warm:'LGFP',seeker:'QLGF',found:'W'};
+/* A whole talk from its number: 0 to 999 is one of the stories, and from 1000 on it is an opening and a turn. */
+const story=th=>{if(th<1000)return{...CONV[th],a:ABOUT[th]};const o=OPENS[(th/1000|0)-1],t=TURNS[th%1000];return{k:o.k==='W'?'found':o.k,o:o.o,b:o.b,n:o.n.concat(t.n),a:o.a.concat(t.a)}};

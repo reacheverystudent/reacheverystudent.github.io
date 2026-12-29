@@ -2,7 +2,7 @@
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0],chance=p=>Math.random()<p;
-const KEY='reach-every-student-v2',UPDATED='December 29, 2026 at 12:42 PM';let S=null,mode='title',db=null,docRef=null;
+const KEY='reach-every-student-v2',UPDATED='December 29, 2026 at 2:34 PM';let S=null,mode='title',db=null,docRef=null;
 
 /* ---------- the students (the same made-up 600 every game) ---------- */
 const shuffled=(L,seed)=>{const r=rng(seed),a=L.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -441,9 +441,19 @@ function advisor(){if(S.advDay===S.day)return toast('Professor Hale is grading. 
 /* ---------- conversations ---------- */
 let C=null,d_grace=0;
 /* Deal from a shuffled deck, saved with the game, so nothing repeats until its whole pool has been heard. */
-function deal(k,arr,ok=()=>true){const D=S.deck||(S.deck={});let q=D[k]||(D[k]=[]),i=q.findIndex(n=>n<arr.length&&ok(arr[n]));
+/* A pool that has grown since this game was saved gets its new lines shuffled in with the ones not heard yet. */
+const WERE={jj:21,jw:8,side:16,enddecision:5,endinterest:4,endnominal:3,endno:14,endfound:3,visdecision:4,visinterest:5,visfound:4,resume:12,later:8,latersaid:6,laterno:4,leave:15,hurry:8,tired:3,catch:8};
+function deal(k,arr,ok=()=>true){const D=S.deck||(S.deck={}),Z=S.dl||(S.dl={});if(D[k]&&!Array.isArray(D[k]))D[k]=[];const w=Z[k]??(D[k]?WERE[k]??arr.length:arr.length);if(D[k]&&w<arr.length)for(let i=w;i<arr.length;i++)D[k].splice(Math.random()*(D[k].length+1)|0,0,i);Z[k]=arr.length;let q=D[k]||(D[k]=[]),i=q.findIndex(n=>n<arr.length&&ok(arr[n]));
   if(i<0){const last=q.last,n=arr.map((_,i)=>i).filter(x=>!q.includes(x));for(let a=n.length-1;a>0;a--){const b=Math.random()*(a+1)|0;[n[a],n[b]]=[n[b],n[a]]}q=D[k]=q.concat(n);i=q.findIndex(n=>n<arr.length&&ok(arr[n]));if(i<0)i=0}
   return arr[q.splice(i,1)[0]]}
+/* Every talk is remembered in S.hd: c for a story, o for an opening, t for a turn. New ones come first, then an opening and a turn that have never met. */
+const told0=()=>{if(S.hd)return S.hd;const h=S.hd={};S.hx={};for(const d of Object.values(S.st))if(d.th!=null&&d.th<1000)h['c'+d.th]=1;for(const t in TYPES){const q=S.deck?.['th'+t];if(q)CONV.map((c,i)=>i).filter(i=>i<44&&CONV[i].k===t).forEach((c,j)=>{if(!q.includes(j))h['c'+c]=1});if(S.deck)delete S.deck['th'+t]}return h};
+function newStory(type){const h=told0(),hx=S.hx||(S.hx={}),any=a=>a[Math.random()*a.length|0],n=k=>h[k]||0,use=k=>h[k]=n(k)+1,least=L=>{const m=Math.min(...L.map(n));return L.filter(k=>n(k)===m)};
+  const cs=f=>CONV.map((c,i)=>'c'+i).filter((k,i)=>f(CONV[i].k)),os=f=>OPENS.map((o,i)=>'o'+i).filter((k,i)=>f(OPENS[i].k)),fresh=L=>L.filter(k=>!n(k));let k;
+  if(type==='found'){const mine=os(t=>t==='W'),L=fresh(cs(t=>t==='found').concat(mine));k=any(L.length?L:least(mine))}
+
+  else{const mine=os(t=>THEMES[type].includes(t)),faith=type==='nominal'||type==='catholic';let L=fresh(cs(t=>t===type).concat(mine));if(!L.length)L=fresh(cs(t=>!['found','nominal','catholic'].includes(t)).concat(os(t=>t!=='W'&&(faith||t!=='H'))));k=any(L.length?L:least(mine))}
+  use(k);if(k[0]==='c')return+k.slice(1);const o=+k.slice(1),ts=TURNS.map((t,i)=>'t'+i).filter((x,i)=>TURNS[i].k===OPENS[o].k),code=t=>(o+1)*1000+ +t.slice(1),free=ts.filter(t=>!hx[code(t)]),t=any(least(free.length?free:ts));use(t);hx[code(t)]=1;return code(t)}
 /* What you have in common. The same or a similar major, or the same hall, and trust grows faster. */
 const kin=s=>{const f=FIELD[s.major];return{major:f<0?0:s.major===S.major?2:f===FIELD[S.major]?1:0,hall:S.role==='student'&&s.area===HA[myHall()]}};
 /* Somebody you walked up to out of nowhere. Not the ones who asked to talk, or who came through a friend, a prayer, a teammate or Andrew. */
@@ -457,28 +467,30 @@ function talk(p){
   const K=kin(s),wk=week();let pat=TYPES[s.type].pat+(wk<2?1:wk<5?0:-1)+(S.welcome>=80?1:S.welcome<25?-2:S.welcome<45?-1:0)+(S.grace>0?2:0)+(S.role==='staff'?1:0)-(p.cold||d?.nosv?2:0),tr=(d?.tr||0)+(d?.c==='warm'?2:0)+(d?.sv?2:0)+(K.hall?1:0)+(K.major?1:0)+(d?.gr?2:0)+(S.comp!=null?1:0);
   if(S.grace>0&&chance(.6)){S.grace--;d_grace=1}else d_grace=0;const cold=isCold(d);if(cold)pat=Math.max(3,pat-1);
   p.dir=S.y>p.y+.3?0:S.y<p.y-.3?1:S.x>p.x?2:3;S.dir=[1,0,3,2][p.dir];
-  const D0=D(p.id),was=d?.part||0,first=s.name.split(' ')[0];if(D0.th==null){D0.th=deal('th'+s.type,CONV.map((_,i)=>i).filter(i=>CONV[i].k===s.type));D0.n=was?was+1:0}
+  const D0=D(p.id),was=d?.part||0,first=s.name.split(' ')[0];if(D0.th==null||!D0.n&&!was){D0.th=newStory(s.type);D0.n=was?was+1:0}
   C={p,s,cold,kin:K.hall||K.major?1:0,tr:Math.min(tr,5),pat,max:pat,part:was,n:D0.n||0,bad:null,node:null,ord:[],me:'',said:'',end:null,turns:0,cue:'share'};S.stats.conv++;S.lastConv=S.day;D0.talk=S.day;
-  const T=CONV[D0.th],me=S.name==='You'?(S.role==='staff'?'new here':'over in '+HN[myHall()].replace(/ Hall$/,'')):S.name,by=S.comp!=null?STU[S.comp].name.split(' ')[0]+' is with you, and mostly listens. ':'';
+  const T=story(D0.th),me=S.name==='You'?(S.role==='staff'?'new here':'over in '+HN[myHall()].replace(/ Hall$/,'')):S.name,by=S.comp!=null?STU[S.comp].name.split(' ')[0]+' is with you, and mostly listens. ':'';
   if(C.n>0){beat();C.said=told(deal('resume',RESUME),p.id,1)+' '+C.said;C.me=by+'You pick up where you left off.'}
   else{beat();C.me=by+(p.cold||d?.door&&S.map[0]==='e'?first+(p.cold&&curDoor?.off!=null?' comes to the door. ':' comes out to the lounge with you. '):d?.sv?first+' remembers filling out the card. ':'')+`You: "${T.o.replace('{me}',me)}"`}
   mode='talk';drawTalk();beep(330,440)}
 /* Set the next thing they say, and three different ways to answer it: ask, relate, or something that misses. For the gospel, tell them, or miss in two ways. */
 const WAYS={g:'You shared the gospel',2:'You asked and listened',1:'You related to them',0:'You told them',p:'You pushed',d:'You brushed it off',f:'You tried to fix it',a:'You argued'};
 const mix=N=>{const R=N.r,ix=f=>R.map((r,i)=>i).filter(i=>f(R[i])),bad=ix(r=>'pdfa'.includes(r.v)),good=R.some(r=>r.g)?ix(r=>r.g).slice(0,1):ix(r=>r.v==='1'||r.v==='2');return good.concat(bad.sort(()=>Math.random()-.5).slice(0,3-good.length)).map(i=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
-function beat(pre=''){const T=CONV[D(C.s.id).th],n=C.n;C.bad=null;C.side=0;C.held=n;C.node=n<5?T.n[n]:deal(T.k==='found'?'jw':'jj',POOL[T.k==='found'?'W':'J']);C.said=(pre?pre+'\n':'')+C.node.s;C.ord=mix(C.node);C.cue=n<2?'share':'ask'}
+function beat(pre=''){const T=story(D(C.s.id).th),n=C.n;C.bad=null;C.side=0;C.held=n;C.node=n<5?T.n[n]:deal(T.k==='found'?'jw':'jj',POOL[T.k==='found'?'W':'J']);C.said=(pre?pre+'\n':'')+told(C.node.s,C.s.id,1);C.ord=mix(C.node);C.cue=n<2?'share':'ask'}
 /* About half of all talks take a small turn in the middle: a friend walks by, a phone buzzes, or they ask about you. */
 function aside(pre){C.side=C.sided=1;C.bad=null;C.node=deal('side',POOL.S);C.said=(pre?pre+'\n':'')+C.node.s;C.ord=mix(C.node);C.cue='share'}
 /* Students get harder to reach as the year goes on. 0 at first, then 1, then 2. */
 const hard=()=>S.n>1?2:CFG.HARDER.filter(n=>reached()>=n).length;
 /* Put their own story into a line. {t} is what they were just talking about, {k} the heart of it. mine = they are the one speaking. */
-function told(t,id,mine){const a=ABOUT[D(id).th],fix=v=>mine?v.replace(/\byour\b/g,'my').replace(/\byou've\b/g,"I've").replace(/\byou'd\b/g,"I'd").replace(/\byou\b/g,'I'):v;const n=C&&C.s.id===id?C.held??C.n:0;return t.replaceAll('{k}',a?fix(a[0]):'what you said').replaceAll('{t}',a&&n<5?fix(a[n+1]):'all of this')}
+function told(t,id,mine){const th=D(id).th,a=th!=null&&story(th).a,fix=v=>mine?v.replace(/\byou were\b/g,'I was').replace(/\byour\b/g,'my').replace(/\byou've\b/g,"I've").replace(/\byou'd\b/g,"I'd").replace(/\byou\b/g,'I'):v;const n=C&&C.s.id===id?C.held??C.n:0,up=v=>(m,p)=>p!==undefined&&p!==null?p+cap(v):v,put=(s,k,v)=>s.replace(new RegExp('(^|[.?!] )?\\{'+k+'\\}','g'),up(v));
+  return put(put(t,'k',a?fix(a[0]):'what you said'),'t',a&&n<5?fix(a[n+1]):'all of this').replace(/\bnineteen\b/g,AGE[STU[id].year]||'nineteen')}
+const AGE={Sophomore:'twenty',Junior:'twenty-one',Senior:'twenty-two'};
 /* What somebody you talked with tells you when you meet again. */
-function again(s,d){if(d.th==null||d.cb||S.day-(d.r??S.day)<3)return'';d.cb=1;return s.name+': "'+CONV[d.th].b+'"'}
+function again(s,d){if(d.th==null||d.cb||S.day-(d.r??S.day)<3)return'';d.cb=1;return s.name+': "'+told(story(d.th).b,s.id,1)+'"'}
 const pips=(n,m,c,lost=0)=>`<div class="pips ${c}">${[...Array(m)].map((_,i)=>`<s class="${i<n?'on':i<n+lost?'lost':''}"></s>`).join('')}</div>`;
 const janeCue=()=>C.bad?JANE_CUE[C.bad]:C.out?JANE_CUE.end:C.side?JANE_CUE[0]:JANE_CUE[C.n<2?C.n:C.n<5?'tell':'invite'];
 function drawTalk(){const s=C.s,K=kin(s),el=$('talk');el.hidden=false;
-  el.innerHTML=`<div class="who">${face(s.look,1)}<div><h2>${esc(s.name)}</h2><small>${s.year}, ${MAJORS[s.major]}. ${homeName(s)}.${onTeam(s)}</small>${C.kin?`<small class="kin">${cap([K.hall?'same hall':'',K.major===2?'same major':K.major?'similar major':''].filter(Boolean).join(' and '))}: trust grows faster</small>`:''}${C.cold&&!C.end&&C.part<4?'<small class="cold">You just met: they may not have long</small>':''}<p class="me">${esc(C.me)}${C.way?` <b class="way ${C.way[1]?'miss':''}">${C.way[0]}</b>`:''}</p></div></div><p class="say">${esc(C.said)}</p>${C.bad&&!C.end?`<p class="still">You are still answering: "${esc(C.node.s)}"</p>`:''}<div class="meters"><div>Trust${pips(C.tr,6,'')}</div><div>Patience${pips(C.pat,C.max,'p',C.lost)}</div></div><div class="parts">${PARTS.map((p,i)=>`<span class="${i<C.part?'on':''}">${p.n}</span>`).join('')}</div>`
+  el.innerHTML=`<div class="who">${face(s.look,1)}<div><h2>${esc(s.name)}</h2><small>${s.year}, ${MAJORS[s.major]}. ${homeName(s)}.${onTeam(s)}</small>${C.kin?`<small class="kin">${cap([K.hall?'same hall':'',K.major===2?'same major':K.major?'similar major':''].filter(Boolean).join(' and '))}: trust grows faster</small>`:''}${C.cold&&!C.end&&C.part<4?'<small class="cold">You just met: they may not have long</small>':''}<p class="me">${esc(C.me)}${C.way?` <b class="way ${C.way[1]?'miss':''}">${C.way[0]}</b>`:''}</p></div></div><p class="say">${esc(C.said)}</p>${C.bad&&!C.end?`<p class="still">You are still answering: "${esc(told(C.node.s,s.id,1))}"</p>`:''}<div class="meters"><div>Trust${pips(C.tr,6,'')}</div><div>Patience${pips(C.pat,C.max,'p',C.lost)}</div></div><div class="parts">${PARTS.map((p,i)=>`<span class="${i<C.part?'on':''}">${p.n}</span>`).join('')}</div>`
    +(!C.end&&S.stats.conv<=4?`<p class="jane">${face(JANE_LOOK)}<span><b>Jane:</b> ${janeCue()}</span></p>`:'')+(C.end?`<div class="opts"><button class="go wide" data-a="endTalk">${C.end}</button></div>`:`<div class="opts talk4">${C.ord.map((k,i)=>`<button class="wide" data-m="${i}">${esc(told(C.node.r[k].t,s.id))}</button>`).join('')}${C.out?'':'<button class="wide later" data-m="later">Say goodbye for now</button>'}</div>`);
   el.scrollTop=0;faces(el);hud()}
 function move(k){const k0=k;if(!C||C.end)return;const s=C.s,d=D(s.id);
@@ -751,5 +763,5 @@ const year=Year({get S(){return S},panel,head,btns,janeSays,money,esc,clamp,pick
 size();titleButtons();window.claude?.hot?.snapshot?.(()=>{if(S&&mode!=='title')save();return{go:!!S&&mode!=='title'}});
 const boot=d=>{if(d?.go&&best)resume(best)};window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 requestAnimationFrame(frame);
-window.game={leave,populate,look,resume,myK,homeOf,mapOf,go,use,year,get S(){return S},get C(){return C},get mode(){return mode},get people(){return people},get cam(){return cam},get sc(){return sc},get stick(){return stick},M,scene,step,hud,STU,canUp,draw,evNext,talk,remind,soon,isCold,jane,showPlaces,showPeople,kin,keys,svHall,canStand}; // for testing
+window.game={newStory,told,leave,populate,look,resume,myK,homeOf,mapOf,go,use,year,get S(){return S},get C(){return C},get mode(){return mode},get people(){return people},get cam(){return cam},get sc(){return sc},get stick(){return stick},M,scene,step,hud,STU,canUp,draw,evNext,talk,remind,soon,isCold,jane,showPlaces,showPeople,kin,keys,svHall,canStand}; // for testing
 }
