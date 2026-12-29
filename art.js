@@ -100,71 +100,25 @@ function booth(m,x,y,i,face){ // a club's table at the Mega Fair. face: 0 looks 
   else if(face===1){cloth();who(X+1,Y+5);who(X+15,Y+6);sign(X+16,Y+28);m.block(x,y,2,2)}
   else{who(X+(face===2?-12:28),Y-7);cloth();sign(X+16,Y-13);m.block(x,y,2,1);m.block(face===2?x-1:x+2,y)}
   m.use('fair','Stop at the '+o[0].toLowerCase()+' table',x,y,2,1,{org:i})}
-/* Cook Field: east of campus, across Patterson Avenue. fest is Cook Field Day. */
-function fieldMap(wk,fest){
-  const m=new GameMap('field','Cook Field',58,32),g=m.g,r=rng(21),late=wk>=5;R(g,late?'#7fa04a':'#69a34c',0,0,m.w*T,m.h*T);
-  for(let i=0;i<2400;i++)R(g,r()<.5?(late?'#728f40':'#5b9240'):(late?'#97b45c':'#83ba5e'),r()*m.w*T,r()*m.h*T,2,1);
+/* Cook Field: the big lawn across Patterson Avenue. fest is Cook Field Day. */
+function fieldPart(m,fest){const g=m.g;
   // mown pitch, lines and goals
-  const X=9*T,Y=7*T,W=42*T,H=19*T,L='#f4f7ee';for(let i=0;i<14;i++)R(g,i%2?'rgba(255,255,220,.10)':'rgba(20,60,10,.10)',X+i*48,Y,48,H);
+  const X=9*T,Y=7*T,W=36*T,H=19*T,L='#f4f7ee';for(let i=0;i<12;i++)R(g,i%2?'rgba(255,255,220,.10)':'rgba(20,60,10,.10)',X+i*48,Y,48,H);
   const box=(x,y,w,h)=>{R(g,L,x,y,w,2);R(g,L,x,y+h-2,w,2);R(g,L,x,y,2,h);R(g,L,x+w-2,y,2,h)};box(X,Y,W,H);R(g,L,X+W/2-1,Y,2,H);box(X,Y+H/2-60,84,120);box(X+W-84,Y+H/2-60,84,120);
   g.fillStyle=L;for(let a=0;a<220;a++){const q=a/220*Math.PI*2;g.fillRect(X+W/2+Math.cos(q)*46|0,Y+H/2+Math.sin(q)*46|0,2,2)}
-  const net=(x,f)=>{const y=14*T;R(g,'rgba(20,40,10,.25)',x+2,y+76,30,5);for(let j=0;j<74;j+=5)R(g,'rgba(255,255,255,.55)',x,y+j,28,1);for(let i=0;i<28;i+=5)R(g,'rgba(255,255,255,.55)',x+i,y,1,74);const p=f?x:x+26;R(g,'#fff',p,y-3,3,82);R(g,'#c9ccd2',p+2,y-3,1,82);R(g,'#fff',x,y-3,28,3);R(g,'#fff',x,y+76,28,3);m.block(x/T|0,14,2,5)};net(7*T,0);net(51*T,1);
-  // the path in
-  m.surf=(x,y)=>x<5&&y>14&&y<18||x>52&&y>20&&y<24?'brick':'grass';
-  for(const[x,y]of[...Array(15)].map((_,i)=>[i%5,15+(i/5|0)]).concat([...Array(15)].map((_,i)=>[53+i%5,21+(i/5|0)]))){const a=x*T,b=y*T;R(g,'#b86a52',a,b,T,T);for(let j=0;j<4;j++){R(g,'#a05642',a,b+j*4+3,T,1);R(g,'#a05642',a+(j%2?4:12),b+j*4,1,3)}}
-  R(g,'#5a3422',4*T,12*T+4,3,24);R(g,'#5a3422',7*T-3,12*T+4,3,24);label(g,'COOK FIELD',5.5*T,12*T);m.block(4,13,3,1);
-  
-  m.ways=[[1,16],[56,22]];signpost(m,55,19,mapName('qE'));
+  const net=(x,f)=>{const y=14*T;R(g,'rgba(20,40,10,.25)',x+2,y+76,30,5);for(let j=0;j<74;j+=5)R(g,'rgba(255,255,255,.55)',x,y+j,28,1);for(let i=0;i<28;i+=5)R(g,'rgba(255,255,255,.55)',x+i,y,1,74);const p=f?x:x+26;R(g,'#fff',p,y-3,3,82);R(g,'#c9ccd2',p+2,y-3,1,82);R(g,'#fff',x,y-3,28,3);R(g,'#fff',x,y+76,28,3);m.block(x/T|0,14,2,5)};net(7*T,0);net(45*T,1);
+  // a second field on the south half
+  {const Y2=28*T,H2=14*T;for(let i=0;i<12;i++)R(g,i%2?'rgba(255,255,220,.10)':'rgba(20,60,10,.10)',X+i*48,Y2,48,H2);box(X,Y2,W,H2);R(g,L,X+W/2-1,Y2,2,H2);box(X,Y2+H2/2-46,70,92);box(X+W-70,Y2+H2/2-46,70,92);for(let a=0;a<180;a++){const q=a/180*Math.PI*2;g.fillRect(X+W/2+Math.cos(q)*38|0,Y2+H2/2+Math.sin(q)*38|0,2,2)}}
   // bleachers
-  for(let k=0;k<4;k++){R(g,'#8d949f',18*T,3*T+k*9,22*T,8);R(g,'#c9ced6',18*T,3*T+k*9,22*T,3);R(g,'#5d636e',18*T,3*T+k*9+7,22*T,1)}m.block(18,3,22,3);
+  for(let k=0;k<4;k++){R(g,'#8d949f',15*T,3*T+k*9,22*T,8);R(g,'#c9ced6',15*T,3*T+k*9,22*T,3);R(g,'#5d636e',15*T,3*T+k*9+7,22*T,1)}m.block(15,3,22,3);
   const tent=(x,y,c,s)=>{const a=x*T,b=y*T;R(g,'rgba(30,40,10,.28)',a+2,b+44,62,6);for(const o of[2,59])R(g,'#e9e4da',a+o,b+14,3,32);for(let i=0;i<14;i++)R(g,i%4<2?c:shade(c,1.18),a+32-(i+1)*2.4,b-10+i*2,(i+1)*4.8,2);for(let i=0;i<8;i++)R(g,i%2?'#fff':c,a+i*8,b+18,8,6);R(g,'#2b1a24',a+12,b+34,40,12);R(g,'#f5efe8',a+13,b+35,38,5);R(g,c,a+13,b+40,38,5);if(s)label(g,s,a+32,b-24);m.block(x,y+1,4,2)};
-  if(fest){tent(9,2,'#c8102e','LEMONADE');tent(43,2,'#2f5d8a','SIGN IN');tent(12,27,'#e2a32e','WATERMELON');tent(42,27,'#3c7a57','FACE PAINT');
+  if(fest){tent(9,2,'#c8102e','LEMONADE');tent(37,2,'#2f5d8a','SIGN IN');tent(12,27,'#e2a32e','WATERMELON');tent(36,27,'#3c7a57','FACE PAINT');
     const spike=(x,y)=>{const a=x*T+8,b=y*T+8;R(g,'rgba(20,40,10,.3)',a-9,b+6,20,4);R(g,'#2b1a24',a-10,b-4,20,10);R(g,'#f2d06b',a-9,b-3,18,8);R(g,'#8a681f',a-6,b-1,12,4);m.block(x,y)};spike(18,11);spike(23,21);spike(38,12);
-    const vb=(x,y)=>{const a=x*T;R(g,'#fff',a,y*T-14,2,30);R(g,'#fff',a+6*T,y*T-14,2,30);for(let j=0;j<12;j+=3)R(g,'rgba(255,255,255,.8)',a,y*T-12+j,6*T,1);for(let i=0;i<96;i+=4)R(g,'rgba(255,255,255,.5)',a+i,y*T-12,1,11);m.block(x,y,6,1)};vb(40,20);
+    const vb=(x,y)=>{const a=x*T;R(g,'#fff',a,y*T-14,2,30);R(g,'#fff',a+6*T,y*T-14,2,30);for(let j=0;j<12;j+=3)R(g,'rgba(255,255,255,.8)',a,y*T-12+j,6*T,1);for(let i=0;i<96;i+=4)R(g,'rgba(255,255,255,.5)',a+i,y*T-12,1,11);m.block(x,y,6,1)};vb(35,20);
     for(let k=0;k<2;k++){const y=[7,26][k]*T,x0=[14,17][k]*T,n=[156,140][k];for(let i=0;i<n;i++){R(g,['#c8102e','#ffd35c','#fff','#2f8fd0'][i%4],x0+i*3,y-8+Math.sin(i/6)*3,3,i%2?4:3)}}
     R(g,'#7a5235',29*T,23*T,44,10);R(g,'#ffd35c',29*T+4,23*T-4,8,7);R(g,'#c8102e',29*T+16,23*T-4,8,7);R(g,'#2f8fd0',29*T+28,23*T-4,8,7);m.block(29,23,3,1)}
   for(const[a,b]of[[24,16],[35,10],[30,20]]){R(g,'#2b1a24',a*T+2,b*T+2,7,7);R(g,'#fff',a*T+3,b*T+3,5,5);R(g,'#2b1a24',a*T+5,b*T+5,2,2)}
-  const sp=[[2,3],[5,6],[14,1.6],[41,1.6],[48,5],[54,4],[56,9],[55,14],[56,17.5],[54,26],[56,30],[48,31],[37,30.6],[28,30.8],[20,31],[9,30],[3,28],[1,22],[4,21],[1,10]];sp.forEach(([x,y],i)=>{const a=x|0,b=y|0;if(m.isSolid(a,b)||m.isSolid(a,b+1)||fest&&(b<6&&(a>8&&a<14||a>42&&a<48)||b>26&&(a>11&&a<17||a>41&&a<47)))return;m.trees.push({x:a*T+8,y:b*T+14,k:i});m.block(a,b)});
-  for(const[a,b]of[[8,6],[51,6],[8,27],[51,27]]){R(g,'#4b4f59',a*T+6,b*T-46,4,58);R(g,'#2b1a24',a*T-4,b*T-54,24,10);for(let i=0;i<3;i++)R(g,'#fff6d0',a*T-2+i*7,b*T-52,6,6);m.block(a,b);m.lights.push([a*T+8+(a<20?60:-60),b*T+(b<20?60:-40),130])}
-  m.use('field',fest?'Cook Field Day sign-in':'Cook Field',fest?43:4,fest?3:13,fest?4:3,fest?2:1);m.zone('green','Cook Field',fest?15:9,7,fest?32:41,19);return m}
-function outMap(wk,fair){
-  const m=new GameMap('out','Campus',70,38),g=m.g,r=rng(9);
-  const base=wk<5?"#6fa24c":"#8aa04c",lo=wk<5?"#5f9142":"#788f41",hi=wk<5?"#86b95e":"#a5b25c";R(g,base,0,0,m.w*T,m.h*T);
-  for(let i=0;i<2600;i++)R(g,r()<.5?lo:hi,r()*m.w*T,r()*m.h*T,r()<.4?2:1,r()<.6?2:1);
-  // brick walks: the long diagonal is a nod to Slant Walk
-  const path=new Set();m.surf=(x,y)=>path.has(x+','+y)?'brick':'grass';const P=(x,y)=>{if(x>=0&&y>=0&&x<m.w&&y<m.h)path.add(x+','+y)};
-  for(let i=0;i<=60;i++){const x=12+(37-12)*i/60,y=27+(15-27)*i/60;for(let a=0;a<3;a++)for(let b=0;b<2;b++)P(Math.round(x)+a-1,Math.round(y)+b)}
-  for(let x=0;x<70;x++){P(x,28);P(x,29)}for(let y=0;y<28;y++)for(let x=53;x<56;x++)P(x,y);for(let y=13;y<30;y++){P(37,y);P(38,y);P(36,y)}for(let y=24;y<29;y++){P(12,y);P(13,y);P(11,y)}for(let x=24;x<52;x++){P(x,14);P(x,15)}for(let y=30;y<33;y++)for(let x=36;x<39;x++)P(x,y);for(let y=24;y<30;y++)P(47,y),P(48,y),P(60,y),P(61,y);
-  for(const k of path){const[x,y]=k.split(',').map(Number),X=x*T,Y=y*T;R(g,"#b86a52",X,Y,T,T);for(let j=0;j<4;j++){R(g,"#a05642",X,Y+j*4+3,T,1);R(g,"#a05642",X+(j%2?4:12),Y+j*4,1,3);R(g,"#c97f66",X+(x*5+y*3+j*7)%13,Y+j*4,3,2)}
-    if(!path.has(x+','+(y-1)))R(g,"#e2d2bd",X,Y,T,2);if(!path.has(x+','+(y+1)))R(g,"#8d4a3a",X,Y+14,T,2);if(!path.has((x-1)+','+y))R(g,"#e2d2bd",X,Y,2,T);if(!path.has((x+1)+','+y))R(g,"#cdb9a2",X+14,Y,2,T)}
-  // street
-  R(g,"#d8cbbb",0,33*T-6,m.w*T,6);R(g,"#5b5f69",0,33*T,m.w*T,5*T);for(let x=0;x<m.w*T;x+=28)R(g,"#f2d06b",x,35*T+4,16,2);R(g,'#e8e4dc',36*T-4,33*T,2,5*T);R(g,'#e8e4dc',39*T+2,33*T,2,5*T);for(let y=0;y<5*T;y+=10)R(g,'#f2efe8',36*T+2,33*T+y+2,44,5);
-  // Armstrong
-  let X=24*T,Y=1*T;R(g,"rgba(30,30,10,.25)",X-4,12*T+10,26*T+8,8);roof(g,X,Y+18,26*T,46);brick(g,X,Y+64,26*T,8*T+2-6);R(g,"#d8cbbb",X-1,12*T+4,26*T+2,8);
-  for(let i=0;i<13;i++)if(i!==5&&i!==6&&i!==7){win(g,X+11+i*32,Y+76);win(g,X+11+i*32,Y+112)}for(let i=0;i<13;i+=2)if(i!==6){R(g,"#f3ece4",X+8+i*32,Y+30,16,16);for(let k=0;k<6;k++)R(g,"#59606e",X+8+i*32,Y+30-6+k,16,1);R(g,"#2f4a68",X+12+i*32,Y+34,8,10)}
-  const dx=37.5*T;R(g,"#f6f0e8",dx-44,Y+66,88,8);pediment(g,dx,Y+42,96);columns(g,dx-42,Y+74,2,16,9*T-46);columns(g,dx+21,Y+74,2,16,9*T-46);R(g,"#f6f0e8",dx-20,Y+124,40,50);R(g,"#7d1626",dx-16,Y+128,32,46);R(g,"#2f4a68",dx-13,Y+132,11,20);R(g,"#2f4a68",dx+2,Y+132,11,20);R(g,"#e4b84a",dx-3,Y+156,2,4);R(g,"#e4b84a",dx+1,Y+156,2,4);cupola(g,dx,Y+2);
-  R(g,"#d8cbbb",dx-26,12*T+2,52,5);R(g,"#bfae9b",dx-28,12*T+7,56,5);label(g,"ARMSTRONG STUDENT CENTER",dx,Y+101);m.block(24,1,26,12);m.block(36,12,3,1,0);m.doors.push({x:36,y:12,w:3,h:1,to:'asc',tx:51,ty:59});
-  // King Library. Etheridge is in South Quad.
-  X=3*T;Y=9*T;R(g,"rgba(30,30,10,.25)",X-4,24*T-6,19*T+8,8);roof(g,X,Y+6,19*T,40);brick(g,X,Y+46,19*T,15*T-46-6,"#ad463c");R(g,"#d8cbbb",X-1,24*T-12,19*T+2,8);
-  for(let f=0;f<4;f++){R(g,"rgba(255,240,220,.35)",X,Y+46+f*44+40,19*T,1);for(let i=0;i<10;i++)if(!(f===3&&(i===4||i===5)))win(g,X+10+i*30,Y+56+f*44)}
-  for(const i of[1,4.5,8]){R(g,"#f3ece4",X+10+i*30-4,Y+14,18,20);R(g,"#2f4a68",X+10+i*30,Y+18,10,12);for(let k=0;k<7;k++)R(g,"#747c8b",X+10+i*30-4+k,Y+14-k,18-k*2,1)}
-  const ex=12.5*T;R(g,"#f6f0e8",ex-20,24*T-58,40,8);pediment(g,ex,24*T-68,48);columns(g,ex-19,24*T-50,2,33,44);R(g,"#7d1626",ex-10,24*T-42,20,38);R(g,"#2f4a68",ex-7,24*T-38,14,16);label(g,"KING LIBRARY",ex,24*T-82);m.block(3,9,19,15);m.block(12,23,1,1,0);R(g,"#d8cbbb",ex-14,24*T-6,28,8);m.use('library','King Library',12,23,1,1);
-  // staff house
-  X=44*T;Y=18*T;R(g,"rgba(30,30,10,.25)",X-3,24*T-6,7*T+6,7);roof(g,X-4,Y,7*T+8,34);R(g,"#e9dcc8",X,Y+34,7*T,58);for(let j=0;j<58;j+=5)R(g,"#d3c3ab",X,Y+34+j,7*T,1);win(g,X+10,Y+48,14,16);win(g,X+7*T-26,Y+48,14,16);R(g,"#2f5d8a",X+48,Y+46,16,46);R(g,"#e4b84a",X+60,Y+68,2,3);R(g,"#a33b35",X+80,Y-10,12,20);R(g,"#6b2a28",X+79,Y-12,14,3);R(g,"#d8cbbb",X+44,Y+90,24,8);m.block(44,18,7,6);m.block(47,23,1,1,0);
-  // Jane's house, "Come As You Are"
-  X=57*T;Y=18*T;R(g,"rgba(30,30,10,.25)",X-3,24*T-6,8*T+6,7);R(g,"#6d4a57",X-4,Y,8*T+8,34);for(let j=0;j<34;j+=4)R(g,"#5a3b47",X-4,Y+j+3,8*T+8,1);R(g,"#f3ece4",X-4,Y+31,8*T+8,4);R(g,"#f3dfa2",X,Y+34,8*T,58);for(let j=0;j<58;j+=5)R(g,"#dfc884",X,Y+34+j,8*T,1);win(g,X+12,Y+46,16,18);win(g,X+8*T-30,Y+46,16,18);R(g,"#b3152c",X+49,Y+46,16,46);R(g,"#e4b84a",X+61,Y+68,2,3);R(g,"#d8cbbb",X+36,Y+88,44,8);for(const o of[34,78])R(g,"#f8f3ec",X+o,Y+36,4,54);for(const o of[10,8*T-32])for(let i=0;i<20;i+=4){R(g,"#3f7d3b",X+o+i,Y+80,4,9);R(g,i%8?"#d86a8d":"#fff",X+o+i,Y+78,3,3)}label(g,"COME AS YOU ARE",X+4*T,Y+30,"#fff","#6d1020");m.block(57,18,8,6);m.block(60,23,1,1,0);m.use('jhouse',"Knock at Jane's house",60,23,1,1);
-  // the Sundial
-  {const x=27*T+16,y=23*T+2;g.fillStyle="#cdbfae";for(let j=-14;j<=14;j++){const w=Math.sqrt(196-j*j)*1.7|0;g.fillRect(x-w,y+j,w*2,1)}g.fillStyle="#b9a996";for(let j=-9;j<=9;j++){const w=Math.sqrt(81-j*j)*1.7|0;g.fillRect(x-w,y+j,w*2,1)}R(g,"#8d7f70",x-7,y-2,14,6);R(g,"#e9e0d4",x-5,y-20,10,20);R(g,"#c9bdb0",x+2,y-20,3,20);R(g,"#2b1a24",x-9,y-24,18,5);R(g,"#d9a441",x-8,y-23,16,3);R(g,"#d9a441",x-1,y-32,2,9);R(g,"#f2d06b",x+1,y-29,3,6);m.block(27,22,2,2);m.use('dial','The Sundial',27,22,2,2)}
-  // trees, benches, lamps, flower beds
-  const busy=new Set();if(fair){let k=0;const B=(x,y,f)=>{for(let a=-1;a<3;a++)for(let b=-1;b<3;b++)busy.add((x+a)+','+(y+b));booth(m,x,y,k++,f)};
-    for(const x of[24,27,30,33,40,43,46,49])B(x,13,0);for(const x of[24,27,30,40,43,46,49])B(x,16,1);for(const y of[20,23,26]){B(33,y,2);B(40,y,3)}
-    for(const[a,b,n]of[[24,33,0],[41,51,1]])for(let i=0;i<(b-a)*T;i+=3)R(g,['#c8102e','#ffd35c','#fff','#2f8fd0'][(i/3|0)%4],a*T+i,10*T-6+Math.sin(i/14)*4,3,i%2?5:4)}
-  const spots=[[2,27],[8,27.4],[20,28],[24,20],[29,25.5],[33,27.4],[41,19],[53,17],[53,27],[23,9],[22,13.5],[1.5,31.5],[9,32],[17,32],[26,32],[30,32],[48,32],[51,32],[42,25],[32,22.5],[18,31.3],[1,14],[1,20],[52,6],[52,11],[22,4],[2,5],[8,6],[15,5],[55,20],[66.5,20],[64,31.3],[57,31.5],[62,32],[67,31.5],[58,14],[63,12],[67,8],[60,5],[55.5,14]];
-  spots.forEach(([x,y],i)=>{const X=x|0,Yy=y|0;if([...Array(3)].some((_,k)=>path.has((X+k-1)+','+Yy))||busy.has(X+','+Yy))return;m.trees.push({x:X*T+8,y:Yy*T+14,k:i});m.block(X,Yy)});
-  if(wk>2)for(let i=0;i<wk*90;i++){const t=m.trees[r()*m.trees.length|0],L=LEAF[2+(r()*3|0)];R(g,L[r()*2|0],t.x-30+r()*60,t.y-6+r()*24,2,1)}
-  for(const[x,y]of[[27,17],[41,17],[18,27],[30,27]])if(!path.has(x+','+y)&&!busy.has(x+','+y)){const X=x*T,Y=y*T;R(g,"#2b1a24",X,Y+2,28,10);R(g,"#8a5a34",X+1,Y+3,26,3);R(g,"#a8703f",X+1,Y+7,26,3);R(g,"#2b1a24",X+3,Y+12,2,3);R(g,"#2b1a24",X+23,Y+12,2,3);m.block(x,y,2,1)}
-  for(const[x,y]of[[34,16],[40,16],[15,26],[9,26],[28,30],[42,30],[20,30],[50,26],[63,26]]){if(path.has(x+','+y)||busy.has(x+','+y))continue;const X=x*T+6,Y=y*T;R(g,"#2b1a24",X,Y-20,3,34);R(g,"#2b1a24",X-3,Y-28,9,10);R(g,"#ffe9a8",X-1,Y-26,5,6);R(g,"#2b1a24",X-2,Y+12,7,3);m.block(x,y);m.lights.push([X+1,Y-22,58,1])}
-  if(!fair)for(const[x,w]of[[25,9],[41,8]])for(let i=0;i<w*T;i+=3){R(g,"#3f7d3b",x*T+i,13*T-5+(i%2),3,6);R(g,["#c8102e","#fff","#e2a32e"][i%3],x*T+i,13*T-6+(i%4),2,2)}
-  {const X=66*T,Y=26*T;R(g,'#5a3422',X+4,Y+6,3,26);R(g,'#5a3422',X+44,Y+6,3,26);label(g,'COOK FIELD >',X+24,Y)}
-  addGate(m,'out','N','qN',[53,0,3,1],[51,3]);addGate(m,'out','W','qA',[0,28,1,2],[3,30]);addGate(m,'out','S','qC',[36,37,3,1],[33,31]);m.ways.push([68,28]);busStop(m,44,31);
-  if(fair){m.zone('fair','Mega Fair',24,14,28,2);m.zone('fair','Mega Fair',35,16,5,12)}m.zone('green','Campus green',0,12,69,20);m.lights.push([dx,11*T,70,1],[ex,23*T,50,1],[47.5*T,22*T,46,1],[60.8*T,22*T,60,1]);return m}
+  for(const[a,b]of[[8,6],[45,6],[8,27],[45,27]]){R(g,'#4b4f59',a*T+6,b*T-46,4,58);R(g,'#2b1a24',a*T-4,b*T-54,24,10);for(let i=0;i<3;i++)R(g,'#fff6d0',a*T-2+i*7,b*T-52,6,6);m.block(a,b);m.lights.push([a*T+8+(a<20?60:-60),b*T+(b<20?60:-40),130])}
+  m.use('field',fest?'Cook Field Day sign-in':'Cook Field',fest?37:15,fest?3:3,fest?4:22,fest?2:3);m.zone('field','Cook Field',9,7,36,19);if(!fest)m.zone('field','Cook Field',9,28,36,14)}
+function dialPart(m){const g=m.g,x=16,y=18;g.fillStyle="#cdbfae";for(let j=-14;j<=14;j++){const w=Math.sqrt(196-j*j)*1.7|0;g.fillRect(x-w,y+j,w*2,1)}g.fillStyle="#b9a996";for(let j=-9;j<=9;j++){const w=Math.sqrt(81-j*j)*1.7|0;g.fillRect(x-w,y+j,w*2,1)}R(g,"#8d7f70",x-7,y-2,14,6);R(g,"#e9e0d4",x-5,y-20,10,20);R(g,"#c9bdb0",x+2,y-20,3,20);R(g,"#2b1a24",x-9,y-24,18,5);R(g,"#d9a441",x-8,y-23,16,3);R(g,"#d9a441",x-1,y-32,2,9);R(g,"#f2d06b",x+1,y-29,3,6);m.block(0,0,2,2);m.use('dial','The Sundial',0,0,2,2)}
+

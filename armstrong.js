@@ -118,7 +118,7 @@ function ascOne(){
   ascCounter(m,5,35,6,'#d1495b','THE HEN HOUSE','hen');F.table(m,5,39,'#d8b27a');F.table(m,8,41,'#d8b27a');F.shelf(m,4,42,2);F.plant(m,14,42);F.plant(m,15,45);
   // ---- Shade Family Room: the raised end to the west, the fireplace to the east
   for(let i=0;i<4;i++)R(g,i%2?'#8e5f3a':'#c69663',41*T+i*7,49*T,7,10*T);F.fire(m,64,53);m.inter.push({type:'shade',label:'Sit by the fire',x:63,y:53,w:4,h:2});F.rug(m,47,51,11,6);F.couch(m,48,51,3,"#e2a32e");F.couch(m,54,51,3,"#2f5d8a");F.table(m,51,54);F.couch(m,48,57,3,"#e2a32e");F.couch(m,54,57,3,'#8e1a2b');F.shelf(m,36,50,3);F.table(m,37,53);F.table(m,37,56);F.plant(m,36,58);F.plant(m,66,58);F.couch(m,60,50,3,'#8e1a2b');label(g,'SHADE FAMILY ROOM',55*T,48*T+2,'#fff','#6b4a2c');
-  R(g,"#8e1a2b",50*T,60*T+2,64,12);m.doors.push({x:50,y:61,w:4,h:1,to:'out',tx:37,ty:13},{x:81,y:49,w:4,h:1,to:'out',tx:37,ty:13});
+  R(g,"#8e1a2b",50*T,60*T+2,64,12);m.doors.push({x:50,y:61,w:4,h:1,to:'out',tx:WD.place('ascS').x,ty:WD.place('ascS').y+1},{x:81,y:49,w:4,h:1,to:'out',tx:WD.place('ascS').x,ty:WD.place('ascS').y+1});
   m.zone('bakery','The Hen House',4,33,11,10);m.zone('commons','The dining hall',18,12,24,24);m.zone('south','South Hall',15,36,27,10);m.zone('shade','Shade Family Room',36,49,31,10);e.zone('theater','Wilks Theater',28,1,20,23);m.zone('atrium','Welcome desk',42,29,37,18);e.zone('atrium','Atrium',50,12,10,24);e.zone('east','East wing',60,3,38,45);
   for(const[x,y,r]of[[9,37,90],[26,17,130],[29,30,130],[24,41,120],[37,41,100],[52,54,130],[64,53,110],[48,37,100],[61,42,100],[78,42,100],[83,31,110],[91,20,100],[91,40,100],[104,23,100],[121,20,80],[101,56,80],[113,53,80],[66,27,120]])m.lights.push([x*T,y*T,r]);return m}
 function ascTwo(){
@@ -137,7 +137,7 @@ function ascTwo(){
   // the seal, under the dome
   {const cx=41.5*T,cy=20.5*T;for(const[r,c]of[[92,'#cdbfae'],[88,'#efe4d6'],[50,'#8a4a34'],[46,'#f3ece4'],[41,'#1d2a4a'],[36,'#24355c'],[17,'#e4b84a'],[15,'#3f7fae']])ascDisc(g,cx,cy,r,c);for(let i=0;i<32;i++){const a=i*2.4,r=19+i*7%16;R(g,'#ffe9a8',cx+Math.cos(a)*r|0,cy+Math.sin(a)*r|0,1,1)}for(let i=0;i<30;i++){const a=i/30*6.283;R(g,'#a8553c',cx+Math.cos(a)*48-2|0,cy+Math.sin(a)*48-2|0,4,4)}R(g,'#b8a04a',cx-9,cy-7,8,6);R(g,'#b8a04a',cx+1,cy+1,7,6);R(g,'#f3ece4',cx-6,cy+4,6,4)}
   label(g,'ROTUNDA',41.5*T,14.2*T,'#fff','#8e1a2b');ascSign(g,'SLANT WALK',14,13);ascStairs(m,46,34,7,6);flight(m,46,34,7,6,1,'asc',49,37,'down');ascStairs(m,38,26,2,4);flight(m,38,26,2,4,0,'asc3',38,35,'up');for(const[x,y]of[[34,14],[34,26],[27,20]])m.pillar(x,y);
-  R(g,'#8e1a2b',2*T+2,13*T,12,64);m.doors.push({x:2,y:13,w:1,h:4,to:'out',tx:37,ty:13});
+  R(g,'#8e1a2b',2*T+2,13*T,12,64);m.doors.push({x:2,y:13,w:1,h:4,to:'out',tx:WD.place('ascS').x,ty:WD.place('ascS').y+1});
   F.counter(m,11,33,4);m.use('coffee','Eat at the Pulley Diner',11,33,4,1);for(let i=0;i<4;i++){R(g,"#2b1a24",(11+i)*T+4,34*T+3,8,8);R(g,"#c8102e",(11+i)*T+5,34*T+4,6,5)}for(const y of[22,25,28,31,34,37,40])F.booth(m,4,y);F.booth(m,8,37);F.booth(m,8,40);F.booth(m,11,40);label(g,"PULLEY DINER",7*T,20.4*T);
   F.shelf(m,16,20,2);F.shelf(m,22,20,2);F.counter(m,17,25,4,'#2f7a6b');m.use('food','Eat at the Emporium',17,25,4,1,{k:'emp'});F.table(m,21,23,'#d8b27a');label(g,'EMPORIUM',20*T,18.2*T,'#fff','#2f7a6b');
   for(const x of[18,23,28,33]){F.table(m,x,36,'#c89a62');F.chair(m,x+2,36,'#2f5d8a')}F.couch(m,38,38,3,'#8e1a2b');F.couch(m,42,36,3,'#e2a32e');for(const x of[17,24,31])m.pillar(x,39);ascSign(g,'UPPER COMMONS',30,35.2,'#6b4a2c');

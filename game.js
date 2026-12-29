@@ -2,7 +2,7 @@
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0],chance=p=>Math.random()<p;
-const KEY='reach-every-student-v2',UPDATED='December 29, 2026 at 2:34 PM';let S=null,mode='title',db=null,docRef=null;
+const KEY='reach-every-student-v2',UPDATED='December 29, 2026 at 4:35 PM';let S=null,mode='title',db=null,docRef=null;
 
 /* ---------- the students (the same made-up 600 every game) ---------- */
 const shuffled=(L,seed)=>{const r=rng(seed),a=L.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -57,7 +57,7 @@ function newGame(role,name,look,major,house,dorm){
   if(dorm!=null)S.dorm=dorm;S.min=startOfDay(0);place();S.energy=maxE();save();
 }
 const isOut=id=>WD.has(id);
-function place(){S.gw=1;if(S.role==='staff'){const o=WD.o('out');S.map='out';S.x=o[0]+60.8;S.y=o[1]+25;S.dir=0}else{S.map=homeId();const[x,y]=hallSpawn(myHall(),myFloor());S.x=x+1;S.y=y+.8;S.dir=0}clearCrowd()}
+function place(){S.gw=2;if(S.role==='staff'){const o=WD.jane();S.x=o[0]+.5;S.y=o[1]+1.9;S.map=WD.at(S.x,S.y);S.dir=0}else{S.map=homeId();const[x,y]=hallSpawn(myHall(),myFloor());S.x=x+1;S.y=y+.8;S.dir=0}clearCrowd()}
 const reached=()=>Object.values(S.st).filter(d=>d.r!=null).length;
 const members=()=>S.studies.flatMap(t=>t.m);const sharers=()=>S.contacts.filter(id=>S.st[id].sh);
 const followPct=()=>S.stats.due?Math.round(100*S.stats.ok/S.stats.due):null;
@@ -111,7 +111,7 @@ const NOON=12*60,WIN=[[NOON,17*60,'12:00 to 5:00 PM'],[17*60,24*60,'5:00 PM to m
 const spotName=d=>isAsc(d.spot)?'Armstrong, '+({shade:'Shade Family Room',diner:'Pulley Diner',commons:'the Commons'}[d.z]):placeName(d.spot);
 const placeName=id=>{const h=hallNo(id),n=HN[h].replace(/ Hall$/,'');return floorNo(id)===1?n+' lobby':n+' floor '+floorNo(id)+' lounge'};
 const KEEP=/elevator|lift|stairs|office|survey|coffee|food/,inWay=(m,x,y)=>m.inter.some(i=>KEEP.test(i.type)&&x>i.x-2&&x<i.x+i.w+1&&y>=i.y-1&&y<i.y+i.h+2); // nobody stops in front of the elevator or a counter
-function freeTile(m,z){for(let i=0;i<60;i++){const x=z.x+(Math.random()*z.w|0),y=z.y+(Math.random()*z.h|0);if(!m.isSolid(x,y)&&!inWay(m,x,y)&&!m.doors.some(d=>Math.abs(x-d.x)<3&&Math.abs(y-d.y)<2)&&!people.some(p=>Math.abs((p.go2?p.hx:p.x)-x-.5)<.9&&Math.abs((p.go2?p.hy:p.y)-y-.8)<.9))return[x+.5,y+.8]}return null}
+function freeTile(m,z){for(let i=0;i<90;i++){const x=z.x+(Math.random()*z.w|0),y=z.y+(Math.random()*z.h|0);if(!m.isSolid(x,y)&&(m!==WD||WD.stand(x,y,i<60))&&!inWay(m,x,y)&&!m.doors.some(d=>Math.abs(x-d.x)<3&&Math.abs(y-d.y)<2)&&!people.some(p=>Math.abs((p.go2?p.hx:p.x)-x-.5)<.9&&Math.abs((p.go2?p.hy:p.y)-y-.8)<.9))return[x+.5,y+.8]}return null}
 const janeIn=()=>S.n>=4?dow()===1||dow()===3:dow()!==6; // from year four she comes in Tuesdays and Thursdays
 /* Who is in the room. People stay where they are. As the day goes on a few leave and a few arrive, and you see them walk to and from the doors.
    Each room is remembered for the day, so going out and coming back finds the same people. With quiet set, nobody is watching (a new room, a skipped hour). */
@@ -123,7 +123,7 @@ const gone=p=>p.bye||p.wait>0&&!p.out; // on their way after a talk with you, or
 const keyOf=p=>p.mate||(p.adv?'adv':p.jane?'jane':p.id);
 function roomSize(h){let n;
   if(S.map==='asc3')n=h<12?7:h<22?14:3;else if(S.map==='asc2')n=h<12?8:h<18?22:h<22?15:3;else if(S.map==='asc')n=h<12?12:h<17?32:h<20?24:h<22?14:5;else if(S.map==='out')n=(h<12?6:h<18?12:h<21?7:3)+(fairOn()&&h>=12?16:0);else if(S.map==='ath')n=h<12?5:h<19?16:h<21?6:1;else if(isQuad())n=h<12?5:h<18?12:h<21?8:3;else if(S.map==='field')n=(h<12?3:h<18?7:h<21?6:2)+(festOn()&&h>=12?16:0);else if(inHall()&&floorNo(S.map)===1)n=h<12?3:h<17?7:h<23?10:4;else n=h<12?2:h<17?6:h<23?10:4;
-  return isBreak()?Math.ceil(n*.25):n}
+  if(outside())n=n*WD.reg(S.map).sz|0;return isBreak()?Math.ceil(n*.25):n}
 /* The people with a reason to be here now: students who asked to meet, and the staff. */
 function expected(m){const a=[];
   for(const id of S.contacts){const d=S.st[id];if(d.spot===S.map&&!atDoor(d)&&S.min>=WIN[d.win][0]&&S.min<WIN[d.win][1]&&id!==S.comp)a.push({id,ct:1,z:m.zones.find(z=>z.k===d.z)||m.zones[0]})}
@@ -162,12 +162,13 @@ function crowdUp(quiet){
     crowd.map(p=>[Math.random()-(S.st[p.id]?.talk===S.day||S.st[p.id]?.r!=null?.6:0)+(near(p.x,p.y,4)&&!quiet?1:0),p]).sort((a,b)=>a[0]-b[0]).slice(0,go_).forEach(([,p])=>leave(p,quiet,Math.random()*20));
     const zs=zones.filter(z=>!isAsc(S.map)||z.k!=='office'&&z.k!=='theater'),here=new Set(people.concat(others).map(p=>p.id));
     const pool=STU.filter(s=>{if(here.has(s.id)||s.id===S.comp)return false;const d=S.st[s.id];if(d&&(d.c&&d.c!=='cold'||d.cool>S.day||d.talk===S.day))return false;if(d?.r!=null&&chance(.7))return false;
-      if(isAsc(S.map))return s.home<0||chance(.18);if(S.map==='ath')return inAth(s.tm);if(isQuad())return QUADS[S.map].a.includes(s.area)||s.tm!=null&&TEAMS[s.tm][3]===QUADS[S.map].v&&chance(.3)||S.map==='qC'&&suiteHall(s.area).endsWith('Hall')&&chance(.1)||chance(.02);if(outside())return chance(.06);if(floorNo(S.map)===1&&suiteHall(s.area)===HN[hallNo(S.map)])return chance(.08);if(floorNo(S.map)===1)return s.area===HA[hallNo(S.map)]&&(mapOf(s)===S.map||chance(.35));return mapOf(s)===S.map});
-    for(let i=people.filter(p=>!p.ct&&!p.look&&!p.out).length;i<n&&pool.length;i++){const s=pool.splice(Math.random()*pool.length|0,1)[0];let z=pick(zs);if(S.map==='ath')z=zones.find(q=>q.k===TEAMS[s.tm][3])||z;if(inHall()&&chance(.5))z=m.zones.find(q=>q.k===(mapOf(s)===S.map?'AB'[s.home>=0?s.home%2:homeOf(s).d.x>m.w/2?1:0]:'L'))||z;arrive({id:s.id,z},quiet,Math.random()*20)}}
+      if(isAsc(S.map))return s.home<0||chance(.18);if(S.map==='ath')return inAth(s.tm)&&!/mckie|tennis/.test(TEAMS[s.tm][3]);if(isQuad())return QUADS[S.map].a.includes(s.area)||s.tm!=null&&teamHere(s.tm)&&chance(.3)||S.map==='qC'&&suiteHall(s.area).endsWith('Hall')&&chance(.1)||chance(.02);if(outside())return chance(.06);if(floorNo(S.map)===1&&suiteHall(s.area)===HN[hallNo(S.map)])return chance(.08);if(floorNo(S.map)===1)return s.area===HA[hallNo(S.map)]&&(mapOf(s)===S.map||chance(.35));return mapOf(s)===S.map});
+    for(let i=people.filter(p=>!p.ct&&!p.look&&!p.out).length;i<n&&pool.length;i++){const s=pool.splice(Math.random()*pool.length|0,1)[0];let z=pick(zs);if(outside()&&s.tm!=null)z=zones.find(q=>q.k===TEAMS[s.tm][3])||z;if(inHall()&&chance(.5))z=m.zones.find(q=>q.k===(mapOf(s)===S.map?'AB'[s.home>=0?s.home%2:homeOf(s).d.x>m.w/2?1:0]:'L'))||z;arrive({id:s.id,z},quiet,Math.random()*20)}}
   rooms[K]={day:S.day,block,people};for(const p of people)p.rg=K;people=others.concat(people);return 1}
+const teamHere=t=>TEAMS[t][3]===({qC:'goggin',qH:'rec',qN:'mckie',qE:'tennis'})[S.map];
 const TURNOVER=.4; // share of a room that moves on every hour and a half
 const canUp=(f,h=ETH)=>f===1||S.permit||S.role==='student'&&h===myHall()&&f===myFloor()||S.contacts.some(id=>STU[id].area===HA[h]);
-function go(to,x,y){if(to!=='field'&&S.map!=='field')Snd.play(isAsc(to)||isAsc(S.map)?'bigdoor':'door');parkAll();if(isOut(to)){const o=WD.o(to);x+=o[0];y+=o[1]}S.map=to;S.x=x+.5;S.y=y+.8;path=[];goal=null;populate(true);if(comp)comp.x=S.x,comp.y=S.y;const n=M().name;if(to!=='out')toast(to==='field'&&!festOn()?'Cook Field, east of campus':n);arrived(to)}
+function go(to,x,y){if(to!=='field'&&S.map!=='field')Snd.play(isAsc(to)||isAsc(S.map)?'bigdoor':'door');parkAll();if(isOut(to)&&x==null)[x,y]=WD.stop(to);if(isOut(to))to=WD.at(x,y);S.map=to;S.x=x+.5;S.y=y+.8;path=[];goal=null;populate(true);if(comp)comp.x=S.x,comp.y=S.y;const n=M().name;if(to!=='out')toast(to==='field'&&!festOn()?'Cook Field, at High Street and Patterson':n);arrived(to)}
 /* The first time you set foot somewhere new, Jane has something to say. */
 function arrived(to){const n=isQuad(to)?QUADS[to].n:'';if(isQuad(to)&&!S.shown.quad){S.shown.quad=1;panel(`<h2>${n}</h2><p>${QUADS[to].sub||'There is a whole campus out here.'}</p>${janeSays("Every one of these buildings is full of students, hon, and every one of 'em has a name. You can walk to all of it, and the bus will take you anywhere faster.")}${btns(['close','Start walking','go'])}`)}
   else if(to==='ath'&&!S.shown.ath){S.shown.ath=1;panel(`<h2>The athletic fields</h2><p>Sixteen varsity teams, and about ${TEAMS.reduce((n,t)=>n+t[1],0)} athletes. They eat together, travel together and practice together.</p>${janeSays("A team is a family, hon, and you don't just walk into somebody's family. Get to know one of 'em. Disciple that one, and let them bring you home for supper.")}${btns(['close','Start walking','go'])}`)}}
@@ -191,14 +192,14 @@ function nearPerson(){let b=null,bd=1.7;for(const p of people){if(gone(p))contin
 /* Stopped by a corner: slide sideways into a gap close by, like the aisles and steps in Wilks. */
 function slip(vx,vy,sp){const h=Math.abs(vx)>=Math.abs(vy),dx=h?Math.sign(vx)*.35:0,dy=h?0:Math.sign(vy)*.35;for(let o=.05;o<=.8;o+=.05)for(const s of[1,-1]){const x=S.x+(h?0:s*o),y=S.y+(h?s*o:0);if(canStand(x,y)&&canStand(x+dx,y+dy)){const m=Math.min(sp,o)*s;if(!canStand(S.x+(h?0:m),S.y+(h?m:0)))continue;h?S.y+=m:S.x+=m;return true}}return false}
 function step(dt){
-  if(mode!=='play')return;let vx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),vy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);let sp=7.2*dt*(S.ride&&outside()?2.3:1);
+  if(mode!=='play')return;let vx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),vy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);let sp=dt*(outside()?8.2*(S.ride?2.3:1):7.2);
   if(stick?.on){vx=stick.vx;vy=stick.vy;sp*=Math.min(1,Math.hypot(vx,vy))}
   if(vx||vy){path=[];goal=null;const l=Math.hypot(vx,vy);vx/=l;vy/=l}
   let moved=false;
   if(path.length){const[tx,ty]=path[0],dx=tx-S.x,dy=ty-S.y,l=Math.hypot(dx,dy);if(l<=sp){S.x=tx;S.y=ty;path.shift()}else{S.x+=dx/l*sp;S.y+=dy/l*sp}S.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):dy>0?0:1;moved=true}
   else if(vx||vy){const x0=S.x,y0=S.y;if(canStand(S.x+vx*sp,S.y)){S.x+=vx*sp;moved=true}if(canStand(S.x,S.y+vy*sp)){S.y+=vy*sp;moved=true}
     if(Math.hypot(S.x-x0,S.y-y0)<sp*.4)moved=slip(vx,vy,sp)||moved;S.dir=vx&&Math.abs(vx)>=Math.abs(vy)*.99?(vx>0?2:3):vy>0?0:1}
-  if(moved){walkT+=dt;const a=S.min|0;S.min+=dt*2;if((S.min|0)!==a)ticked()}else walkT=0;
+  if(moved){walkT+=dt;const a=S.min|0;S.min+=dt*(outside()?1.65:2);if((S.min|0)!==a)ticked()}else walkT=0;
   if(comp){const d=Math.hypot(S.x-comp.x,S.y-comp.y);if(d>1.2){const k=Math.min(sp,d-1.1)/d;comp.dir=Math.abs(S.x-comp.x)>Math.abs(S.y-comp.y)?(S.x>comp.x?2:3):S.y>comp.y?0:1;comp.x+=(S.x-comp.x)*k;comp.y+=(S.y-comp.y)*k;comp.mv+=dt}else comp.mv=0}
   for(const p of people.slice()){
     if(p.go2){if(p.wait>0){if(!p.out||p.bye||!near(p.x,p.y,2.2))p.wait-=dt;p.mv=0;if(p.wait<=0&&!p.out&&p.from&&seen(p.x,p.y))p.wait=.5;continue}if(!p.out&&near(p.x,p.y,1.6)&&(p.hold=(p.hold||0)+dt)<4){p.mv=0;continue}
@@ -208,7 +209,7 @@ function step(dt){
     p.t-=dt;if(p.t<0&&!p.look){if(p.go){p.go=null;p.t=2+Math.random()*6}else{const x=p.hx+Math.random()*5-2.5,y=p.hy+Math.random()*3-1.5;if(!p.ct&&canStand(x,y)&&!inWay(M(),x|0,y|0)&&M().zoneAt(x,y)?.k===p.z?.k&&canStand((x+p.x)/2,(y+p.y)/2)&&canStand(x*.25+p.x*.75,y*.25+p.y*.75)&&canStand(x*.75+p.x*.25,y*.75+p.y*.25))p.go=[x,y];p.t=3}}
     if(p.go&&!near(p.x,p.y,1.6)){const dx=p.go[0]-p.x,dy=p.go[1]-p.y,l=Math.hypot(dx,dy);if(l<.1)p.go=null;else{p.x+=dx/l*dt*1.6;p.y+=dy/l*dt*1.6;p.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):dy>0?0:1;p.mv=(p.mv||0)+dt}}else p.mv=0}
   for(const d of M().doors)if(S.x>=d.x&&S.x<d.x+d.w&&S.y>=d.y&&S.y<d.y+d.h){go(d.to,d.tx,d.ty);break}
-  if(outside()){const k=WD.at(S.x,S.y);if(k!==S.map){S.map=k;save()}else if(isQuad(k)&&!S.shown.quad||k==='ath'&&!S.shown.ath){const r=WD.RC[k];if(S.x>r[0]+2&&S.y>r[1]+2&&S.x<r[0]+r[2]-2&&S.y<r[1]+r[3]-2)return arrived(k)}}
+  if(outside()){const k=WD.at(S.x,S.y);if(k!==S.map){S.map=k;save()}else if(isQuad(k)&&!S.shown.quad||k==='ath'&&!S.shown.ath){if([[4,0],[-4,0],[0,4],[0,-4]].every(([a,b])=>WD.at(S.x+a,S.y+b)===k))return arrived(k)}}
   if(goal&&!path.length){const g=goal;goal=null;if(g.p?near(g.p.x,g.p.y,2.4):true)g.p?talk(g.p):use(g.i)}
   if(S.am!==S.day&&S.min<NOON)return amPanel();
   populate();
@@ -245,7 +246,7 @@ function wayOut(m,under,top,low){const D=m.doors.filter(d=>!d.stair),W=cv.width,
   if(under||mode!=='play')return;const L=(D.length?D:m.inter.filter(i=>i.type==='lift'||i.type==='elevator'||i.type==='stairs'&&/down/.test(i.label))).map(d=>[d.x+d.w/2,d.y+d.h/2]).sort((a,b)=>Math.hypot(a[0]-S.x,a[1]-S.y)-Math.hypot(b[0]-S.x,b[1]-S.y))[0];if(!L)return;
   const x=L[0]*T-cam[0],y=L[1]*T-cam[1];if(x>4&&x<W-4&&y>top&&y<low)return;const ex=clamp(x,26,W-26)|0,ey=clamp(y,top+70/sc,low-(touch()?95:50)/sc)|0,a=Math.round(Math.atan2(y-ey,x-ex)/Math.PI*2)*Math.PI/2;label(cx,D.length?'EXIT':'WAY DOWN',ex,ey-8,'#fff',G);arrow(ex,ey+10,a)}
 function draw(dt){tm+=dt;const m=M(),W=cv.width,H=cv.height,title=!S||mode==='title'||mode==='panel'&&back==='title';let px,py;
-  if(title){const o=WD.o('out');px=(o[0]+30+Math.sin(tm*.07)*9)*T;py=(o[1]+13)*T;WD.focus(px/T,py/T,W/T/2,H/T/2)}else{px=S.x*T;py=S.y*T+(mode==='talk'?H*.2:0)}
+  if(title){const o=WD.place('ascS');px=(o.x-(W>H*1.2?W/T*.2:0)+Math.sin(tm*.07)*5)*T;py=(o.y+2)*T;WD.focus(px/T,py/T,W/T/2,H/T/2)}else{px=S.x*T;py=S.y*T+(mode==='talk'?H*.2:0)}
   const mw=m.w*T,mh=m.h*T,hud=title?0:(touch()?hudH+44:122)/sc,foot=title?0:mode==='talk'?H*.4:(touch()?document.body.classList.contains('side')?70:130:40)/sc;
   cam=[mw<W?-(W-mw)/2|0:clamp(px-W/2,0,mw-W)|0,mh+hud+foot<H?-((H-mh+hud-foot)/2)|0:clamp(py-H/2-(title?0:44/sc),-hud,mh-H+foot)|0];
   cx.fillStyle='#2b1620';cx.fillRect(0,0,W,H);m===WD?WD.draw(cx,cam,W,H):cx.drawImage(m.c,-cam[0],-cam[1]);
@@ -255,7 +256,7 @@ function draw(dt){tm+=dt;const m=M(),W=cv.width,H=cv.height,title=!S||mode==='ti
   if(!title&&inHall())for(const id of S.contacts){const k=atDoor(S.st[id]);if(k&&hallId(k[3]??ETH,k[0])===S.map&&S.st[id].r==null){const X=k[1]*T-cam[0],Y=k[2]*T-cam[1]-20+Math.sin(tm*4+k[1])*1.5|0;cx.fillStyle='#2b1a24';cx.fillRect(X+4,Y,8,10);cx.fillStyle='#f2b632';cx.fillRect(X+5,Y+1,6,8);cx.fillStyle='#2b1a24';cx.fillRect(X+7,Y+2,2,4);cx.fillRect(X+7,Y+7,2,1)}}
   const list=[];if(!title){for(const p of people){if(p.wait>0&&!p.out)continue;const d=S.st[p.id];list.push({y:p.y,f:()=>person(p.look||STU[p.id].look,p.x,p.y,p.dir,p.mv,p.look?((p.jane?S.janeDay!==S.day:p.mate?S.mate[p.mate]!==week():S.advDay!==S.day)?'adv':null):p.ct?(d.due&&!d.missed?'due':ours(d)?d.met===S.day?'done':'mine':'ok'):d?.r!=null?'done':null)})}
     if(comp)list.push({y:comp.y,f:()=>person(STU[comp.id].look,comp.x,comp.y,comp.dir,comp.mv)});list.push({y:S.y,f:()=>person(S.look,S.x,S.y,S.dir,walkT)});if(S.ride&&outside())list.push({y:S.y+.01,f:()=>drawRide()})}
-  else for(let i=0;i<13;i++){const s=STU[i*19+3],r=i%2?1:-1,sp=.6+i%4*.18,x=((i*4.7+tm*sp*r)%54+54)%54,y=WD.o('out')[1]+(i%3?28.4+(i%4)*.35:14.5+(i%4)*.3);list.push({y,f:()=>person(s.look,WD.o('out')[0]+x,y,r>0?2:3,tm+i)})}
+  else for(let i=0;i<13;i++){const s=STU[i*19+3],r=i%2?1:-1,sp=.6+i%4*.18,x=((i*4.7+tm*sp*r)%54+54)%54,o=WD.place('ascS'),y=o.y+2.35+(i%4)*.22;list.push({y,f:()=>person(s.look,o.x-27+x,y,r>0?2:3,tm+i)})}
   for(const t of m.trees){const c=treeC[t.k]||(treeC[t.k]=tree(t.k,Math.min(S?week():6,7)));list.push({y:t.y/T,f:()=>{const X=t.x-cam[0],Y=t.y-cam[1];if(X<-24||X>W+24||Y<-10||Y>H+54)return;cx.fillStyle='rgba(30,30,10,.25)';cx.fillRect(X-13,Y-2,26,5);const near=!title&&S.y<t.y/T&&S.y>t.y/T-2.6&&Math.abs(S.x-t.x/T)<1.1;cx.globalAlpha=near?.55:1;cx.drawImage(c,X-20|0,Y-49|0);cx.globalAlpha=1}})}
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
   const h=title?18.6:S.min/60,out=m===WD,dk=clamp((h-17.5)/3.2,0,1)*(out?1:.35);
@@ -296,9 +297,9 @@ function hint(){
   if(S.cash<400)return S.role==='staff'?'The campus budget is low. Set up a fund appointment from home.':'The campus budget is low. Once you register, ask student government for funding.';
   if(S.reg==='approved'&&!S.permit)return'You are registered. Ask the student activities desk, on Armstrong\'s second floor, for permission to go door-to-door.';
   if(S.since>=6)return'You have gone '+S.since+' days without rest. Plan a Sabbath at home, before you start a day.';
-  const ce=evNext();if(ce&&S.stats.conv)return(S.min>=17*60||ce.from<17?'':'Tonight: ')+(S.min<17*60&&ce.from>=17?'':'Today: ')+ce.t+', '+evWhen(ce)+'.'+(ce.at==='field'&&S.map==='out'?' Cook Field is east of here, past Jane\'s house and across Patterson Avenue.':'');
-  if(!S.stats.conv&&isQuad())return'Talk to anybody you meet, or take the campus bus to the green. Jane is in the Shade Family Room at Armstrong.';
-  if(!S.stats.conv)return S.role==='staff'?'Walk to Armstrong Student Center, up the brick path. Jane is in the Shade Family Room, and she can teach you a lot.':'Say hello to somebody on your own floor. Tap a student, or walk up to them.';
+  const ce=evNext();if(ce&&S.stats.conv)return(S.min>=17*60||ce.from<17?'':'Tonight: ')+(S.min<17*60&&ce.from>=17?'':'Today: ')+ce.t+', '+evWhen(ce)+'.'+(ce.at==='field'&&S.map==='out'?' Cook Field is northeast of here, across Patterson Avenue at High Street.':'');
+  if(!S.stats.conv&&isQuad())return'Talk to anybody you meet, or take the campus bus to Armstrong. Jane is in the Shade Family Room at Armstrong.';
+  if(!S.stats.conv)return S.role==='staff'?'Walk to Armstrong Student Center, just west of here across Patterson Avenue. Jane is in the Shade Family Room, and she can teach you a lot.':'Say hello to somebody on your own floor. Tap a student, or walk up to them.';
   if(S.surveyDay!==week()&&S.stats.conv>2&&week()<7&&S.day%7<4&&S.min<17*60)return'You have not run this week\'s dining hall survey. The table is in the Armstrong atrium.';
   if(!S.studies.length&&S.contacts.filter(id=>S.st[id].c==='ok').length>=3)return'You have enough people for a first study. Open Studies to start one.';
   if(S.reg===null&&S.adv<2)return'To register, you need an advisor. Professor Hale is in the Armstrong atrium Tuesdays and Thursdays, 11 to 6.';
@@ -314,7 +315,7 @@ const beep=(...f)=>Snd.seq(f.map(q=>69+12*Math.log2(q/440)),.09,.2,'pluck');
 let sndT=0,saidWas='',mvWas=0;
 function scene(){if(mode==='title'||!S||back==='title')return{place:'title',h:18.3,wk:2,mode:'play'};if(S.Y)return{place:'year',season:S.Y.t<14?'fall':S.Y.t<20?'winter':'spring',h:14,wk:week(),mode:'play'};
   const m=M(),near=(x,y)=>Math.hypot(S.x-x,S.y-y),mv=walkT>0&&walkT!==mvWas;mvWas=walkT;
-  return{place:inHall()?'dorm':isQuad()||S.map==='ath'?'out':isAsc(S.map)?'asc':S.map,h:S.min/60,wk:week(),mode,crowd:people.length,fair:S.map==='out'&&fairOn()&&S.min>=NOON&&S.y-WD.o('out')[1]<28,fest:S.map==='field'&&festOn()&&S.min>=NOON,fire:S.map==='asc'?near(65,54):99,diner:S.map==='asc2'?near(12,33):S.map==='asc'?Math.min(near(8,36),near(25,13),near(28,28)):99,moving:mode==='play'&&mv,surf:m.surf?m.surf(S.x|0,S.y|0):'tile',talk:C&&{tr:C.tr,part:C.part}}}
+  return{place:inHall()?'dorm':isQuad()||S.map==='ath'?'out':isAsc(S.map)?'asc':S.map,h:S.min/60,wk:week(),mode,crowd:people.length,fair:S.map==='out'&&fairOn()&&S.min>=NOON&&!!M().zoneAt(S.x,S.y)?.k&&M().zoneAt(S.x,S.y).k==='fair',fest:S.map==='field'&&festOn()&&S.min>=NOON,fire:S.map==='asc'?near(65,54):99,diner:S.map==='asc2'?near(12,33):S.map==='asc'?Math.min(near(8,36),near(25,13),near(28,28)):99,moving:mode==='play'&&mv,surf:m.surf?m.surf(S.x|0,S.y|0):'tile',talk:C&&{tr:C.tr,part:C.part}}}
 function hear(dt){if((sndT+=dt)<.09)return;sndT=0;Snd.update(scene());if(C&&C.said!==saidWas){saidWas=C.said;Snd.voice(C.s.id,C.said,C.cue)}else if(!C)saidWas=''}
 
 /* ---------- panels ---------- */
@@ -373,14 +374,14 @@ function makeContact(id,kind){const s=STU[id],d=D(id);d.kind=kind;d.c=kind==='la
 
 /* ---------- places you can use ---------- */
 const areaGot=a=>STU.reduce((n,s)=>n+(s.area===a&&S.st[s.id]?.r!=null?1:0),0),year2=a=>{const n=areaGot(a);return n?`, and ${n} ${n===1?'has':'have'} heard the gospel from you or a student you trained`:''};
-const AREA_SAY={qM:'Uptown apartments, and South Main and South College near Walnut and Collins',qT:'South Main Street, South College Avenue, South Campus Avenue',qP:'Hawks Landing, The Verge, The Commons, Oxford West, Talawanda Grove, and Church, Withrow and Sycamore streets',qL:'Level 27, The Annex, Miami Preserve'};
-const quadNote=k=>{const q=QUADS[k],n=q&&q.a.reduce((n,a)=>n+AREAS[a][2],0).toLocaleString()+' students',nm=a=>AREAS[a][0].replace(/ Hall$/,'');return k==='ath'?'Yager Stadium, Millett Hall and the teams':k==='out'?'Armstrong, King Library, Jane\'s house':k==='field'?'The big lawn across Patterson Avenue':
-  !q.off?`<b>${q.a.map(nm).sort().join(', ')}</b><br>${q.v==='goggin'?'Goggin Ice Center, ':q.v==='rec'?'The Rec Center, ':''}${n}`:AREA_SAY[k]?`${q.food?`<b>${q.food.map(f=>FOODS[f][0]).join(', ')}</b><br>`:''}${AREA_SAY[k]}, ${n}`:`${q.a.length} chapter houses, west of Tallawanda Road, ${n}`},quadName=a=>{const k=quadOf(a);return k==='out'?'':QUADS[k].n};
-const mapPic='<canvas id="cmap" width="720" height="760" role="img" aria-label="A map of campus. A red dot shows where you are."></canvas>';
+const AREA_SAY={qM:'Uptown apartments, and South Main and South College near Walnut and Collins',qT:'South Main Street, South College Avenue, South Campus Avenue',qP:'Hawks Landing, The Commons, Oxford West, Miami Preserve, Talawanda Grove, and Church, Withrow and Sycamore streets',qL:'The Verge, Level 27, The Annex'};
+const quadNote=k=>{const q=QUADS[k],n=q&&q.a.reduce((n,a)=>n+AREAS[a][2],0).toLocaleString()+' students',nm=a=>AREAS[a][0].replace(/ Hall$/,'');return k==='ath'?'Yager Stadium, Millett Hall and the teams':k==='out'?'The student center, Shriver, Upham Hall and Jane\'s house':k==='field'?'The big lawn across Patterson Avenue':
+  !q.off?`<b>${q.a.map(nm).sort().join(', ')}</b><br>${k==='qA'?'King Library, ':k==='qN'?'McKie Field, ':k==='qE'?'Farmer School of Business, tennis courts, ':q.v==='goggin'?'Goggin Ice Center, ':q.v==='rec'?'The Rec Center, ':''}${n}`:AREA_SAY[k]?`${q.food?`<b>${q.food.map(f=>FOODS[f][0]).join(', ')}</b><br>`:''}${AREA_SAY[k]}, ${n}`:`${q.a.length} chapter houses, between uptown and Tallawanda Road, ${n}`},quadName=a=>{const k=quadOf(a);return k==='out'?'':QUADS[k].n};
+const mapPic='<canvas id="cmap" width="720" height="801" role="img" aria-label="A map of campus. A red dot shows where you are."></canvas>';
 function busPanel(){const L=['out',...QK.filter(k=>!QUADS[k].off),'qM','qT','qG','qP','qL','field','ath'];panel(head('Campus bus')+`<p>Free with a student ID. A ride takes about 8 minutes, and you can always walk.</p>${btns(['cmap','See the campus map'])}<div class="opts bus">${L.map(k=>`<button class="wide" data-a="ride" data-id="${k}" ${k===S.map?'disabled':''}>${mapName(k)}${k===S.map?' (you are here)':''}<small>${quadNote(k)}</small></button>`).join('')}</div>`)}
 /* Where the player is on the whole campus, also from inside a building. */
-function spotOnMap(){if(outside())return[S.x,S.y];if(isAsc(S.map)){const o=WD.o('out');return[o[0]+37,o[1]+10]}if(inHall()){const a=HA[hallNo(S.map)],q=quadOf(a),b=q&&q!=='out'&&quadPlan(q).B.find(b=>b.a===a);if(b){const o=WD.o(q);return[o[0]+b.dx,o[1]+b.dy]}}
-  const d=M().doors.find(d=>isOut(d.to));if(d){const o=WD.o(d.to);return[o[0]+d.tx,o[1]+d.ty]}return null}
+function spotOnMap(){if(outside())return[S.x,S.y];if(isAsc(S.map)){const d=WD.place('ascS');return[d.x,d.y-3]}if(inHall()){const d=WD.door(HA[hallNo(S.map)]);if(d)return[d.x,d.y-1]}
+  const d=M().doors.find(d=>isOut(d.to));return d?[d.tx,d.ty]:null}
 function mapPanel(){const p=spotOnMap()||[null,null];panel(head('Campus map')+`<p>${p[0]!=null?'The red dot is you. You':'You'} can walk to any of it, or take the bus from any stop.</p>`+mapPic);campusMap($('cmap'),...p)}
 /* The small map stays in the corner on a computer. On a phone it is a Map button that opens and folds. */
 let miniOpen=0,miniKey='';function mini(){const b=$('mini'),p=mode==='play'&&!S.Y&&spotOnMap();b.hidden=!p;if(!p)return;const fold=touch()&&!miniOpen;b.classList.toggle('fold',fold);b.setAttribute('aria-label',fold?'Show the small map':touch()?'Hide the small map':'Small map. Open the campus map');if(fold)return;const k=p.map(v=>v.toFixed(1)).join();if(k===miniKey)return;miniKey=k;miniMap($('miniC'),...p)}
@@ -627,7 +628,7 @@ function skipPanel(){const o=[],b=(t,l,a,id)=>`<button class="wide" data-a="${a}
 /* Wait until it opens if you have to, and walk straight there. */
 function goTo(k){const st=k==='study'&&S.studies.find(t=>t.dow===dow()&&t.done!==S.day),e=k.startsWith('ev')&&evs().find(e=>'ev'+e.d===k);if(k==='study'?!st:k!=='dinner'&&!e)return closePanel();
   const from=st?18.5*60:e?e.from*60:17.5*60,g=Math.max(0,from-S.min),map=st?st.spot:!e||e.at==='dial'||e.at==='fair'?'out':e.at==='field'?'field':e.at==='pav'?'asc3':'asc';closePanel();if(g)spend(g,-g/20);if(S.map!==map){Snd.play('door');parkAll();S.map=map}
-  if(isOut(map)){const r=WD.RC[map];S.x=r[0]+r[2]/2;S.y=r[1]+r[3]/2;look()}
+  if(isOut(map)){const at=e?.at,p=map==='field'?mt(500,-265):at==='dial'?[WD.anchor('dial')[0]+.5,WD.anchor('dial')[1]+3]:(d=>[d.x+.5,d.y+2.8])(WD.place('ascS'));[S.x,S.y]=p;S.map=WD.at(...p);look();if(!canStand(S.x,S.y))nudge()}
   const m=M(),i=!st&&m.inter.find(q=>q.type===(e?e.at:'jhouse')&&(!q.rg||q.rg===map)),z=st&&(m.zones.find(z=>z.k===(map==='asc'?'shade':'L'))||m.zones[0]),x=i?i.x+(i.w/2|0):z.x+(z.w/2|0),y=i?i.y+i.h:z.y+(z.h/2|0);let b=[x,y],bd=1e9;for(let v=-4;v<=4;v++)for(let u=-4;u<=4;u++)if(!m.isSolid(x+u,y+v)&&!m.doors.some(d=>x+u>=d.x&&x+u<d.x+d.w&&y+v>=d.y&&y+v<d.y+d.h)&&u*u+v*v<bd){bd=u*u+v*v;b=[x+u,y+v]}
   S.x=b[0]+.5;S.y=b[1]+.8;path=[];goal=null;if(comp){comp.x=S.x;comp.y=S.y}populate(true);save();if(st)leadStudy(st);else use(i);hud()}
 function morning(){
@@ -660,7 +661,7 @@ function fixPlaces(){for(const id in S.st){const d=S.st[id],s=STU[id];if(!d.door
   for(const id of S.contacts){const d=S.st[id];if(d?.spot==='asc'&&d.z==='diner')d.spot='asc2'}
   const used=new Set;for(const id in S.st){const d=S.st[id],s=STU[id];if(!d.door||!s||s.home<0)continue;const L=hallDoors(ETH,d.door[0]),ok=L.some(k=>k.x===d.door[1]&&k.y===d.door[2]&&houseSide(k)===s.home%2);
     if(!ok){const o=L.filter(k=>houseSide(k)===s.home%2&&!used.has(d.door[0]+'.'+k.k)&&!(S.role==='student'&&s.home===S.house&&k.k===myK().k)),k=o[s.seat%o.length];d.door=[d.door[0],k.x,k.y];d.room=d.door[0]*100+k.k+1}const k=hallDoors(ETH,d.door[0]).find(k=>k.x===d.door[1]&&k.y===d.door[2]);used.add(d.door[0]+'.'+k.k)}
-  if(!S.Y&&!S.over&&inHall()&&!canStand(S.x,S.y)){const[x,y]=hallSpawn(hallNo(S.map),floorNo(S.map));S.x=x+1;S.y=y+.8}else if(!S.Y&&!S.over&&isAsc(S.map)&&(!S.asc3||!canStand(S.x,S.y))){S.x=ASC_AT.in[0]+.5;S.y=ASC_AT.in[1]+.8}else if(!S.Y&&!S.over&&outside()){if(!S.gw){const o=WD.o(S.map);S.x+=o[0];S.y+=o[1]}if(!canStand(S.x,S.y))nudge()}S.asc3=1;S.gw=1}
+  if(!S.Y&&!S.over&&inHall()&&!canStand(S.x,S.y)){const[x,y]=hallSpawn(hallNo(S.map),floorNo(S.map));S.x=x+1;S.y=y+.8}else if(!S.Y&&!S.over&&isAsc(S.map)&&(!S.asc3||!canStand(S.x,S.y))){S.x=ASC_AT.in[0]+.5;S.y=ASC_AT.in[1]+.8}else if(!S.Y&&!S.over&&outside()){if(S.gw!==2){const p=WD.stop(WD.has(S.map)?S.map:'out');S.x=p[0]+.5;S.y=p[1]+.8;S.map=WD.at(S.x,S.y)}if(!canStand(S.x,S.y))nudge()}S.asc3=1;S.gw=2}
 /* The ground moved under an old save: step to the nearest open spot. */
 function nudge(){let b=null,bd=1e9;for(let v=-12;v<=12;v++)for(let u=-12;u<=12;u++){const x=(S.x|0)+u+.5,y=(S.y|0)+v+.8,d=u*u+v*v;if(d<bd&&canStand(x,y)){bd=d;b=[x,y]}}if(b)[S.x,S.y]=b;else place()}
 /* Nobody lives in Wells Hall now. Whoever did, or met there, or slept there, has a new place. */
@@ -709,7 +710,7 @@ const A={mates,lead(b){leadDo(b.dataset.id,+b.dataset.s)},close:closePanel,skip:
     S.heat++;if(chance(S.permit?S.heat*CFG.RA_RISK:.6)){S.heat=0;S.knockBan=S.day+6;S.welcome=clamp(S.welcome-14,0,100);toast(S.permit?'The RA finds you. "People are complaining. I need you off the floor this week."':'The RA stops you. "Do you have permission to be doing this?" You do not.','bad');return save()}
     // whoever really lives behind this door, or a neighbour who heard the knock
     const p=STU.filter(s=>mapOf(s)===S.map&&open(s)),own=p.filter(s=>homeOf(s).d.k===i.k),L=own.length?own:p;if(!L.length||chance(.35))return toast('Nobody answers.');const q={id:pick(L).id,...q0};people.push(q);talk(q)},
-  ride(b){const k=b.dataset.id;closePanel();spend(8,0);const G=k==='out'?[43,29]:k==='field'?[3,16]:k==='ath'?[43,47]:[10,quadPlan(k).walks[0]];go(k,G[0],G[1])},
+  ride(b){const k=b.dataset.id;closePanel();spend(8,0);go(k)},
   gift(b){S.ride=b.dataset.id;save();toast('You have a '+RIDES[S.ride][0].toLowerCase()+' now. You ride it whenever you are outside, and it is more than twice as fast as walking.','good');closePanel();amPanel()},
   coke(){Snd.event('cafe');S.coke=week();spend(60,-16);closePanel();panel(`<h2>A coke at Skyline</h2><p>${pick(COKE)}</p>${btns(['close','Thank her','go'])}`);save()},
   dinner(){Snd.event('dinner');S.dinner=S.day;spend(120,5);pay(CFG.COST.dinner);const c=S.contacts.filter(id=>S.st[id].c!=='later');c.forEach(id=>{S.st[id].bond=Math.min(5,(S.st[id].bond||0)+1)});const p=STU.filter(s=>!(s.id in S.st)),n=[];for(let i=0;i<(c.length>4?2:1);i++){const s=p.splice(Math.random()*p.length|0,1)[0];makeContact(s.id,'warm');n.push(s.name)}panel(`<h2>Friday at Jane's</h2><p>${c.length?'Everyone you invited feels a little more at home.':'You are the only guest for the first hour, and then the doorbell rings.'} ${n.join(' and ')} came with a friend and stayed to do dishes.</p>${btns(['close','Good night, Jane','go'])}`);save()},
