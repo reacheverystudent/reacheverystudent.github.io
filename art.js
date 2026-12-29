@@ -100,7 +100,7 @@ function booth(m,x,y,i,face){ // a club's table at the Mega Fair. face: 0 looks 
   else if(face===1){cloth();who(X+1,Y+5);who(X+15,Y+6);sign(X+16,Y+28);m.block(x,y,2,2)}
   else{who(X+(face===2?-12:28),Y-7);cloth();sign(X+16,Y-13);m.block(x,y,2,1);m.block(face===2?x-1:x+2,y)}
   m.use('fair','Stop at the '+o[0].toLowerCase()+' table',x,y,2,1,{org:i})}
-/* Cook Field: east of campus, down the path. fest is Cook Field Day. */
+/* Cook Field: east of campus, across Patterson Avenue. fest is Cook Field Day. */
 function fieldMap(wk,fest){
   const m=new GameMap('field','Cook Field',58,32),g=m.g,r=rng(21),late=wk>=5;R(g,late?'#7fa04a':'#69a34c',0,0,m.w*T,m.h*T);
   for(let i=0;i<2400;i++)R(g,r()<.5?(late?'#728f40':'#5b9240'):(late?'#97b45c':'#83ba5e'),r()*m.w*T,r()*m.h*T,2,1);
@@ -113,7 +113,8 @@ function fieldMap(wk,fest){
   m.surf=(x,y)=>x<5&&y>14&&y<18||x>52&&y>20&&y<24?'brick':'grass';
   for(const[x,y]of[...Array(15)].map((_,i)=>[i%5,15+(i/5|0)]).concat([...Array(15)].map((_,i)=>[53+i%5,21+(i/5|0)]))){const a=x*T,b=y*T;R(g,'#b86a52',a,b,T,T);for(let j=0;j<4;j++){R(g,'#a05642',a,b+j*4+3,T,1);R(g,'#a05642',a+(j%2?4:12),b+j*4,1,3)}}
   R(g,'#5a3422',4*T,12*T+4,3,24);R(g,'#5a3422',7*T-3,12*T+4,3,24);label(g,'COOK FIELD',5.5*T,12*T);m.block(4,13,3,1);
-  m.doors.push({x:0,y:15,w:1,h:3,to:'out',tx:66,ty:28});addGate(m,'field','E','qE',[57,21,1,3],[55,19]);
+  
+  m.ways=[[1,16],[56,22]];signpost(m,55,19,mapName('qE'));
   // bleachers
   for(let k=0;k<4;k++){R(g,'#8d949f',18*T,3*T+k*9,22*T,8);R(g,'#c9ced6',18*T,3*T+k*9,22*T,3);R(g,'#5d636e',18*T,3*T+k*9+7,22*T,1)}m.block(18,3,22,3);
   const tent=(x,y,c,s)=>{const a=x*T,b=y*T;R(g,'rgba(30,40,10,.28)',a+2,b+44,62,6);for(const o of[2,59])R(g,'#e9e4da',a+o,b+14,3,32);for(let i=0;i<14;i++)R(g,i%4<2?c:shade(c,1.18),a+32-(i+1)*2.4,b-10+i*2,(i+1)*4.8,2);for(let i=0;i<8;i++)R(g,i%2?'#fff':c,a+i*8,b+18,8,6);R(g,'#2b1a24',a+12,b+34,40,12);R(g,'#f5efe8',a+13,b+35,38,5);R(g,c,a+13,b+40,38,5);if(s)label(g,s,a+32,b-24);m.block(x,y+1,4,2)};
@@ -137,7 +138,7 @@ function outMap(wk,fair){
   for(const k of path){const[x,y]=k.split(',').map(Number),X=x*T,Y=y*T;R(g,"#b86a52",X,Y,T,T);for(let j=0;j<4;j++){R(g,"#a05642",X,Y+j*4+3,T,1);R(g,"#a05642",X+(j%2?4:12),Y+j*4,1,3);R(g,"#c97f66",X+(x*5+y*3+j*7)%13,Y+j*4,3,2)}
     if(!path.has(x+','+(y-1)))R(g,"#e2d2bd",X,Y,T,2);if(!path.has(x+','+(y+1)))R(g,"#8d4a3a",X,Y+14,T,2);if(!path.has((x-1)+','+y))R(g,"#e2d2bd",X,Y,2,T);if(!path.has((x+1)+','+y))R(g,"#cdb9a2",X+14,Y,2,T)}
   // street
-  R(g,"#d8cbbb",0,33*T-6,m.w*T,6);R(g,"#5b5f69",0,33*T,m.w*T,5*T);for(let x=0;x<m.w*T;x+=28)R(g,"#f2d06b",x,35*T+4,16,2);m.block(0,33,m.w,5);m.block(36,33,3,5,0);R(g,'#e8e4dc',36*T-4,33*T,2,5*T);R(g,'#e8e4dc',39*T+2,33*T,2,5*T);for(let y=0;y<5*T;y+=10)R(g,'#f2efe8',36*T+2,33*T+y+2,44,5);
+  R(g,"#d8cbbb",0,33*T-6,m.w*T,6);R(g,"#5b5f69",0,33*T,m.w*T,5*T);for(let x=0;x<m.w*T;x+=28)R(g,"#f2d06b",x,35*T+4,16,2);R(g,'#e8e4dc',36*T-4,33*T,2,5*T);R(g,'#e8e4dc',39*T+2,33*T,2,5*T);for(let y=0;y<5*T;y+=10)R(g,'#f2efe8',36*T+2,33*T+y+2,44,5);
   // Armstrong
   let X=24*T,Y=1*T;R(g,"rgba(30,30,10,.25)",X-4,12*T+10,26*T+8,8);roof(g,X,Y+18,26*T,46);brick(g,X,Y+64,26*T,8*T+2-6);R(g,"#d8cbbb",X-1,12*T+4,26*T+2,8);
   for(let i=0;i<13;i++)if(i!==5&&i!==6&&i!==7){win(g,X+11+i*32,Y+76);win(g,X+11+i*32,Y+112)}for(let i=0;i<13;i+=2)if(i!==6){R(g,"#f3ece4",X+8+i*32,Y+30,16,16);for(let k=0;k<6;k++)R(g,"#59606e",X+8+i*32,Y+30-6+k,16,1);R(g,"#2f4a68",X+12+i*32,Y+34,8,10)}
@@ -158,12 +159,12 @@ function outMap(wk,fair){
   const busy=new Set();if(fair){let k=0;const B=(x,y,f)=>{for(let a=-1;a<3;a++)for(let b=-1;b<3;b++)busy.add((x+a)+','+(y+b));booth(m,x,y,k++,f)};
     for(const x of[24,27,30,33,40,43,46,49])B(x,13,0);for(const x of[24,27,30,40,43,46,49])B(x,16,1);for(const y of[20,23,26]){B(33,y,2);B(40,y,3)}
     for(const[a,b,n]of[[24,33,0],[41,51,1]])for(let i=0;i<(b-a)*T;i+=3)R(g,['#c8102e','#ffd35c','#fff','#2f8fd0'][(i/3|0)%4],a*T+i,10*T-6+Math.sin(i/14)*4,3,i%2?5:4)}
-  const spots=[[2,27],[8,27.4],[20,28],[24,20],[29,25.5],[33,27.4],[41,19],[53,17],[53,27],[23,9],[22,13.5],[1.5,31.5],[9,32],[17,32],[26,32],[34,32],[43,32],[51,32],[42,25],[32,22.5],[18,31.3],[1,14],[1,20],[52,6],[52,11],[22,4],[2,5],[8,6],[15,5],[55,20],[66.5,20],[64,31.3],[57,31.5],[62,32],[67,31.5],[58,14],[63,12],[67,8],[60,5],[55.5,14]];
+  const spots=[[2,27],[8,27.4],[20,28],[24,20],[29,25.5],[33,27.4],[41,19],[53,17],[53,27],[23,9],[22,13.5],[1.5,31.5],[9,32],[17,32],[26,32],[30,32],[48,32],[51,32],[42,25],[32,22.5],[18,31.3],[1,14],[1,20],[52,6],[52,11],[22,4],[2,5],[8,6],[15,5],[55,20],[66.5,20],[64,31.3],[57,31.5],[62,32],[67,31.5],[58,14],[63,12],[67,8],[60,5],[55.5,14]];
   spots.forEach(([x,y],i)=>{const X=x|0,Yy=y|0;if([...Array(3)].some((_,k)=>path.has((X+k-1)+','+Yy))||busy.has(X+','+Yy))return;m.trees.push({x:X*T+8,y:Yy*T+14,k:i});m.block(X,Yy)});
   if(wk>2)for(let i=0;i<wk*90;i++){const t=m.trees[r()*m.trees.length|0],L=LEAF[2+(r()*3|0)];R(g,L[r()*2|0],t.x-30+r()*60,t.y-6+r()*24,2,1)}
   for(const[x,y]of[[27,17],[41,17],[18,27],[30,27]])if(!path.has(x+','+y)&&!busy.has(x+','+y)){const X=x*T,Y=y*T;R(g,"#2b1a24",X,Y+2,28,10);R(g,"#8a5a34",X+1,Y+3,26,3);R(g,"#a8703f",X+1,Y+7,26,3);R(g,"#2b1a24",X+3,Y+12,2,3);R(g,"#2b1a24",X+23,Y+12,2,3);m.block(x,y,2,1)}
   for(const[x,y]of[[34,16],[40,16],[15,26],[9,26],[28,30],[42,30],[20,30],[50,26],[63,26]]){if(path.has(x+','+y)||busy.has(x+','+y))continue;const X=x*T+6,Y=y*T;R(g,"#2b1a24",X,Y-20,3,34);R(g,"#2b1a24",X-3,Y-28,9,10);R(g,"#ffe9a8",X-1,Y-26,5,6);R(g,"#2b1a24",X-2,Y+12,7,3);m.block(x,y);m.lights.push([X+1,Y-22,58,1])}
   if(!fair)for(const[x,w]of[[25,9],[41,8]])for(let i=0;i<w*T;i+=3){R(g,"#3f7d3b",x*T+i,13*T-5+(i%2),3,6);R(g,["#c8102e","#fff","#e2a32e"][i%3],x*T+i,13*T-6+(i%4),2,2)}
-  {const X=66*T,Y=26*T;R(g,'#5a3422',X+4,Y+6,3,26);R(g,'#5a3422',X+44,Y+6,3,26);label(g,'COOK FIELD >',X+24,Y)}m.doors.push({x:69,y:28,w:1,h:2,to:'field',tx:2,ty:16});
-  addGate(m,'out','N','qA',[53,0,3,1],[51,3]);addGate(m,'out','W','qS',[0,28,1,2],[3,30]);addGate(m,'out','S','qC',[36,37,3,1],[33,31]);busStop(m,44,31);
+  {const X=66*T,Y=26*T;R(g,'#5a3422',X+4,Y+6,3,26);R(g,'#5a3422',X+44,Y+6,3,26);label(g,'COOK FIELD >',X+24,Y)}
+  addGate(m,'out','N','qN',[53,0,3,1],[51,3]);addGate(m,'out','W','qA',[0,28,1,2],[3,30]);addGate(m,'out','S','qC',[36,37,3,1],[33,31]);m.ways.push([68,28]);busStop(m,44,31);
   if(fair){m.zone('fair','Mega Fair',24,14,28,2);m.zone('fair','Mega Fair',35,16,5,12)}m.zone('green','Campus green',0,12,69,20);m.lights.push([dx,11*T,70,1],[ex,23*T,50,1],[47.5*T,22*T,46,1],[60.8*T,22*T,60,1]);return m}

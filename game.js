@@ -2,7 +2,7 @@
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0],chance=p=>Math.random()<p;
-const KEY='reach-every-student-v2';let S=null,mode='title',db=null,docRef=null;
+const KEY='reach-every-student-v2',UPDATED='December 29, 2026 at 11:11 AM';let S=null,mode='title',db=null,docRef=null;
 
 /* ---------- the students (the same made-up 600 every game) ---------- */
 const shuffled=(L,seed)=>{const r=rng(seed),a=L.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -20,7 +20,7 @@ function sophomores(a,seed,ret,eth){const r=rng(seed+53),E=a.filter(s=>s.home>=0
 /* Everybody else at Miami. Hall and off-campus counts are the ones in AREAS, so all 16,240 students have a real place to live.
    First-years and sophomores live in the halls, because Miami asks them to; juniors and seniors live off campus. */
 function rest(a,seed,swap,ret){const r=rng(seed+31),tk=Object.keys(TYPES),tot=tk.reduce((s,k)=>s+TYPES[k].w,0),eth=HA[ETH],hall=[],off=[],n0=a.length;
-  AREAS.forEach((q,i)=>{if(i!==eth&&i<OLD_AREAS)for(let k=0;k<(i===SMALL?27:q[2]);k++)(q[1]===0?hall:off).push(i)});
+  AREAS.forEach((q,i)=>{if(i!==eth&&i<OLD_AREAS)for(let k=0;k<(i===SMALL?27:BORN[i]);k++)(q[1]===0||i===WELLS?hall:off).push(i)});
   for(const L of[hall,off])for(let i=L.length-1;i>0;i--){const j=r()*(i+1)|0;[L[i],L[j]]=[L[j],L[i]]}
   for(const s of a)s.area=s.home>=0?eth:(CLASS.indexOf(s.year)<2?hall:off).pop();
   const L="ABCDEFGHJKLMNPRSTWVYZ",N=MORE_NAMES.length;
@@ -28,7 +28,8 @@ function rest(a,seed,swap,ret){const r=rng(seed+31),tk=Object.keys(TYPES),tot=tk
     a.push({id:i,name:MORE_NAMES[r()*N|0]+' '+L[r()*L.length|0]+'.',home:-1,area:ar,major:r()*MAJORS.length|0,type:ty,look:[sk,sk>3?[0,1,6][r()*3|0]:r()*7|0,r()*5|0,r()*10|0,r()*5|0],year:CLASS[(on?0:2)+(r()<.52?0:1)]})}
   if(ret)sophomores(a,seed,ret,eth);
   const small=smallOnes().flatMap(i=>Array(AREAS[i][2]).fill(i));for(const s of a)if(s.area===SMALL)s.area=small.shift();joinUp(a,seed,swap);
-  const seat=AREAS.map(()=>0),hs={};for(const s of a){if(s.home>=0){s.seat=hs[s.home]=(hs[s.home]??-1)+1;continue}const h=hallAt(s.area),k=seat[s.area]++;if(h>=0){const n=PLANS_H[HN[h]].n;s.fl=1+k%n;s.seat=k/n|0}else s.seat=k}
+  const was=a.filter(s=>s.area===WELLS);was.forEach((s,i)=>{s.area=MOVED[i*37%MOVED.length]}); // Wells Hall's students get rooms in the other halls, after everybody already there
+  const seat=AREAS.map(()=>0),hs={},late=new Set(was);for(const s of a.filter(s=>!late.has(s)).concat(was)){if(s.home>=0){s.seat=hs[s.home]=(hs[s.home]??-1)+1;continue}const h=hallAt(s.area),k=seat[s.area]++;if(h>=0){const n=PLANS_H[HN[h]].n;s.fl=1+k%n;s.seat=k/n|0}else s.seat=k}
   return a}
 function enroll(n,ret=[],old,swap=1,soph=1){const a=roll(1809+(n-1)*97,old);for(const q of ret)Object.assign(a[q.id],{name:q.name,look:q.look,major:q.major,type:'found',year:CLASS[q.yr],home:-1,...(q.tm!=null?{tm:q.tm}:{})});STU.length=0;for(const s of rest(a,1809+(n-1)*97,swap,soph?ret:null))STU.push(s);klass=n}
 const homeName=s=>s.home>=0?HN[ETH]+', floor '+floorOf(s):(h=>h>=0?HN[h]+', floor '+s.fl:/commuters/.test(AREAS[s.area][0])?'Commutes from home':AREAS[s.area][1]===1?AREAS[s.area][0]+', lives off campus':'Lives off campus, '+AREAS[s.area][0].replace(/^(Uptown|North)/,m=>m.toLowerCase()))(hallAt(s.area));
@@ -55,7 +56,8 @@ function newGame(role,name,look,major,house,dorm){
   enroll(1);S={v:2,nv:3,asc3:1,n:1,len:CFG.DAYS,cls:role==='student'?1:0,ret:[],years:[],team:0,mate:{},heat:0,knockBan:-1,coke:-1,dinner:-1,cal:[],cash:CFG.BUDGET,permit:0,appt:-1,role,name,look,major,house,ev:[],evDay:0,grace:0,later:[],jane:0,janeDay:-1,day:0,min:0,en2:1,energy:100,weary:0,since:0,grades:75,welcome:60,prayN:0,rests:0,late:0,st:{},contacts:[],studies:[],adv:0,advDay:-1,reg:null,regDay:0,ban:-1,comp:null,surveyDay:-1,map:'out',x:0,y:0,dir:0,stats:{conv:0,full:0,due:0,ok:0,decided:0,sharerReach:0,sab:0},hist:[],shown:{},at:Date.now()};
   if(dorm!=null)S.dorm=dorm;S.min=startOfDay(0);place();S.energy=maxE();save();
 }
-function place(){if(S.role==='staff'){S.map='out';S.x=60.8;S.y=25;S.dir=0}else{S.map=homeId();const[x,y]=hallSpawn(myHall(),myFloor());S.x=x+1;S.y=y+.8;S.dir=0}clearCrowd()}
+const isOut=id=>WD.has(id);
+function place(){S.gw=1;if(S.role==='staff'){const o=WD.o('out');S.map='out';S.x=o[0]+60.8;S.y=o[1]+25;S.dir=0}else{S.map=homeId();const[x,y]=hallSpawn(myHall(),myFloor());S.x=x+1;S.y=y+.8;S.dir=0}clearCrowd()}
 const reached=()=>Object.values(S.st).filter(d=>d.r!=null).length;
 const members=()=>S.studies.flatMap(t=>t.m);const sharers=()=>S.contacts.filter(id=>S.st[id].sh);
 const followPct=()=>S.stats.due?Math.round(100*S.stats.ok/S.stats.due):null;
@@ -100,9 +102,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='ti
 /* ---------- maps and people on them ---------- */
 const maps={};let mapWk=-1,treeC={};
 const fairOn=()=>S&&S.day===6&&!S.over&&S.min<18*60,festOn=()=>S&&S.day===5&&!S.over&&S.min<18*60;
-function M(){const wk=S?week():6,mk=wk+(fairOn()?'f':'')+(festOn()?'c':'');if(mk!==mapWk){for(const k of['out','field','ath',...QK])delete maps[k];treeC={};mapWk=mk}const id=S&&mode!=='title'&&back!=='title'?S.map:'out';if(!maps[id]){const old=Object.keys(maps).filter(k=>k!=='out'&&k!=='asc');if(old.length>5)delete maps[old[0]]} // big pictures: keep only the last few
-  return maps[id]||(maps[id]=id==='out'?outMap(Math.min(wk,7),fairOn()):id==='field'?fieldMap(Math.min(wk,7),festOn()):isAsc(id)?ascMap(ascFloor(id)):id==='ath'?athMap(Math.min(wk,7)):QUADS[id]?quadMap(id,Math.min(wk,7)):hallMap(hallNo(id),floorNo(id)));}
-const outside=()=>S.map==='out'||S.map==='field'||S.map==='ath'||isQuad();let people=[],stamp='',path=[],goal=null;
+function M(){const wk=S?week():6,mk=wk+(fairOn()?'f':'')+(festOn()?'c':'');if(mk!==mapWk){treeC={};mapWk=mk;WD.reset(Math.min(wk,7),fairOn(),festOn())}const id=S&&mode!=='title'&&back!=='title'?S.map:'out';if(isOut(id))return WD;if(!maps[id]){const old=Object.keys(maps).filter(k=>k!=='asc');if(old.length>4)delete maps[old[0]]} // big pictures: keep only the last few
+  return maps[id]||(maps[id]=isAsc(id)?ascMap(ascFloor(id)):hallMap(hallNo(id),floorNo(id)));}
+const outside=()=>isOut(S.map);let people=[],path=[],goal=null;
+/* Outside, several parts of campus are in view at once, and each keeps its own crowd. as(k) works on one of them. */
+const as=(k,f)=>{const a=S.map;S.map=k;try{return f()}finally{S.map=a}},look=()=>{if(outside())WD.focus(S.x,S.y,cv.width/T/2,cv.height/T/2)},seen=(x,y)=>x*T>cam[0]-16&&x*T<cam[0]+cv.width+16&&y*T>cam[1]-8&&y*T<cam[1]+cv.height+34;
 const NOON=12*60,WIN=[[NOON,17*60,'12:00 to 5:00 PM'],[17*60,24*60,'5:00 PM to midnight']]; // mornings are for planning, afternoons for students, evenings for studies and events
 const spotName=d=>isAsc(d.spot)?'Armstrong, '+({shade:'Shade Family Room',diner:'Pulley Diner',commons:'the Commons'}[d.z]):placeName(d.spot);
 const placeName=id=>{const h=hallNo(id),n=HN[h].replace(/ Hall$/,'');return floorNo(id)===1?n+' lobby':n+' floor '+floorNo(id)+' lounge'};
@@ -111,8 +115,10 @@ function freeTile(m,z){for(let i=0;i<60;i++){const x=z.x+(Math.random()*z.w|0),y
 const janeIn=()=>S.n>=4?dow()===1||dow()===3:dow()!==6; // from year four she comes in Tuesdays and Thursdays
 /* Who is in the room. People stay where they are. As the day goes on a few leave and a few arrive, and you see them walk to and from the doors.
    Each room is remembered for the day, so going out and coming back finds the same people. With quiet set, nobody is watching (a new room, a skipped hour). */
-let rooms={},block=-1;
-const clearCrowd=()=>{people=[];stamp='';rooms={}};
+let rooms={},stamps={},blocks={};
+const clearCrowd=()=>{people=[];stamps={};rooms={}};
+/* Put these rooms away until somebody comes back. */
+const park=L=>{for(const k of L){if(rooms[k])rooms[k].people=people.filter(p=>p.rg===k);people=people.filter(p=>p.rg!==k);delete stamps[k]}},parkAll=()=>{park(Object.keys(stamps));people=[]};
 const gone=p=>p.bye||p.wait>0&&!p.out; // on their way after a talk with you, or not through the door yet
 const keyOf=p=>p.mate||(p.adv?'adv':p.jane?'jane':p.id);
 function roomSize(h){let n;
@@ -127,45 +133,52 @@ function expected(m){const a=[];
     if(janeIn()&&S.min>=9*60&&S.min<18.5*60)at({jane:1,id:-2},...ASC_AT.jane,JANE_LOOK)}
   return a}
 /* Ways out of a room: its doors, the elevator, and a student's own hall. */
-function exits(p){const m=M(),a=m.doors.map(d=>[d.x+(d.w>1?Math.random()*d.w|0:0),d.y+(d.h>1?Math.random()*d.h|0:0)]);
+function exits(p){const m=M(),o=outside(),a=m.doors.filter(d=>!o||d.rg===S.map).map(d=>[d.x+(d.w>1?Math.random()*d.w|0:0),d.y+(d.h>1?Math.random()*d.h|0:0)]);
+  if(o){for(const i of m.inter)if(i.rg===S.map&&(/library|food/.test(i.type)||i.off!=null))a.push([i.x,i.y]);a.sort(()=>Math.random()-.5);return a.slice(0,4).concat(WD.reg(S.map).ways.map(([x,y])=>[x,y,1]).sort(()=>Math.random()-.5))}
   if(isAsc(S.map)){const l=m.inter.find(i=>i.type==='lift');a.push([l.x,l.y+1])}
   if(inHall()){const s=STU[p.id],own=s&&mapOf(s)===S.map&&homeOf(s).d,l=m.inter.find(i=>i.type==='elevator');if(own){const[a,b]=DOORSIDE[own.s];return[[own.x+a|0,Math.floor(own.y+b)]]}a.push([l.x,l.y+1])}
-  if(S.map==='out')a.push([1,29],[68,30]);return a.sort(()=>Math.random()-.5)}
-function leave(p,quiet,wait=0){if(p.out)return;if(!quiet)for(const[x,y]of exits(p)){const r=bfs(x,y,p);if(r){p.out=1;p.ct=0;p.go=null;p.go2=r;p.wait=wait;return}}
+  return a.sort(()=>Math.random()-.5)}
+function leave(p,quiet,wait=0){return p.rg&&p.rg!==S.map?as(p.rg,()=>leaving(p,quiet,wait)):leaving(p,quiet,wait)}
+function leaving(p,quiet,wait){if(p.out)return;if(!quiet)for(const[x,y,w]of exits(p)){const r=bfs(x,y,p);if(r){p.out=1;p.way=w;p.ct=0;p.go=null;p.go2=r;p.wait=wait;return}}
   people=people.filter(q=>q!==p)}
 function arrive(p,quiet,wait=0){const m=M();if(p.hx==null){const t=freeTile(m,p.z);if(!t)return;[p.hx,p.hy]=t;p.dir=Math.random()*4|0;p.t=Math.random()*4}
   p.x=p.hx;p.y=p.hy;p.go2=null;
-  if(!quiet)for(const[x,y]of exits(p)){if(near(x+.5,y+.8,2.5)||m.isSolid(x,y))continue;const r=bfs(p.hx|0,p.hy|0,{x:x+.5,y:y+.8});if(r){p.x=x+.5;p.y=y+.8;p.go2=r;p.wait=wait;break}}
+  p.rg=S.map;let came=quiet;if(!quiet)for(const[x,y,w]of exits(p)){if(near(x+.5,y+.8,2.5)||m.isSolid(x,y)||w&&seen(x,y))continue;const r=bfs(p.hx|0,p.hy|0,{x:x+.5,y:y+.8});if(r){p.x=x+.5;p.y=y+.8;p.go2=r;p.wait=wait;p.from=w;came=1;break}}
+  if(!came&&!p.ct&&outside()&&seen(p.x,p.y))return; // nobody appears out of thin air
   people.push(p)}
 function populate(quiet){
-  const half=[S.day,S.min/30|0,S.map].join();if(half===stamp)return;
-  let fresh=false;const now_=S.min/90|0;
-  if(!stamp.endsWith(','+S.map)||+stamp.split(',')[0]!==S.day){const r=rooms[S.map];quiet=true;if(r&&r.day===S.day){people=r.people.filter(p=>!p.out);for(const p of people)if(p.go2){p.x=p.hx;p.y=p.hy;p.go2=null}block=r.block}else{people=[];fresh=true}}
-  stamp=half;const m=M(),want=expected(m),have=new Map(people.map(p=>[keyOf(p),p]));
+  if(!outside())return crowdUp(quiet);look();const gone_=Object.keys(stamps).filter(k=>!WD.live.includes(k));if(gone_.length)park(gone_);let n=0;for(const k of WD.live)if(!stamps[k]||quiet||!n)n+=as(k,()=>crowdUp(quiet))||0} // the half hour turns over in one part of campus at a time
+function crowdUp(quiet){
+  const K=S.map,half=[S.day,S.min/30|0,K].join();if(half===stamps[K])return;
+  const others=people.filter(p=>p.rg!==K);people=people.filter(p=>p.rg===K);let fresh=false,block=blocks[K]??-1;const now_=S.min/90|0;
+  if(!stamps[K]||+stamps[K].split(',')[0]!==S.day){const r=rooms[K];quiet=true;if(r&&r.day===S.day){people=r.people.filter(p=>!p.out&&!others.some(q=>q.id===p.id&&q.id>=0));for(const p of people)if(p.go2){p.x=p.hx;p.y=p.hy;p.go2=null}block=r.block}else{people=[];fresh=true}}
+  stamps[K]=half;const m=M(),want=expected(m),have=new Map(people.map(p=>[keyOf(p),p])),zones=m===WD?WD.reg(K).zones:m.zones;
   for(const p of people.slice()){const w=want.some(w=>keyOf(w)===keyOf(p));if(p.id===S.comp)people=people.filter(q=>q!==p);else if((p.ct||p.look)&&!w)leave(p,quiet,Math.random()*6)}
   for(const p of people)if(p.z&&!p.go2&&m.isSolid(p.x|0,p.y|0)){const t=freeTile(m,p.z),r=t&&bfs(t[0]|0,t[1]|0,p);if(r){[p.hx,p.hy]=t;p.go=null;p.wait=0;p.go2=r}} // a tree or a table went up where they stood
   for(const w of want){const p=have.get(keyOf(w));if(p&&people.includes(p)){if(p.bye)continue;if(p.out||w.ct&&!p.ct){p.out=0;p.ct=w.ct;if(w.z&&p.z?.k!==w.z.k||p.go2){p.z=w.z;const t=w.look?[w.x,w.y]:freeTile(m,w.z)||[p.hx,p.hy];[p.hx,p.hy]=t;p.go=null;p.wait=0;p.go2=quiet?null:bfs(t[0]|0,t[1]|0,p);if(!p.go2){p.x=t[0];p.y=t[1]}}}}else arrive(w,quiet,Math.random()*4)}
-  {const crowd=people.filter(p=>!p.ct&&!p.look&&!p.out),n=roomSize(S.min/60),steps=fresh?0:Math.max(0,now_-block);block=now_; // empty places fill every half hour
+  {const crowd=people.filter(p=>!p.ct&&!p.look&&!p.out),n=roomSize(S.min/60),steps=fresh?0:Math.max(0,now_-block);block=blocks[K]=now_; // empty places fill every half hour
     // the longer it has been, the more of them have moved on
     const go_=Math.max(crowd.length-n,fresh?0:Math.round(crowd.length*(1-(1-TURNOVER)**steps)));
     crowd.map(p=>[Math.random()-(S.st[p.id]?.talk===S.day||S.st[p.id]?.r!=null?.6:0)+(near(p.x,p.y,4)&&!quiet?1:0),p]).sort((a,b)=>a[0]-b[0]).slice(0,go_).forEach(([,p])=>leave(p,quiet,Math.random()*20));
-    const zs=m.zones.filter(z=>!isAsc(S.map)||z.k!=='office'&&z.k!=='theater'),here=new Set(people.map(p=>p.id));
+    const zs=zones.filter(z=>!isAsc(S.map)||z.k!=='office'&&z.k!=='theater'),here=new Set(people.concat(others).map(p=>p.id));
     const pool=STU.filter(s=>{if(here.has(s.id)||s.id===S.comp)return false;const d=S.st[s.id];if(d&&(d.c&&d.c!=='cold'||d.cool>S.day||d.talk===S.day))return false;if(d?.r!=null&&chance(.7))return false;
       if(isAsc(S.map))return s.home<0||chance(.18);if(S.map==='ath')return inAth(s.tm);if(isQuad())return QUADS[S.map].a.includes(s.area)||s.tm!=null&&TEAMS[s.tm][3]===QUADS[S.map].v&&chance(.3)||S.map==='qC'&&suiteHall(s.area).endsWith('Hall')&&chance(.1)||chance(.02);if(outside())return chance(.06);if(floorNo(S.map)===1&&suiteHall(s.area)===HN[hallNo(S.map)])return chance(.08);if(floorNo(S.map)===1)return s.area===HA[hallNo(S.map)]&&(mapOf(s)===S.map||chance(.35));return mapOf(s)===S.map});
-    for(let i=people.filter(p=>!p.ct&&!p.look&&!p.out).length;i<n&&pool.length;i++){const s=pool.splice(Math.random()*pool.length|0,1)[0];let z=pick(zs);if(S.map==='ath')z=m.zones.find(q=>q.k===TEAMS[s.tm][3])||z;if(inHall()&&chance(.5))z=m.zones.find(q=>q.k===(mapOf(s)===S.map?'AB'[s.home>=0?s.home%2:homeOf(s).d.x>m.w/2?1:0]:'L'))||z;arrive({id:s.id,z},quiet,Math.random()*20)}}
-  rooms[S.map]={day:S.day,block,people}}
+    for(let i=people.filter(p=>!p.ct&&!p.look&&!p.out).length;i<n&&pool.length;i++){const s=pool.splice(Math.random()*pool.length|0,1)[0];let z=pick(zs);if(S.map==='ath')z=zones.find(q=>q.k===TEAMS[s.tm][3])||z;if(inHall()&&chance(.5))z=m.zones.find(q=>q.k===(mapOf(s)===S.map?'AB'[s.home>=0?s.home%2:homeOf(s).d.x>m.w/2?1:0]:'L'))||z;arrive({id:s.id,z},quiet,Math.random()*20)}}
+  rooms[K]={day:S.day,block,people};for(const p of people)p.rg=K;people=others.concat(people);return 1}
 const TURNOVER=.4; // share of a room that moves on every hour and a half
 const canUp=(f,h=ETH)=>f===1||S.permit||S.role==='student'&&h===myHall()&&f===myFloor()||S.contacts.some(id=>STU[id].area===HA[h]);
-function go(to,x,y){if(to!=='field'&&S.map!=='field')Snd.play(isAsc(to)||isAsc(S.map)?'bigdoor':'door');if(rooms[S.map])rooms[S.map].people=people;S.map=to;S.x=x+.5;S.y=y+.8;path=[];goal=null;people=[];stamp='';populate();if(comp)comp.x=S.x,comp.y=S.y;const n=M().name;if(to!=='out')toast(to==='field'&&!festOn()?'Cook Field, east of campus':n);if(isQuad(to)&&!S.shown.quad){S.shown.quad=1;panel(`<h2>${n}</h2><p>${QUADS[to].sub||'There is a whole campus out here.'}</p>${janeSays("Every one of these buildings is full of students, hon, and every one of 'em has a name. The signs point to the next quad, and the bus will take you anywhere.")}${btns(['close','Start walking','go'])}`)}
-  if(to==='ath'&&!S.shown.ath){S.shown.ath=1;panel(`<h2>The athletic fields</h2><p>Sixteen varsity teams, and about ${TEAMS.reduce((n,t)=>n+t[1],0)} athletes. They eat together, travel together and practice together.</p>${janeSays("A team is a family, hon, and you don't just walk into somebody's family. Get to know one of 'em. Disciple that one, and let them bring you home for supper.")}${btns(['close','Start walking','go'])}`)}}
+function go(to,x,y){if(to!=='field'&&S.map!=='field')Snd.play(isAsc(to)||isAsc(S.map)?'bigdoor':'door');parkAll();if(isOut(to)){const o=WD.o(to);x+=o[0];y+=o[1]}S.map=to;S.x=x+.5;S.y=y+.8;path=[];goal=null;populate(true);if(comp)comp.x=S.x,comp.y=S.y;const n=M().name;if(to!=='out')toast(to==='field'&&!festOn()?'Cook Field, east of campus':n);arrived(to)}
+/* The first time you set foot somewhere new, Jane has something to say. */
+function arrived(to){const n=isQuad(to)?QUADS[to].n:'';if(isQuad(to)&&!S.shown.quad){S.shown.quad=1;panel(`<h2>${n}</h2><p>${QUADS[to].sub||'There is a whole campus out here.'}</p>${janeSays("Every one of these buildings is full of students, hon, and every one of 'em has a name. You can walk to all of it, and the bus will take you anywhere faster.")}${btns(['close','Start walking','go'])}`)}
+  else if(to==='ath'&&!S.shown.ath){S.shown.ath=1;panel(`<h2>The athletic fields</h2><p>Sixteen varsity teams, and about ${TEAMS.reduce((n,t)=>n+t[1],0)} athletes. They eat together, travel together and practice together.</p>${janeSays("A team is a family, hon, and you don't just walk into somebody's family. Get to know one of 'em. Disciple that one, and let them bring you home for supper.")}${btns(['close','Start walking','go'])}`)}}
 let comp=null;function setComp(){comp=S.comp!=null?{id:S.comp,x:S.x,y:S.y,dir:0,mv:0}:null}
 
 /* ---------- walking ---------- */
 const keys={};let walkT=0;
 const solidAt=(x,y)=>M().isSolid(Math.floor(x),Math.floor(y));
 const canStand=(x,y)=>!solidAt(x-.3,y-.12)&&!solidAt(x+.3,y-.12)&&!solidAt(x-.3,y+.12)&&!solidAt(x+.3,y+.12);
-function bfs(tx,ty,from=S){const m=M(),W=m.w,s=(from.y|0)*W+(from.x|0),t=ty*W+tx;if(s===t)return[];const prev=new Int32Array(W*m.h).fill(-1),q=[s];prev[s]=s;
-  for(let i=0;i<q.length;i++){const c=q[i];if(c===t)break;const x=c%W,y=c/W|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+a,ny=y+b,n=ny*W+nx;if(!m.isSolid(nx,ny)&&prev[n]<0){prev[n]=c;q.push(n)}}}
+function bfs(tx,ty,from=S){const m=M(),W=m.w,s=(from.y|0)*W+(from.x|0),t=ty*W+tx;if(s===t)return[];const far=m===WD?85:1e9,fx=from.x|0,fy=from.y|0;if(Math.abs(tx-fx)>far||Math.abs(ty-fy)>far)return null;const prev=new Int32Array(W*m.h).fill(-1),q=[s];prev[s]=s;
+  for(let i=0;i<q.length;i++){const c=q[i];if(c===t)break;const x=c%W,y=c/W|0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+a,ny=y+b,n=ny*W+nx;if(nx>=0&&nx<W&&prev[n]===-1&&Math.abs(nx-fx)<=far&&Math.abs(ny-fy)<=far&&!m.isSolid(nx,ny)){prev[n]=c;q.push(n)}}}
   if(prev[t]<0)return null;const out=[];for(let c=t;c!==s;c=prev[c])out.unshift([c%W+.5,(c/W|0)+.7]);return out}
 function walkTo(tx,ty){ // nearest open tile to the one tapped
   const m=M();let b=null,bd=1e9;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const x=tx+i,y=ty+j;if(m.isSolid(x,y))continue;const d=i*i+j*j*1.05+(j<0?.3:0);if(d<bd){const p=bfs(x,y);if(p){bd=d;b=p}}}
@@ -178,7 +191,7 @@ function nearPerson(){let b=null,bd=1.7;for(const p of people){if(gone(p))contin
 /* Stopped by a corner: slide sideways into a gap close by, like the aisles and steps in Wilks. */
 function slip(vx,vy,sp){const h=Math.abs(vx)>=Math.abs(vy),dx=h?Math.sign(vx)*.35:0,dy=h?0:Math.sign(vy)*.35;for(let o=.05;o<=.8;o+=.05)for(const s of[1,-1]){const x=S.x+(h?0:s*o),y=S.y+(h?s*o:0);if(canStand(x,y)&&canStand(x+dx,y+dy)){const m=Math.min(sp,o)*s;if(!canStand(S.x+(h?0:m),S.y+(h?m:0)))continue;h?S.y+=m:S.x+=m;return true}}return false}
 function step(dt){
-  if(mode!=='play')return;let vx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),vy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);let sp=7.2*dt*(S.ride&&outside()?1.8:1);
+  if(mode!=='play')return;let vx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),vy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);let sp=7.2*dt*(S.ride&&outside()?2.3:1);
   if(stick?.on){vx=stick.vx;vy=stick.vy;sp*=Math.min(1,Math.hypot(vx,vy))}
   if(vx||vy){path=[];goal=null;const l=Math.hypot(vx,vy);vx/=l;vy/=l}
   let moved=false;
@@ -188,13 +201,14 @@ function step(dt){
   if(moved){walkT+=dt;const a=S.min|0;S.min+=dt*2;if((S.min|0)!==a)ticked()}else walkT=0;
   if(comp){const d=Math.hypot(S.x-comp.x,S.y-comp.y);if(d>1.2){const k=Math.min(sp,d-1.1)/d;comp.dir=Math.abs(S.x-comp.x)>Math.abs(S.y-comp.y)?(S.x>comp.x?2:3):S.y>comp.y?0:1;comp.x+=(S.x-comp.x)*k;comp.y+=(S.y-comp.y)*k;comp.mv+=dt}else comp.mv=0}
   for(const p of people.slice()){
-    if(p.go2){if(p.wait>0){if(!p.out||p.bye||!near(p.x,p.y,2.2))p.wait-=dt;p.mv=0;continue}if(!p.out&&near(p.x,p.y,1.6)&&(p.hold=(p.hold||0)+dt)<4){p.mv=0;continue}
-      const q=p.go2[0];if(!q){p.go2=null;p.mv=0;p.t=2+Math.random()*5;if(p.out)people=people.filter(o=>o!==p);continue}
+    if(p.go2){if(p.wait>0){if(!p.out||p.bye||!near(p.x,p.y,2.2))p.wait-=dt;p.mv=0;if(p.wait<=0&&!p.out&&p.from&&seen(p.x,p.y))p.wait=.5;continue}if(!p.out&&near(p.x,p.y,1.6)&&(p.hold=(p.hold||0)+dt)<4){p.mv=0;continue}
+      const q=p.go2[0];if(!q){p.go2=null;p.mv=0;p.t=2+Math.random()*5;if(p.out&&!(p.way&&seen(p.x,p.y)))people=people.filter(o=>o!==p);continue}
       const dx=q[0]-p.x,dy=q[1]-p.y,l=Math.hypot(dx,dy),v=dt*2.6;if(l<=v){p.x=q[0];p.y=q[1];p.go2.shift()}else{p.x+=dx/l*v;p.y+=dy/l*v}
       if(l>.05)p.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):dy>0?0:1;p.mv=(p.mv||0)+dt;continue}
     p.t-=dt;if(p.t<0&&!p.look){if(p.go){p.go=null;p.t=2+Math.random()*6}else{const x=p.hx+Math.random()*5-2.5,y=p.hy+Math.random()*3-1.5;if(!p.ct&&canStand(x,y)&&!inWay(M(),x|0,y|0)&&M().zoneAt(x,y)?.k===p.z?.k&&canStand((x+p.x)/2,(y+p.y)/2)&&canStand(x*.25+p.x*.75,y*.25+p.y*.75)&&canStand(x*.75+p.x*.25,y*.75+p.y*.25))p.go=[x,y];p.t=3}}
     if(p.go&&!near(p.x,p.y,1.6)){const dx=p.go[0]-p.x,dy=p.go[1]-p.y,l=Math.hypot(dx,dy);if(l<.1)p.go=null;else{p.x+=dx/l*dt*1.6;p.y+=dy/l*dt*1.6;p.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):dy>0?0:1;p.mv=(p.mv||0)+dt}}else p.mv=0}
   for(const d of M().doors)if(S.x>=d.x&&S.x<d.x+d.w&&S.y>=d.y&&S.y<d.y+d.h){go(d.to,d.tx,d.ty);break}
+  if(outside()){const k=WD.at(S.x,S.y);if(k!==S.map){S.map=k;save()}else if(isQuad(k)&&!S.shown.quad||k==='ath'&&!S.shown.ath){const r=WD.RC[k];if(S.x>r[0]+2&&S.y>r[1]+2&&S.x<r[0]+r[2]-2&&S.y<r[1]+r[3]-2)return arrived(k)}}
   if(goal&&!path.length){const g=goal;goal=null;if(g.p?near(g.p.x,g.p.y,2.4):true)g.p?talk(g.p):use(g.i)}
   if(S.am!==S.day&&S.min<NOON)return amPanel();
   populate();
@@ -231,21 +245,21 @@ function wayOut(m,under,top,low){const D=m.doors.filter(d=>!d.stair),W=cv.width,
   if(under||mode!=='play')return;const L=(D.length?D:m.inter.filter(i=>i.type==='lift'||i.type==='elevator'||i.type==='stairs'&&/down/.test(i.label))).map(d=>[d.x+d.w/2,d.y+d.h/2]).sort((a,b)=>Math.hypot(a[0]-S.x,a[1]-S.y)-Math.hypot(b[0]-S.x,b[1]-S.y))[0];if(!L)return;
   const x=L[0]*T-cam[0],y=L[1]*T-cam[1];if(x>4&&x<W-4&&y>top&&y<low)return;const ex=clamp(x,26,W-26)|0,ey=clamp(y,top+70/sc,low-(touch()?95:50)/sc)|0,a=Math.round(Math.atan2(y-ey,x-ex)/Math.PI*2)*Math.PI/2;label(cx,D.length?'EXIT':'WAY DOWN',ex,ey-8,'#fff',G);arrow(ex,ey+10,a)}
 function draw(dt){tm+=dt;const m=M(),W=cv.width,H=cv.height,title=!S||mode==='title'||mode==='panel'&&back==='title';let px,py;
-  if(title){px=(30+Math.sin(tm*.07)*9)*T;py=13*T}else{px=S.x*T;py=S.y*T+(mode==='talk'?H*.2:0)}
+  if(title){const o=WD.o('out');px=(o[0]+30+Math.sin(tm*.07)*9)*T;py=(o[1]+13)*T;WD.focus(px/T,py/T,W/T/2,H/T/2)}else{px=S.x*T;py=S.y*T+(mode==='talk'?H*.2:0)}
   const mw=m.w*T,mh=m.h*T,hud=title?0:(touch()?hudH+44:122)/sc,foot=title?0:mode==='talk'?H*.4:(touch()?document.body.classList.contains('side')?70:130:40)/sc;
   cam=[mw<W?-(W-mw)/2|0:clamp(px-W/2,0,mw-W)|0,mh+hud+foot<H?-((H-mh+hud-foot)/2)|0:clamp(py-H/2-(title?0:44/sc),-hud,mh-H+foot)|0];
-  cx.fillStyle='#2b1620';cx.fillRect(0,0,W,H);cx.drawImage(m.c,-cam[0],-cam[1]);
+  cx.fillStyle='#2b1620';cx.fillRect(0,0,W,H);m===WD?WD.draw(cx,cam,W,H):cx.drawImage(m.c,-cam[0],-cam[1]);
   if(!title&&!outside())wayOut(m,1);
   if(m.fires)for(const[x,y]of m.fires)for(let i=0;i<9;i++){const h=5+Math.abs(Math.sin(tm*7+i*2.1))*9;cx.fillStyle=['#ff8a2b','#ffc94d','#e2451f'][i%3];cx.fillRect(x-cam[0]+i*2,y-cam[1]+12-h|0,2,h|0)}
   if(!title&&S.role==='student'&&S.map===homeId()){const k=myK(),X=k.x*T-cam[0],Y=k.y*T-cam[1]-19+Math.sin(tm*3)*1.5|0;cx.fillStyle='#2b1a24';cx.fillRect(X+3,Y,10,9);cx.fillStyle='#f2b632';cx.fillRect(X+4,Y+1,8,4);cx.fillRect(X+6,Y+5,4,3)}
   if(!title&&inHall())for(const id of S.contacts){const k=atDoor(S.st[id]);if(k&&hallId(k[3]??ETH,k[0])===S.map&&S.st[id].r==null){const X=k[1]*T-cam[0],Y=k[2]*T-cam[1]-20+Math.sin(tm*4+k[1])*1.5|0;cx.fillStyle='#2b1a24';cx.fillRect(X+4,Y,8,10);cx.fillStyle='#f2b632';cx.fillRect(X+5,Y+1,6,8);cx.fillStyle='#2b1a24';cx.fillRect(X+7,Y+2,2,4);cx.fillRect(X+7,Y+7,2,1)}}
   const list=[];if(!title){for(const p of people){if(p.wait>0&&!p.out)continue;const d=S.st[p.id];list.push({y:p.y,f:()=>person(p.look||STU[p.id].look,p.x,p.y,p.dir,p.mv,p.look?((p.jane?S.janeDay!==S.day:p.mate?S.mate[p.mate]!==week():S.advDay!==S.day)?'adv':null):p.ct?(d.due&&!d.missed?'due':ours(d)?d.met===S.day?'done':'mine':'ok'):d?.r!=null?'done':null)})}
     if(comp)list.push({y:comp.y,f:()=>person(STU[comp.id].look,comp.x,comp.y,comp.dir,comp.mv)});list.push({y:S.y,f:()=>person(S.look,S.x,S.y,S.dir,walkT)});if(S.ride&&outside())list.push({y:S.y+.01,f:()=>drawRide()})}
-  else for(let i=0;i<13;i++){const s=STU[i*19+3],r=i%2?1:-1,sp=.6+i%4*.18,x=((i*4.7+tm*sp*r)%54+54)%54,y=i%3?28.4+(i%4)*.35:14.5+(i%4)*.3;list.push({y,f:()=>person(s.look,x,y,r>0?2:3,tm+i)})}
+  else for(let i=0;i<13;i++){const s=STU[i*19+3],r=i%2?1:-1,sp=.6+i%4*.18,x=((i*4.7+tm*sp*r)%54+54)%54,y=WD.o('out')[1]+(i%3?28.4+(i%4)*.35:14.5+(i%4)*.3);list.push({y,f:()=>person(s.look,WD.o('out')[0]+x,y,r>0?2:3,tm+i)})}
   for(const t of m.trees){const c=treeC[t.k]||(treeC[t.k]=tree(t.k,Math.min(S?week():6,7)));list.push({y:t.y/T,f:()=>{const X=t.x-cam[0],Y=t.y-cam[1];if(X<-24||X>W+24||Y<-10||Y>H+54)return;cx.fillStyle='rgba(30,30,10,.25)';cx.fillRect(X-13,Y-2,26,5);const near=!title&&S.y<t.y/T&&S.y>t.y/T-2.6&&Math.abs(S.x-t.x/T)<1.1;cx.globalAlpha=near?.55:1;cx.drawImage(c,X-20|0,Y-49|0);cx.globalAlpha=1}})}
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
-  const h=title?18.6:S.min/60,out=m.id==='out'||m.id==='field'||m.id==='ath'||m.id[0]==='q',dk=clamp((h-17.5)/3.2,0,1)*(out?1:.35);
-  if(dk>0){cx.globalCompositeOperation='multiply';const a=dk<.5?[255-dk*30,232-dk*120,214-dk*120]:[240-(dk-.5)*300,172-(dk-.5)*130,154+(dk-.5)*70];cx.fillStyle=`rgb(${a.map(v=>v|0)})`;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';cx.globalAlpha=dk;for(const[x,y,r]of m.lights)cx.drawImage(glow,x-r-cam[0],y-r-cam[1],r*2,r*2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
+  const h=title?18.6:S.min/60,out=m===WD,dk=clamp((h-17.5)/3.2,0,1)*(out?1:.35);
+  if(dk>0){cx.globalCompositeOperation='multiply';const a=dk<.5?[255-dk*30,232-dk*120,214-dk*120]:[240-(dk-.5)*300,172-(dk-.5)*130,154+(dk-.5)*70];cx.fillStyle=`rgb(${a.map(v=>v|0)})`;cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';cx.globalAlpha=dk;for(const[x,y,r]of m.lights)if(x+r>cam[0]&&x-r<cam[0]+W&&y+r>cam[1]&&y-r<cam[1]+H)cx.drawImage(glow,x-r-cam[0],y-r-cam[1],r*2,r*2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
   if(!title&&!outside())wayOut(m,0,hud,H-foot);
   if(path.length&&mode==='play'){const[x,y]=path[path.length-1];cx.strokeStyle='#fff';cx.strokeRect(x*T-cam[0]-5.5,y*T-cam[1]-3.5,11,6)}
 }
@@ -260,7 +274,7 @@ function hud(){
   $('enL').textContent=`Energy ${Math.round(S.energy)}/${Math.round(maxE())}`;$('grL').textContent='Grades';
   $('date').textContent=DOW[dow()]+', '+dateOf(S.day);$('clock').textContent=clock(S.min)+(innerWidth<360?'':', year '+S.n+', week '+(week()+1));
   const bar=(id,v)=>{$(id).style.width=clamp(v,0,100)+'%';$(id).className=v<25?'low':''};bar('en',100*S.energy/maxE());bar('we',S.welcome);bar('gr',S.grades);$('gradeL').hidden=S.role!=='student';$('cash').textContent=money(S.cash);$('cash').className=S.cash<500?'low':'';
-  $('count').textContent=Math.round(reached()+(S.n>1?S.team:0)).toLocaleString()+' reached';const z=M().zoneAt(S.x,S.y);$('place').textContent=S.map==='out'?z?.k==='fair'?z.name:'Campus green':z?z.name:M().name;
+  $('count').textContent=Math.round(reached()+(S.n>1?S.team:0)).toLocaleString()+' reached';const z=M().zoneAt(S.x,S.y);$('place').textContent=outside()?z?.k==='fair'?z.name:WD.placeAt(S.x|0,S.y|0):z?z.name:M().name;
   const due=S.contacts.filter(id=>S.st[id].due&&!S.st[id].missed).length;$('dueN').hidden=!due;$('dueN').textContent=due;
   if(mode!=='play')return;$('hint').textContent=dots(hint());document.body.style.setProperty('--hint',$('hint').offsetHeight+'px');
   const st=studyHere(),p=nearPerson(),i=nearInter(),o=[];
@@ -282,7 +296,7 @@ function hint(){
   if(S.cash<400)return S.role==='staff'?'The campus budget is low. Set up a fund appointment from home.':'The campus budget is low. Once you register, ask student government for funding.';
   if(S.reg==='approved'&&!S.permit)return'You are registered. Ask the student activities desk, on Armstrong\'s second floor, for permission to go door-to-door.';
   if(S.since>=6)return'You have gone '+S.since+' days without rest. Plan a Sabbath at home, before you start a day.';
-  const ce=evNext();if(ce&&S.stats.conv)return(S.min>=17*60||ce.from<17?'':'Tonight: ')+(S.min<17*60&&ce.from>=17?'':'Today: ')+ce.t+', '+evWhen(ce)+'.'+(ce.at==='field'&&S.map==='out'?' Take the brick path east, past Jane\'s house.':'');
+  const ce=evNext();if(ce&&S.stats.conv)return(S.min>=17*60||ce.from<17?'':'Tonight: ')+(S.min<17*60&&ce.from>=17?'':'Today: ')+ce.t+', '+evWhen(ce)+'.'+(ce.at==='field'&&S.map==='out'?' Cook Field is east of here, past Jane\'s house and across Patterson Avenue.':'');
   if(!S.stats.conv&&isQuad())return'Talk to anybody you meet, or take the campus bus to the green. Jane is in the Shade Family Room at Armstrong.';
   if(!S.stats.conv)return S.role==='staff'?'Walk to Armstrong Student Center, up the brick path. Jane is in the Shade Family Room, and she can teach you a lot.':'Say hello to somebody on your own floor. Tap a student, or walk up to them.';
   if(S.surveyDay!==week()&&S.stats.conv>2&&week()<7&&S.day%7<4&&S.min<17*60)return'You have not run this week\'s dining hall survey. The table is in the Armstrong atrium.';
@@ -300,7 +314,7 @@ const beep=(...f)=>Snd.seq(f.map(q=>69+12*Math.log2(q/440)),.09,.2,'pluck');
 let sndT=0,saidWas='',mvWas=0;
 function scene(){if(mode==='title'||!S||back==='title')return{place:'title',h:18.3,wk:2,mode:'play'};if(S.Y)return{place:'year',season:S.Y.t<14?'fall':S.Y.t<20?'winter':'spring',h:14,wk:week(),mode:'play'};
   const m=M(),near=(x,y)=>Math.hypot(S.x-x,S.y-y),mv=walkT>0&&walkT!==mvWas;mvWas=walkT;
-  return{place:inHall()?'dorm':isQuad()||S.map==='ath'?'out':isAsc(S.map)?'asc':S.map,h:S.min/60,wk:week(),mode,crowd:people.length,fair:S.map==='out'&&fairOn()&&S.min>=NOON&&S.y<28,fest:S.map==='field'&&festOn()&&S.min>=NOON,fire:S.map==='asc'?near(65,54):99,diner:S.map==='asc2'?near(12,33):S.map==='asc'?Math.min(near(8,36),near(25,13),near(28,28)):99,moving:mode==='play'&&mv,surf:m.surf?m.surf(S.x|0,S.y|0):'tile',talk:C&&{tr:C.tr,part:C.part}}}
+  return{place:inHall()?'dorm':isQuad()||S.map==='ath'?'out':isAsc(S.map)?'asc':S.map,h:S.min/60,wk:week(),mode,crowd:people.length,fair:S.map==='out'&&fairOn()&&S.min>=NOON&&S.y-WD.o('out')[1]<28,fest:S.map==='field'&&festOn()&&S.min>=NOON,fire:S.map==='asc'?near(65,54):99,diner:S.map==='asc2'?near(12,33):S.map==='asc'?Math.min(near(8,36),near(25,13),near(28,28)):99,moving:mode==='play'&&mv,surf:m.surf?m.surf(S.x|0,S.y|0):'tile',talk:C&&{tr:C.tr,part:C.part}}}
 function hear(dt){if((sndT+=dt)<.09)return;sndT=0;Snd.update(scene());if(C&&C.said!==saidWas){saidWas=C.said;Snd.voice(C.s.id,C.said,C.cue)}else if(!C)saidWas=''}
 
 /* ---------- panels ---------- */
@@ -326,7 +340,7 @@ function placesHTML(){const met={},got={};for(const id in S.st){const d=S.st[id]
   const inQ=QK.filter(k=>!QUADS[k].off),row=a=>bar(AREAS[a][0]+(met[a]>(got[a]||0)?` <small>met ${met[a]}</small>`:''),got[a]||0,AREAS[a][2]),L=Object.keys(met).sort((a,b)=>(got[b]||0)-(got[a]||0)||met[b]-met[a]),R=AREAS.map((_,i)=>i).filter(i=>AREAS[i][1]===0&&!met[i]).sort((a,b)=>AREAS[a][0]<AREAS[b][0]?-1:1);
   return'<h3>The whole campus</h3>'+bar('All of campus',reached()+Math.round(S.team),CFG.CAMPUS,1)+bar('You and your students',reached(),CFG.CAMPUS)+bar(S.n>1?'Your team and leaders':'Jane, Ian and Andrew',Math.round(S.team),CFG.CAMPUS)
    +'<h3>Where you know people</h3>'+(L.map(row).join('')||'<p>Nobody yet. Once you talk with somebody, the place they live shows up here.</p>')+(R.length?`<details><summary>${L.length?'The other':'All'} ${R.length} halls</summary>${inQ.map(k=>{const q=R.filter(a=>quadOf(a)===k);return q.length?`<h3>${QUADS[k].n}</h3>`+q.map(row).join(''):''}).join('')}</details>`:'')}
-function showPlaces(){panel(head('Places')+placesHTML()+`<p><small>A student counts once each school year, in the place they live, after hearing all four parts of the gospel with a chance to respond.</small></p><p><small>The long goal is ${CFG.WIN*100}% of campus by the end of one school year. You cannot lose. If a year ends short, the count resets in August and you go again with the leaders you raised up. Other ministries can carry up to ${CFG.PARTNER_MAX*100}% of the count.</small></p>`)}
+function showPlaces(){panel(head('Places')+btns(['cmap','Campus map','go'])+placesHTML()+`<p><small>A student counts once each school year, in the place they live, after hearing all four parts of the gospel with a chance to respond.</small></p><p><small>The long goal is ${CFG.WIN*100}% of campus by the end of one school year. You cannot lose. If a year ends short, the count resets in August and you go again with the leaders you raised up. Other ministries can carry up to ${CFG.PARTNER_MAX*100}% of the count.</small></p>`)}
 const studyPlace=t=>t.spot==='asc'?'the Shade Family Room':'the '+placeName(t.spot);
 function goalsList(){const old=S.len>=42,g=old?CFG.GOALS_OLD:CFG.GOALS[S.n>1?'later':'first'],f=followPct(),mine=S.contacts.filter(id=>S.st[id].lead===1),asked=mine.filter(id=>S.st[id].asked).length,fresh=members().filter(id=>!S.st[id].lead).length;return[
   [`Reach ${g.reach} students yourself`,reached()+' of '+g.reach,reached()>=g.reach],...(S.n>1?[]:[[g.studies>1?`Lead ${g.studies} studies`:'Start a study',S.studies.length+' of '+g.studies,S.studies.length>=g.studies]]),[S.n>1?`Bring ${g.members} new students into studies`:`Have ${g.members} students in studies`,fresh+' of '+g.members,fresh>=g.members],...(mine.length?[['Meet with each leader who came back',asked+' of '+mine.length,asked>=mine.length]]:[]),...(g.train?[[g.train>1?`Train ${g.train} students to share`:'Take a student sharing three times',old||sharers().length?sharers().length+' of '+g.train:Math.max(0,...members().map(id=>S.st[id].train||0))+' of 3',sharers().length>=g.train]]:[]),[`Follow up ${g.follow}% within 48 hours`,f==null?'none due yet':f+'%',f!=null&&f>=g.follow],...(S.n>1?[]:[old?['Submit the registration',S.reg?S.reg:'not yet',!!S.reg]:['Find a faculty advisor',S.adv>=2?'Professor Hale':S.adv+' of 2 meetings',S.adv>=2]])]}
@@ -359,9 +373,12 @@ function makeContact(id,kind){const s=STU[id],d=D(id);d.kind=kind;d.c=kind==='la
 
 /* ---------- places you can use ---------- */
 const areaGot=a=>STU.reduce((n,s)=>n+(s.area===a&&S.st[s.id]?.r!=null?1:0),0),year2=a=>{const n=areaGot(a);return n?`, and ${n} ${n===1?'has':'have'} heard the gospel from you or a student you trained`:''};
-const quadNote=k=>{const q=QUADS[k],n=q&&q.a.reduce((n,a)=>n+AREAS[a][2],0).toLocaleString()+' students',nm=a=>AREAS[a][0].replace(/ Hall$/,'');return k==='ath'?'Yager Stadium, Millett Hall and the teams':k==='out'?'Armstrong, King Library, Jane\'s house':k==='field'?'The big lawn in the middle of it all':
-  !q.off?`<b>${q.a.map(nm).sort().join(', ')}</b><br>${q.v==='goggin'?'Goggin Ice Center, ':q.v==='rec'?'The Rec Center, ':''}${n}`:q.food?`<b>${q.food.map(f=>FOODS[f][0]).join(', ')}</b><br>Level 27, The Annex, Hawks Landing, The Commons, The Verge and the Mile Square streets, ${n}`:`${q.a.length} chapter houses, ${n}`},quadName=a=>{const k=quadOf(a);return k==='out'?'':QUADS[k].n};
-function busPanel(){const L=['out',...QK.filter(k=>!QUADS[k].off),'qM','qG','field','ath'];panel(head('Campus bus')+`<p>Free with a student ID. A ride takes about 8 minutes.</p><div class="opts bus">${L.map(k=>`<button class="wide" data-a="ride" data-id="${k}" ${k===S.map?'disabled':''}>${mapName(k)}${k===S.map?' (you are here)':''}<small>${quadNote(k)}</small></button>`).join('')}</div>`)}
+const AREA_SAY={qM:'Uptown apartments, and South Main and South College near Walnut and Collins',qT:'South Main Street, South College Avenue, South Campus Avenue',qP:'Hawks Landing, The Verge, The Commons, Oxford West, Talawanda Grove, and Church, Withrow and Sycamore streets',qL:'Level 27, The Annex, Miami Preserve'};
+const quadNote=k=>{const q=QUADS[k],n=q&&q.a.reduce((n,a)=>n+AREAS[a][2],0).toLocaleString()+' students',nm=a=>AREAS[a][0].replace(/ Hall$/,'');return k==='ath'?'Yager Stadium, Millett Hall and the teams':k==='out'?'Armstrong, King Library, Jane\'s house':k==='field'?'The big lawn across Patterson Avenue':
+  !q.off?`<b>${q.a.map(nm).sort().join(', ')}</b><br>${q.v==='goggin'?'Goggin Ice Center, ':q.v==='rec'?'The Rec Center, ':''}${n}`:AREA_SAY[k]?`${q.food?`<b>${q.food.map(f=>FOODS[f][0]).join(', ')}</b><br>`:''}${AREA_SAY[k]}, ${n}`:`${q.a.length} chapter houses, west of Tallawanda Road, ${n}`},quadName=a=>{const k=quadOf(a);return k==='out'?'':QUADS[k].n};
+const mapPic='<canvas id="cmap" width="720" height="760" role="img" aria-label="A map of campus. A red dot shows where you are."></canvas>';
+function busPanel(){const L=['out',...QK.filter(k=>!QUADS[k].off),'qM','qT','qG','qP','qL','field','ath'];panel(head('Campus bus')+`<p>Free with a student ID. A ride takes about 8 minutes, and you can always walk.</p>${btns(['cmap','See the campus map'])}<div class="opts bus">${L.map(k=>`<button class="wide" data-a="ride" data-id="${k}" ${k===S.map?'disabled':''}>${mapName(k)}${k===S.map?' (you are here)':''}<small>${quadNote(k)}</small></button>`).join('')}</div>`)}
+function mapPanel(){panel(head('Campus map')+`<p>${outside()?'The red dot is you. You':'You'} can walk to any of it, or take the bus from any stop.</p>`+mapPic);const o=outside(),i=inHall()&&quadOf(HA[hallNo(S.map)]),b=i&&i!=='out'&&quadPlan(i).B.find(b=>b.a===HA[hallNo(S.map)]);campusMap($('cmap'),o?S.x:b?WD.o(i)[0]+b.dx:isAsc(S.map)?WD.o('out')[0]+37:null,o?S.y:b?WD.o(i)[1]+b.dy:WD.o('out')[1]+10)}
 /* A varsity team opens up once you disciple somebody on it. */
 const teamKey=t=>S.contacts.find(id=>STU[id].tm===t&&(S.st[id].c==='study'||S.st[id].sh||S.st[id].lead)),teamPast=t=>{const q=S.mv?.T?.[t];return q&&q.st>0?q:null};
 function teamPanel(v){panel(head(cap(VENUES[v][0]))+`<p>${VENUES[v][1]}</p>`+teamAt(v).map(t=>{const[n,k]=TEAMS[t],key=teamKey(t),old=key==null&&teamPast(t),know=S.contacts.find(id=>STU[id].tm===t),got=STU.reduce((q,s)=>q+(s.tm===t&&S.st[s.id]?.r!=null?1:0),0),who=key!=null?STU[key].name:old?old.nm:'';
@@ -549,7 +566,7 @@ function intro(){const st=stage(S.n),L=S.contacts.filter(id=>S.st[id].lead===1).
   panel(`<h2>Year ${S.n}: ${st.t}</h2><p><b>Monday, ${year.monday(S.n,0)}.</b> ${st.text}</p>${was?`${S.mv?.grads?.length?`<p>${S.mv.grads.slice(0,3).join(', ')} graduated in May and ${S.mv.grads.length>1?'are':'is'} doing this somewhere else now.</p>`:''}<p>Last year ${was.p.toFixed(1)}% of campus heard the gospel. This August the count is back to zero, and you have ${Math.round(Move.people(S.mv)).toLocaleString()} people with you.</p>`:''}${L.length?`<p>${L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]+' are':L[0]+' is'} back and ready to lead. Find ${L.length>1?'them':'them'} in Armstrong, and ask what they could take on.</p>`:'<p>Nobody has been sharing long enough to lead others yet. This is the year to raise somebody up.</p>'}${S.role==='student'?`<p>${(h=>S.cls===2?'You asked to live in '+h+' again, and the hall director laughed and said yes.':'You are in '+h+' again. The freshmen think you work here.')(HN[myHall()].replace(/ Hall$/,''))}</p>`:''}${janeSays(st.jane)}<p><b>This year:</b> ${st.goal}</p><h3>Your first three weeks</h3>${goalsHTML()}${btns(['close','Start the day','go'])}`,1);hud()}
 
 /* ---------- title and setup ---------- */
-function titleButtons(){$('titleBtns').innerHTML=best?`<button class="go" data-a="cont">Continue year ${best.n||1}, ${best.Y?.phase==='end'||best.Y?.done?'May':'week '+(best.Y?Math.min(best.Y.t+1,28):best.over?(best.len||56)/7+1:(best.day/7|0)+1)}</button><button data-a="setup">New game</button>`:'<button class="go" data-a="setup">Start</button>';$('titleBtns').innerHTML+='<button data-a="sound">Sound</button><button data-a="code">Save code</button><p id="dev"><span id="devNow"></span> <button data-a="device">Change</button></p>'+`<p id="keep">${keepLine()}</p>`;layout()}
+function titleButtons(){$('titleBtns').innerHTML=best?`<button class="go" data-a="cont">Continue year ${best.n||1}, ${best.Y?.phase==='end'||best.Y?.done?'May':'week '+(best.Y?Math.min(best.Y.t+1,28):best.over?(best.len||56)/7+1:(best.day/7|0)+1)}</button><button data-a="setup">New game</button>`:'<button class="go" data-a="setup">Start</button>';$('titleBtns').innerHTML+='<button data-a="sound">Sound</button><button data-a="code">Save code</button><p id="dev"><span id="devNow"></span> <button data-a="device">Change</button></p>'+`<p id="keep">${keepLine()}</p><p id="upd">Game last updated ${UPDATED}</p>`;layout()}
 let nr='staff',nm='',major=2,house=3;const nlook=[1,1,0,2,0],PARTSL=[["Skin",SKIN.map(c=>c[0])],["Hair color",HAIR],["Hair style",["Short","Long","Curly","Cap","Bun","Bun, glasses"]],["Top",TOPS],["Pants",PANTS]];
 const homeVal=()=>{const v=$('phome').value;return v[0]==='h'?v:+v};
 function keep(){if($('pname')){nm=$('pname').value;major=+$('pmajor').value;if($('phome'))house=homeVal()}}
@@ -591,8 +608,9 @@ function skipPanel(){const o=[],b=(t,l,a,id)=>`<button class="wide" data-a="${a}
   panel(head('Skip ahead')+`<p>It is ${clock(S.min)}. You get a little energy back while you wait.</p><div class="opts">${o.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}<button class="wide" data-a="askSleep">Go home for the night</button></div>`)}
 /* Wait until it opens if you have to, and walk straight there. */
 function goTo(k){const st=k==='study'&&S.studies.find(t=>t.dow===dow()&&t.done!==S.day),e=k.startsWith('ev')&&evs().find(e=>'ev'+e.d===k);if(k==='study'?!st:k!=='dinner'&&!e)return closePanel();
-  const from=st?18.5*60:e?e.from*60:17.5*60,g=Math.max(0,from-S.min),map=st?st.spot:!e||e.at==='dial'||e.at==='fair'?'out':e.at==='field'?'field':e.at==='pav'?'asc3':'asc';closePanel();if(g)spend(g,-g/20);if(S.map!==map){Snd.play('door');if(rooms[S.map])rooms[S.map].people=people;S.map=map;stamp=''}
-  const m=M(),i=!st&&m.inter.find(q=>q.type===(e?e.at:'jhouse')),z=st&&(m.zones.find(z=>z.k===(map==='asc'?'shade':'L'))||m.zones[0]),x=i?i.x+(i.w/2|0):z.x+(z.w/2|0),y=i?i.y+i.h:z.y+(z.h/2|0);let b=[x,y],bd=1e9;for(let v=-4;v<=4;v++)for(let u=-4;u<=4;u++)if(!m.isSolid(x+u,y+v)&&!m.doors.some(d=>x+u>=d.x&&x+u<d.x+d.w&&y+v>=d.y&&y+v<d.y+d.h)&&u*u+v*v<bd){bd=u*u+v*v;b=[x+u,y+v]}
+  const from=st?18.5*60:e?e.from*60:17.5*60,g=Math.max(0,from-S.min),map=st?st.spot:!e||e.at==='dial'||e.at==='fair'?'out':e.at==='field'?'field':e.at==='pav'?'asc3':'asc';closePanel();if(g)spend(g,-g/20);if(S.map!==map){Snd.play('door');parkAll();S.map=map}
+  if(isOut(map)){const r=WD.RC[map];S.x=r[0]+r[2]/2;S.y=r[1]+r[3]/2;look()}
+  const m=M(),i=!st&&m.inter.find(q=>q.type===(e?e.at:'jhouse')&&(!q.rg||q.rg===map)),z=st&&(m.zones.find(z=>z.k===(map==='asc'?'shade':'L'))||m.zones[0]),x=i?i.x+(i.w/2|0):z.x+(z.w/2|0),y=i?i.y+i.h:z.y+(z.h/2|0);let b=[x,y],bd=1e9;for(let v=-4;v<=4;v++)for(let u=-4;u<=4;u++)if(!m.isSolid(x+u,y+v)&&!m.doors.some(d=>x+u>=d.x&&x+u<d.x+d.w&&y+v>=d.y&&y+v<d.y+d.h)&&u*u+v*v<bd){bd=u*u+v*v;b=[x+u,y+v]}
   S.x=b[0]+.5;S.y=b[1]+.8;path=[];goal=null;if(comp){comp.x=S.x;comp.y=S.y}populate(true);save();if(st)leadStudy(st);else use(i);hud()}
 function morning(){
   for(const d of S.later.slice())if(d<=S.day){S.later.splice(S.later.indexOf(d),1);const p=STU.filter(s=>{const x=S.st[s.id];return x&&!S.contacts.includes(s.id)&&!x.by&&(x.r!=null||x.cool)});if(p.length){const s=pick(p),x=S.st[s.id];x.cool=0;x.gr=1;makeContact(s.id,x.r!=null?'interest':'warm');toast(s.name+' texted out of nowhere: "Can we talk?"','good')}}
@@ -624,9 +642,16 @@ function fixPlaces(){for(const id in S.st){const d=S.st[id],s=STU[id];if(!d.door
   for(const id of S.contacts){const d=S.st[id];if(d?.spot==='asc'&&d.z==='diner')d.spot='asc2'}
   const used=new Set;for(const id in S.st){const d=S.st[id],s=STU[id];if(!d.door||!s||s.home<0)continue;const L=hallDoors(ETH,d.door[0]),ok=L.some(k=>k.x===d.door[1]&&k.y===d.door[2]&&houseSide(k)===s.home%2);
     if(!ok){const o=L.filter(k=>houseSide(k)===s.home%2&&!used.has(d.door[0]+'.'+k.k)&&!(S.role==='student'&&s.home===S.house&&k.k===myK().k)),k=o[s.seat%o.length];d.door=[d.door[0],k.x,k.y];d.room=d.door[0]*100+k.k+1}const k=hallDoors(ETH,d.door[0]).find(k=>k.x===d.door[1]&&k.y===d.door[2]);used.add(d.door[0]+'.'+k.k)}
-  if(!S.Y&&!S.over&&inHall()&&!canStand(S.x,S.y)){const[x,y]=hallSpawn(hallNo(S.map),floorNo(S.map));S.x=x+1;S.y=y+.8}else if(!S.Y&&!S.over&&isAsc(S.map)&&(!S.asc3||!canStand(S.x,S.y))){S.x=ASC_AT.in[0]+.5;S.y=ASC_AT.in[1]+.8}else if(!S.Y&&!S.over&&!canStand(S.x,S.y))place();S.asc3=1}
+  if(!S.Y&&!S.over&&inHall()&&!canStand(S.x,S.y)){const[x,y]=hallSpawn(hallNo(S.map),floorNo(S.map));S.x=x+1;S.y=y+.8}else if(!S.Y&&!S.over&&isAsc(S.map)&&(!S.asc3||!canStand(S.x,S.y))){S.x=ASC_AT.in[0]+.5;S.y=ASC_AT.in[1]+.8}else if(!S.Y&&!S.over&&outside()){if(!S.gw){const o=WD.o(S.map);S.x+=o[0];S.y+=o[1]}if(!canStand(S.x,S.y))nudge()}S.asc3=1;S.gw=1}
+/* The ground moved under an old save: step to the nearest open spot. */
+function nudge(){let b=null,bd=1e9;for(let v=-12;v<=12;v++)for(let u=-12;u<=12;u++){const x=(S.x|0)+u+.5,y=(S.y|0)+v+.8,d=u*u+v*v;if(d<bd&&canStand(x,y)){bd=d;b=[x,y]}}if(b)[S.x,S.y]=b;else place()}
+/* Nobody lives in Wells Hall now. Whoever did, or met there, or slept there, has a new place. */
+function leaveWells(){const h=hallAt(WELLS),inW=k=>typeof k==='string'&&k[0]==='h'&&hallNo(k)===h;for(const y of[S.Y,S.mv])if(y){if(y.a?.[WELLS]){const v=y.a[WELLS];y.a[WELLS]=0;Move.spread(y,0,v)}for(const c of[y.me,...(y.crew||[])])if(c?.ad&&+c.ad[0]===WELLS){const b=areaOf('Bishop Hall');c.ad=[b,c.ad[1]?Math.min(c.ad[1],PLANS_H['Bishop Hall'].n):0]}}
+  if(S.dorm===h){S.dorm=HI('Bishop Hall');if(inW(S.map)&&!S.Y&&!S.over)place();setTimeout(()=>toast('Wells Hall is not a dorm any more. Your room is in Bishop Hall now.'),900)}else if(inW(S.map)&&!S.Y&&!S.over)place();
+  for(const t of S.studies||[])if(inW(t.spot))t.spot='asc';
+  for(const id in S.st){const d=S.st[id],s=STU[id];if(!s)continue;if(d.door&&d.door[3]===h){const q=homeOf(s);if(!q)d.door=null;else{d.door=[q.f,q.d.x,q.d.y,q.h];d.room=q.f*100+q.d.k+1}}if(inW(d.spot))d.spot=mapOf(s)||'asc',d.z=mapOf(s)?'L':'shade'}}
 function resume(j){S=Object.assign({n:1,ret:[],years:[],cls:j.role==='student'?1:0,team:0,mate:{},heat:0,knockBan:-1,coke:-1,dinner:-1,cal:[],cash:CFG.BUDGET,permit:0,appt:-1},j);if(!S.en2){S.en2=1;S.energy*=2;S.weary*=2}if(!S.Y&&!S.over){S.len=CFG.DAYS;if(S.day>=S.len){S.over=1;S.cut=1;S.day=S.len-1}}else if(!S.len)S.len=56; // a game from when the opening was longer goes straight on to planning
-  growAreas(S.Y);growAreas(S.mv);enroll(S.n,S.ret,!S.nv,S.nv>1,S.nv>2);fixPlaces();$('title').hidden=true;$('veil').hidden=true;mode='play';back=null;clearCrowd();setComp();if(S.Y)year.show();else if(S.over)ending();else populate();hud()}
+  growAreas(S.Y);growAreas(S.mv);enroll(S.n,S.ret,!S.nv,S.nv>1,S.nv>2);$('title').hidden=true;$('veil').hidden=true;mode='play';back=null;leaveWells();fixPlaces();clearCrowd();setComp();if(S.Y)year.show();else if(S.over)ending();else populate();hud()}
 /* The opening tour. next = what to show when it is over. */
 let tourAt=0,tourNext=null;
 function tour(i,next){tourAt=i;if(next!==undefined)tourNext=next;const p=TOUR[i],last=i===TOUR.length-1;panel(`<div class="top"><h2>${p.h}</h2><button data-a="tourEnd">${tourNext?'Skip':'Close'}</button></div>${p.b(touch())}<div class="tdots" aria-label="Page ${i+1} of ${TOUR.length}">${TOUR.map((_,k)=>`<s class="${k===i?'on':''}"></s>`).join('')}</div>${btns(...(i?[['tourBack','Back']]:[]),last?['tourEnd',tourNext?'Meet Jane':'Done','go']:['tourGo','Next','go'])}`,1)}
@@ -659,7 +684,7 @@ const A={mates,lead(b){leadDo(b.dataset.id,+b.dataset.s)},close:closePanel,skip:
   study1(){if(S.role==='staff'){S.appt=week();pay(-CFG.COST.appt)}else{S.hw=S.day;S.grades=clamp(S.grades+16,0,100)}Snd.play(S.role==='staff'?'coins':'pencil');spend(75,5);closePanel();toast(S.role==='student'?'Homework done.':'They want to help reach this campus. '+money(CFG.COST.appt)+' for the budget.','good');save()},wait(){Snd.play('coffee');spend(60,-3);closePanel();toast('An hour goes by. It is '+clock(S.min)+'.')},rest(b){Snd.play('coffee');const k=b.dataset.id,f=FOODS[k];S.rests++;if(S.eats?.d!==S.day)S.eats={d:S.day,k:[]};S.eats.k.push(k);spend(f[2],-f[3]);closePanel();toast(f[0]+' hits the spot. '+f[3]+' energy back.','good')},
   jdinner(){use({type:'jhouse',din:1})},
   ascf(b){closePanel();Snd.play('elevator');const f=+b.dataset.id,[x,y]=ASC_AT[f===1?'lift':'lift'+f];go(f===1?'asc':'asc'+f,x,y+1)},
-  floor(b){closePanel();Snd.play('elevator');const h=hallNo(S.map),f=+b.dataset.id;go(hallId(h,f),...hallSpawn(h,f))},people:showPeople,newStudy,makeStudy,focus(b){focus(b.dataset.id)},take(b){S.comp=+b.dataset.id;setComp();closePanel();toast(STU[S.comp].name+' comes with you today.','good')},
+  cmap:()=>mapPanel(),floor(b){closePanel();Snd.play('elevator');const h=hallNo(S.map),f=+b.dataset.id;go(hallId(h,f),...hallSpawn(h,f))},people:showPeople,newStudy,makeStudy,focus(b){focus(b.dataset.id)},take(b){S.comp=+b.dataset.id;setComp();closePanel();toast(STU[S.comp].name+' comes with you today.','good')},
   chap(b){curDoor={off:+b.dataset.id,x:20,y:8,s:0};A.knock()},teat(b){teamDinner(+b.dataset.id)},
   knock(){Snd.play('knock');const i=curDoor,[dx,dy]=DOORSIDE[i.s],q0={cold:1,x:i.x+dx,y:i.y+dy,dir:0,t:9,z:null,hx:0,hy:0},open=s=>S.st[s.id]?.r==null&&!S.contacts.includes(s.id)&&!(S.st[s.id]?.cool>S.day)&&S.st[s.id]?.talk!==S.day;spend(4,1);closePanel();
     if(i.off!=null){S.offK=S.day+':'+i.off;const p=STU.filter(s=>s.area===i.off&&open(s));if(!p.length||chance(.5))return toast('Nobody answers. Try somewhere else, or come back tomorrow.');const q={id:pick(p).id,...q0};people.push(q);return talk(q)}
@@ -667,7 +692,7 @@ const A={mates,lead(b){leadDo(b.dataset.id,+b.dataset.s)},close:closePanel,skip:
     // whoever really lives behind this door, or a neighbour who heard the knock
     const p=STU.filter(s=>mapOf(s)===S.map&&open(s)),own=p.filter(s=>homeOf(s).d.k===i.k),L=own.length?own:p;if(!L.length||chance(.35))return toast('Nobody answers.');const q={id:pick(L).id,...q0};people.push(q);talk(q)},
   ride(b){const k=b.dataset.id;closePanel();spend(8,0);const G=k==='out'?[43,29]:k==='field'?[3,16]:k==='ath'?[43,47]:[10,quadPlan(k).walks[0]];go(k,G[0],G[1])},
-  gift(b){S.ride=b.dataset.id;save();toast('You have a '+RIDES[S.ride][0].toLowerCase()+' now. You ride it whenever you are outside.','good');closePanel();amPanel()},
+  gift(b){S.ride=b.dataset.id;save();toast('You have a '+RIDES[S.ride][0].toLowerCase()+' now. You ride it whenever you are outside, and it is more than twice as fast as walking.','good');closePanel();amPanel()},
   coke(){Snd.event('cafe');S.coke=week();spend(60,-16);closePanel();panel(`<h2>A coke at Skyline</h2><p>${pick(COKE)}</p>${btns(['close','Thank her','go'])}`);save()},
   dinner(){Snd.event('dinner');S.dinner=S.day;spend(120,5);pay(CFG.COST.dinner);const c=S.contacts.filter(id=>S.st[id].c!=='later');c.forEach(id=>{S.st[id].bond=Math.min(5,(S.st[id].bond||0)+1)});const p=STU.filter(s=>!(s.id in S.st)),n=[];for(let i=0;i<(c.length>4?2:1);i++){const s=p.splice(Math.random()*p.length|0,1)[0];makeContact(s.id,'warm');n.push(s.name)}panel(`<h2>Friday at Jane's</h2><p>${c.length?'Everyone you invited feels a little more at home.':'You are the only guest for the first hour, and then the doorbell rings.'} ${n.join(' and ')} came with a friend and stayed to do dishes.</p>${btns(['close','Good night, Jane','go'])}`);save()},
   cover(){const id=S.contacts.filter(id=>S.st[id].due&&!S.st[id].missed).sort((a,b)=>S.st[a].due-S.st[b].due)[0],d=S.st[id];S.mate.ian=week();S.stats.due++;S.stats.ok++;d.due=0;d.c='ok';d.met=S.day;spend(10,1);closePanel();toast('Ian will meet '+STU[id].name+' today and tell you how it went.','good');save()},
@@ -708,7 +733,7 @@ function tapAt(cX,cY){const x=(cX/sc+cam[0])/T,y=(cY/sc+cam[1])/T;goal=null;
   if(p){p.go=null;p.t=9;if(near(p.x,p.y,1.7))return talk(p);if(walkTo(p.x|0,p.y|0))goal={p};return}
   const i=M().inter.find(q=>x>=q.x-.2&&x<q.x+q.w+.2&&y>=q.y-1.2&&y<q.y+q.h+.3);
   if(i){const mine=myDoor(i);if(walkTo(i.x+(i.w/2|0),i.y+i.h))goal={i:mine?{type:'home'}:i};return}
-  const m=M(),d=m.doors.find(q=>x>=q.x-1&&x<q.x+q.w+1&&y>=q.y-(m.id==='out'?3:0)&&y<q.y+q.h+1);if(d){path=bfs(d.x+(d.w/2|0),d.y)||[];return}
+  const m=M(),d=m.doors.find(q=>x>=q.x-1&&x<q.x+q.w+1&&y>=q.y-(m===WD?3:0)&&y<q.y+q.h+1);if(d){path=bfs(d.x+(d.w/2|0),d.y)||[];return}
   walkTo(Math.floor(x),Math.floor(y))}
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey){Snd.set({on:Snd.v.on?0:1});if(mode!=='panel')toast(Snd.v.on?'Sound is on.':'Sound is off.');else if($('panel').querySelector('.vol'))soundPanel();return}
   if(mode==='talk'){if(C.end&&(k==='Enter'||k===' ')){e.preventDefault();endTalk()}else if(+k>=1&&+k<=5)move(+k===C.ord.length+1||+k===5?'later':+k-1);return}
@@ -720,5 +745,5 @@ const year=Year({get S(){return S},panel,head,btns,janeSays,money,esc,clamp,pick
 size();titleButtons();window.claude?.hot?.snapshot?.(()=>{if(S&&mode!=='title')save();return{go:!!S&&mode!=='title'}});
 const boot=d=>{if(d?.go&&best)resume(best)};window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 requestAnimationFrame(frame);
-window.game={myK,homeOf,mapOf,go,use,year,get S(){return S},get C(){return C},get mode(){return mode},get people(){return people},get cam(){return cam},get sc(){return sc},get stick(){return stick},M,scene,step,hud,STU,canUp,draw,evNext,talk,remind,soon,isCold,jane,showPlaces,showPeople,kin,keys,svHall,canStand}; // for testing
+window.game={leave,populate,look,resume,myK,homeOf,mapOf,go,use,year,get S(){return S},get C(){return C},get mode(){return mode},get people(){return people},get cam(){return cam},get sc(){return sc},get stick(){return stick},M,scene,step,hud,STU,canUp,draw,evNext,talk,remind,soon,isCold,jane,showPlaces,showPeople,kin,keys,svHall,canStand}; // for testing
 }
