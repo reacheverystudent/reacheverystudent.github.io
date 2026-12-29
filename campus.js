@@ -219,8 +219,14 @@ const WD=(()=>{
     kind:(x,y)=>{plan();return KG[y*W+x]}};
   return m})();
 /* A small map of campus for finding your way. */
-function campusMap(c,x,y){const g=c.getContext('2d'),k=c.width/WD.w,r=(q,a,b,w,h)=>{g.fillStyle=q;g.fillRect(a*k,b*k,w*k,h*k)};r('#86b05c',0,0,WD.w,WD.h);for(const q of WD.WOODS)r('#4d7a40',...q);
+const mapWords=q=>q==='out'?['Armstrong']:q==='qT'?['South Main','and College']:mapName(q).split(/ (?=\S+$)/);
+/* The small map: the streets around the player, cut from one picture of the whole campus. */
+let miniBase=null;function miniMap(c,x,y){if(!miniBase){miniBase=mk(WD.w*4,WD.h*4);campusMap(miniBase,null,null,1)}const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),g=c.getContext('2d'),N=110,k=c.width/N,X=clamp(x-N/2,0,WD.w-N),Y=clamp(y-N/2,0,WD.h-N);g.imageSmoothingEnabled=true;g.drawImage(miniBase,X*4,Y*4,N*4,N*4,0,0,c.width,c.width);
+  const z=c.width/17;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.font=`700 ${z}px Figtree,sans-serif`;g.lineWidth=z/3.2;g.strokeStyle='#fff8ec';g.fillStyle='#4a1220';
+  for(const q of WD.IDS){const[a,b,w,h]=WD.RC[q],n=mapWords(q),mx=(a+w/2-X)*k,my=(b+h/2-Y)*k;if(mx<0||my<0||mx>c.width||my>c.width)continue;const hw=Math.max(...n.map(t=>g.measureText(t).width))/2+z/2,tx=clamp(mx,hw,c.width-hw),ty=clamp(my,z*1.4,c.width-z*1.4);n.forEach((t,i)=>{const v=ty+(i-(n.length-1)/2)*z*1.1;g.strokeText(t,tx,v);g.fillText(t,tx,v)})}
+  for(const[q,r]of[['#fff',c.width/28],['#c8102e',c.width/42]]){g.fillStyle=q;g.beginPath();g.arc((x-X)*k,(y-Y)*k,r,0,7);g.fill()}}
+function campusMap(c,x,y,plain){const g=c.getContext('2d'),k=c.width/WD.w,r=(q,a,b,w,h)=>{g.fillStyle=q;g.fillRect(a*k,b*k,w*k,h*k)};r('#86b05c',0,0,WD.w,WD.h);for(const q of WD.WOODS)r('#4d7a40',...q);
   for(const q of WD.IDS){const[a,b,w,h]=WD.RC[q],off=QUADS[q]?.off;r(off?'#c9b48a':q==='field'||q==='ath'?'#9ccb6c':'#b9cf8e',a,b,w,h);if(QUADS[q])for(const e of quadPlan(q).B)r(e.fd?'#e2a32e':off?'#8a6a4c':'#a3423a',a+e.x,b+e.y+1,e.w,e.h-1);else if(q==='out'){r('#7d1626',a+24,b+3,26,10);r('#a3423a',a+3,b+12,19,12);r('#8a6a4c',a+44,b+19,7,5);r('#e2a32e',a+57,b+19,8,5)}else if(q==='ath'){r('#8f949e',a+45,b+18,18,26);r('#a3423a',a+8,b+36,26,9)}}
-  for(const q of WD.ROADS)r('#6b6f79',...q.slice(0,4));g.textAlign='center';g.textBaseline='middle';const text=(t,a,b,z,col)=>{g.font=`700 ${z}px Figtree,sans-serif`;g.lineWidth=z/3.2;g.strokeStyle='#fff8ec';g.lineJoin='round';g.strokeText(t,a*k,b*k);g.fillStyle=col;g.fillText(t,a*k,b*k)};
-  for(const q of WD.IDS){const[a,b,w,h]=WD.RC[q],n=q==='out'?['Armstrong']:q==='qT'?['South Main','and College']:mapName(q).split(/ (?=\S+$)/),z=c.width/36;n.forEach((t,i)=>text(t,a+w/2,b+h/2+(i-(n.length-1)/2)*z*1.1/k,z,'#4a1220'))}
+  for(const q of WD.ROADS)r('#6b6f79',...q.slice(0,4));if(plain)return;g.textAlign='center';g.textBaseline='middle';const text=(t,a,b,z,col)=>{g.font=`700 ${z}px Figtree,sans-serif`;g.lineWidth=z/3.2;g.strokeStyle='#fff8ec';g.lineJoin='round';g.strokeText(t,a*k,b*k);g.fillStyle=col;g.fillText(t,a*k,b*k)};
+  for(const q of WD.IDS){const[a,b,w,h]=WD.RC[q],n=mapWords(q),z=c.width/36;n.forEach((t,i)=>text(t,a+w/2,b+h/2+(i-(n.length-1)/2)*z*1.1/k,z,'#4a1220'))}
   if(x!=null){g.fillStyle='#fff';g.beginPath();g.arc(x*k,y*k,c.width/60,0,7);g.fill();g.fillStyle='#c8102e';g.beginPath();g.arc(x*k,y*k,c.width/85,0,7);g.fill()}}

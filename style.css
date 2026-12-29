@@ -133,3 +133,10 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 .bus small b{font-weight:600;color:var(--ink,#2b1a24)}
 
 #titleBtns #upd{width:100%;font-size:14px;margin:0;color:#ffe3a3}#panel .opts.bus{margin-top:12px}#cmap{display:block;max-width:100%;max-height:64vh;margin:0 auto;border:3px solid var(--line,#2b1a24);image-rendering:auto}
+
+/* the small map: bottom left on a computer, under the hint on a phone */
+#mini{position:fixed;left:14px;bottom:14px;width:200px;height:200px;padding:0;border:3px solid var(--line);overflow:hidden;line-height:0}#mini canvas{display:block;width:100%;height:100%;image-rendering:auto}#mini span{display:none}#mini:active{transform:none}
+@media(max-width:940px){#mini{width:150px;height:150px}}@media(max-width:840px){body:not(.touch) #mini{bottom:176px}}
+.touch #mini{bottom:auto;left:max(8px,env(safe-area-inset-left,0px));top:calc(var(--hud,60px) + var(--hint,40px) + 14px);width:136px;height:136px}.touch:not(.small) #mini{top:calc(80px + var(--hint,40px))}
+.touch #mini.fold{width:auto;height:44px;padding:0 14px;line-height:1.2;border-width:2px}#mini.fold canvas{display:none}#mini.fold span{display:inline}
+.side #mini:not(.fold){width:106px;height:106px}
