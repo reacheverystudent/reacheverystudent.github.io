@@ -2,7 +2,7 @@
 {
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=a=>a[Math.random()*a.length|0],chance=p=>Math.random()<p;
-const KEY='reach-every-student-v2',UPDATED='December 30, 2026 at 10:47 AM';let S=null,PV=0,mode='title',db=null,docRef=null;
+const KEY='reach-every-student-v2',UPDATED='December 30, 2026 at 10:58 AM';let S=null,PV=0,mode='title',db=null,docRef=null;
 
 /* ---------- the students (the same made-up 600 every game) ---------- */
 const shuffled=(L,seed)=>{const r=rng(seed),a=L.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
