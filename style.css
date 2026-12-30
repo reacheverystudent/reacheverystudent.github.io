@@ -145,3 +145,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 .pvb,.pv #bars,.pv #bPeople,.pv #bPlaces,.pv #bStudy,.pv #bSkip,.pv #bPause,.pv #bMenu{display:none!important}.pv .pvb{display:inline-block!important}
 
 #ykey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 4px;font-size:14px}#ykey span{display:inline-flex;align-items:center;gap:6px}#ykey s{width:15px;height:15px;border:2px solid var(--line);text-decoration:none}
+
+.halls{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:6px 0 10px}.halls h4{margin:4px 0 6px;font-size:15px}.halls button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 8px;margin:0 0 4px;font-size:14px;border-width:2px;box-shadow:none;min-height:40px}.halls button span{flex:1}.halls s{width:15px;height:15px;flex:none;border:2px solid var(--line)}.halls small{display:block}
+@media(max-width:560px){.halls{gap:4px 8px}.halls button{padding:6px;gap:6px;font-size:13.5px}}
