@@ -143,3 +143,5 @@ input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-ca
 
 /* looking around from the home screen */
 .pvb,.pv #bars,.pv #bPeople,.pv #bPlaces,.pv #bStudy,.pv #bSkip,.pv #bPause,.pv #bMenu{display:none!important}.pv .pvb{display:inline-block!important}
+
+#ykey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 4px;font-size:14px}#ykey span{display:inline-flex;align-items:center;gap:6px}#ykey s{width:15px;height:15px;border:2px solid var(--line);text-decoration:none}
