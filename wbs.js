@@ -7,7 +7,7 @@ const WBS={
   send:{n:'Send',d:'Train them to reach others without you.',how:'Take students with you when you share. Hand things off early.'}};
 const wbsTag=k=>k?`<em class="wbs ${k}">${WBS[k].n}</em>`:'';
 /* What each planned moment is mostly for. The rest are just hard weeks. */
-const WBS_MOMENT={getaway:'build',friends:'win',semester:'build',survey:'win',worship:'win',trip:'send',train:'send',cultures:'win',baton:'send',dessert:'send',wilks:'win',pavilion:'send'};
+const WBS_MOMENT={getaway:'build',conf:'send',friends:'win',semester:'build',survey:'win',worship:'win',trip:'send',train:'send',cultures:'win',baton:'send',dessert:'send',wilks:'win',pavilion:'send'};
 const WBS_JOB={share:'win',map:'win',part:'win',coach:'build',train:'send'};
 /* The event you host every three weeks. What it is for decides what it is. */
 const NIGHTS={

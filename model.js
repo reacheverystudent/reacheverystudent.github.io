@@ -10,6 +10,8 @@ const MOD={
   INTEREST:.11, JOIN:[.27,.02],      // wants to keep talking; joins a study if you go back in 48 hours, or if you don't
   TRAIN:.065, TRAIN_CAP:.3, PEER:.029, // students trained per staff hour, most who can be ready in a week, trained by each leader each week
   READY:[.004,.029], LAPSE:[.006,.034], DRIFT:[.003,.03], // from no coaching to full coaching: ready sharers who begin to disciple others, sharers who stop, leaders who burn out
+  READYUP:[3,5,.1],                  // getting ready for a big event: weeks it takes, team hours a week, and how much better each week makes it
+  MEETS:3, MEET:8,                   // leaders you can meet with in a week, and the team hours each one after the first takes
   COACH:1, COACH_L:2.6,            // students cared for by a coaching hour, and by each leader
   STUDY:7, LEADS:.8, CHURN:.006, UNLED:.09,
   ACCESS:[1.1,.9,.85], OPEN:[1.35,1.35,1.3,1.25,1.2,1.15,1.1,1.1,1.05,1.05,1.05,1,.95,.75,1.15,1.15,1.1,1.05,1.05,1,1,.95,1.1,1.1,1.05,1.05,.9,.85],
@@ -19,6 +21,7 @@ const MOD={
 };
 const GROUP_N=[0,1,2].map(g=>AREAS.reduce((n,a)=>n+(a[1]===g?a[2]:0),0));
 const Move={
+  meets:y=>Array.isArray(y.cof)?y.cof:y.cof?[y.cof]:[], // saves from before kept one name
   people:y=>y.M+Move.A(y)+y.L, A:y=>y.co.reduce((n,c)=>n+c[1],0), ready:(y,at=y.wk)=>y.co.reduce((n,c)=>n+(at-c[0]>=MOD.SEMESTER?c[1]:0),0), total:y=>y.a.reduce((n,v)=>n+v,0),
   /* Take v people out of the sharers, oldest first if they have to be ready to disciple others. */
   take(y,v,ready){let left=v;for(const c of y.co){if(ready&&y.wk-c[0]<MOD.SEMESTER)continue;const q=Math.min(c[1],left);c[1]-=q;left-=q;if(left<=0)break}y.co=y.co.filter(c=>c[1]>.001);return v-left},
@@ -33,7 +36,7 @@ const Move={
     const c=(v,a,b)=>Math.max(a,Math.min(b,v)),rn=(a,b)=>lucky?a+Math.random()*(b-a):(a+b)/2,t=y.t,out={msg:[]},[pushS,pushH]=MOD.PUSH[y.push],P=MOD;
     const A0=Move.A(y),n0=y.M+A0+y.L,tired=P.STRESS.includes(t),sum=Object.values(y.plan).reduce((a,b)=>a+b,0)||1,w=k=>y.plan[k]/sum;
     const all=Move.hours(y,env.role)-(env.hands?P.HOURS[env.role]:0),mine=env.hands?0:P.HOURS[env.role]/all;
-    let hrs=all*pushH*(.12+.88*y.Es);const crash=y.crash>0;if(crash)hrs*=.5;
+    let hrs=all*pushH*(.12+.88*y.Es);const crash=y.crash>0;if(crash)hrs*=.5;hrs-=Math.min(hrs*.3,P.MEET*Math.max(0,Move.meets(y).length-1)+P.READYUP[1]*(y.prp||[]).length);
     env.cash=Math.max(0,env.cash+hrs*.04*P.RAISE*4+P.GIVE*(y.alum||0)-P.WEEKLY-P.PER*n0);
     const nk=+y.ev||0,go0=nk&&env.cash>=P.NIGHT[nk],go=go0&&nk===1,fit=go0&&wbsNeed(y)[0]===NIGHTS[nk].k;y.ev=0;if(go0){env.cash-=P.NIGHT[nk];(y.nights=y.nights||[]).push(NIGHTS[nk].k);y.nights=y.nights.slice(-6);hrs-=Math.min(40,hrs*.2)*(nk>1?.5:1);y.lastEv=t;out.night=nk;out.fit=fit}
     // somebody has to lead the studies
