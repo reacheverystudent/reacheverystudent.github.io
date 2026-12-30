@@ -12,6 +12,7 @@ const MOD={
   READY:[.004,.029], LAPSE:[.006,.034], DRIFT:[.003,.03], // from no coaching to full coaching: ready sharers who begin to disciple others, sharers who stop, leaders who burn out
   FUND:[30,80,.1],                   // raising campus funds: dollars an hour at first, and the hours after which each one brings half as much, more with a bigger movement
   READYUP:[3,5,.1],                  // getting ready for a big event: weeks it takes, team hours a week, and how much better each week makes it
+  VISIT:5,                           // team hours a week for the athletic team you give your time to
   MEETS:3, MEET:8,                   // leaders you can meet with in a week, and the team hours each one after the first takes
   COACH:1, COACH_L:2.6,            // students cared for by a coaching hour, and by each leader
   STUDY:7, LEADS:.8, CHURN:.006, UNLED:.09,
@@ -37,7 +38,7 @@ const Move={
     const c=(v,a,b)=>Math.max(a,Math.min(b,v)),rn=(a,b)=>lucky?a+Math.random()*(b-a):(a+b)/2,t=y.t,out={msg:[]},[pushS,pushH]=MOD.PUSH[y.push],P=MOD;
     const A0=Move.A(y),n0=y.M+A0+y.L,tired=P.STRESS.includes(t),sum=Object.values(y.plan).reduce((a,b)=>a+b,0)||1,w=k=>(y.plan[k]||0)/sum;
     const all=Move.hours(y,env.role)-(env.hands?P.HOURS[env.role]:0),mine=env.hands?0:P.HOURS[env.role]/all;
-    let hrs=all*pushH*(.12+.88*y.Es);const crash=y.crash>0;if(crash)hrs*=.5;hrs-=Math.min(hrs*.3,P.MEET*Math.max(0,Move.meets(y).length-1)+P.READYUP[1]*(y.prp||[]).length);
+    let hrs=all*pushH*(.12+.88*y.Es);const crash=y.crash>0;if(crash)hrs*=.5;hrs-=Math.min(hrs*.3,P.MEET*Math.max(0,Move.meets(y).length-1)+P.READYUP[1]*(y.prp||[]).length+(y.tv!=null?P.VISIT:0));
     env.cash=Math.max(0,env.cash+hrs*.04*P.RAISE*4+P.GIVE*(y.alum||0)-P.WEEKLY-P.PER*n0);
     const nk=+y.ev||0,go0=nk&&env.cash>=P.NIGHT[nk],go=go0&&nk===1,fit=go0&&wbsNeed(y)[0]===NIGHTS[nk].k;y.ev=0;if(go0){env.cash-=P.NIGHT[nk];(y.nights=y.nights||[]).push(NIGHTS[nk].k);y.nights=y.nights.slice(-6);hrs-=Math.min(40,hrs*.2)*(nk>1?.5:1);y.lastEv=t;out.night=nk;out.fit=fit}
     // somebody has to lead the studies
