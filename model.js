@@ -78,7 +78,7 @@ const Move={
     // Prayer: something may happen. The player is never told which, when or why.
     const pp=.02+.42*(1-Math.exp(-h.pray*good('pray')/12)),hit=(k,z)=>{if(k===0){const q=y.open>0;y.open+=2+2*z;if(!q)out.msg.push("Something is different on campus. People keep starting the conversation before you do.")}
       else if(k===1){y.Et=Math.min(1,y.Et+.3*z);y.Es=Math.min(1,y.Es+.35*z);out.msg.push("Everybody came in worn out on Sunday and left lighter. Nobody can say why.")}
-      else if(k===2){const q=(1.5+.1*n0)*z;y.M+=q;if(q>=1)out.msg.push(`${Math.round(q)} ${Math.round(q)===1?'person':'people'} nobody had invited walked into studies this week.`)}
+      else if(k===2){const q=(1.5+.1*n0)*z;y.M+=q;out.walk=q;if(q>=1)out.msg.push(`${Math.round(q)} ${Math.round(q)===1?'person':'people'} nobody had invited walked into studies this week.`)}
       else if(k===3){const q=Move.take(y,Move.ready(y)*Math.min(.4,.18*z),1);y.L+=q;if(q>.4)out.msg.push("Somebody you were not watching stood up and started discipling a freshman.")}};
     if(lucky){if(Math.random()<pp)hit(Math.random()*5|0,Math.min(3,.3-Math.log(1-Math.random())))}else{const e=pp/5;y.M+=(1.5+.1*n0)*e*1.25;y.Et=Math.min(1,y.Et+.3*e*1.2);y.Es=Math.min(1,y.Es+.35*e*1.2);const q=Move.take(y,Move.ready(y)*.2*e,1);y.L+=q;y.open=y.open>0?y.open:0;y.rep=Math.min(1,y.rep);y.M+=y.want*.02*pp*5}
     if(lucky){if(door&&Math.random()<.12*door*door){y.hall*=.6;out.msg.push("An RA asked your people to stop knocking on every door. The halls will be cooler for a while.")}
@@ -87,5 +87,7 @@ const Move={
     return Object.assign(out,{tot,join,tr,pr,lost,cold,cov,cc,fast,inter:y.want,led:y.L})},
   /* May to August: seniors leave, some of them join staff, most of the rest come back, and the count starts over. */
   summer(y){const L=y.L,k=MOD.KEEP*Math.min(1.06,y.keep||1),f=(1-MOD.SENIORS)*k,back={...y};back.alum=(y.alum||0)+(L+Move.A(y))*MOD.SENIORS;back.interns=Math.min(MOD.INTERNS,Math.floor(L/MOD.PER_INTERN));
-    Object.assign(back,{n:y.n+1,t:0,wk:y.wk,M:y.M*f*.8,L:y.L*f,co:y.co.map(c=>[c[0],c[1]*f]),Es:Math.max(.85,Math.min(1,y.Es+.5)),Et:Math.max(.85,Math.min(1,y.Et+.5)),rep:y.rep+(1-y.rep)*.6,own:y.own*.7,trust:y.trust*.8,part:0,open:0,crash:0,want:0,hall:1,ev:0,lastEv:0,a:AREAS.map(()=>0),h:[],use:{},from:{staff:0,students:0,events:0,others:0},keep:1,start:0});return back}
+    Object.assign(back,{n:y.n+1,t:0,wk:y.wk,M:y.M*f*.8,L:y.L*f,co:y.co.map(c=>[c[0],c[1]*f]),Es:Math.max(.85,Math.min(1,y.Es+.5)),Et:Math.max(.85,Math.min(1,y.Et+.5)),rep:y.rep+(1-y.rep)*.6,own:y.own*.7,trust:y.trust*.8,part:0,open:0,crash:0,want:0,hall:1,ev:0,lastEv:0,a:AREAS.map(()=>0),h:[],use:{},from:{staff:0,students:0,events:0,others:0},keep:1,start:0,jc:0});return Move.leaders(back)},
+  /* The count starts over every August. The only ones already counted are the students who came back and disciple others: they know the gospel and share it. */
+  leaders(y){y.lead0=Math.round(y.L);[.35,.18,.47].forEach((q,g)=>Move.spread(y,g,y.lead0*q));return y}
 };
