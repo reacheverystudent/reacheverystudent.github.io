@@ -10,6 +10,7 @@ const MOD={
   INTEREST:.11, JOIN:[.27,.02],      // wants to keep talking; joins a study if you go back in 48 hours, or if you don't
   TRAIN:.065, TRAIN_CAP:.3, PEER:.029, // students trained per staff hour, most who can be ready in a week, trained by each leader each week
   READY:[.004,.029], LAPSE:[.006,.034], DRIFT:[.003,.03], // from no coaching to full coaching: ready sharers who begin to disciple others, sharers who stop, leaders who burn out
+  FUND:[30,80,.1],                   // raising campus funds: dollars an hour at first, and the hours after which each one brings half as much, more with a bigger movement
   READYUP:[3,5,.1],                  // getting ready for a big event: weeks it takes, team hours a week, and how much better each week makes it
   MEETS:3, MEET:8,                   // leaders you can meet with in a week, and the team hours each one after the first takes
   COACH:1, COACH_L:2.6,            // students cared for by a coaching hour, and by each leader
@@ -34,7 +35,7 @@ const Move={
      With lucky=false everything takes its average value, which is how Jane looks ahead. */
   week(y,env,lucky=true){
     const c=(v,a,b)=>Math.max(a,Math.min(b,v)),rn=(a,b)=>lucky?a+Math.random()*(b-a):(a+b)/2,t=y.t,out={msg:[]},[pushS,pushH]=MOD.PUSH[y.push],P=MOD;
-    const A0=Move.A(y),n0=y.M+A0+y.L,tired=P.STRESS.includes(t),sum=Object.values(y.plan).reduce((a,b)=>a+b,0)||1,w=k=>y.plan[k]/sum;
+    const A0=Move.A(y),n0=y.M+A0+y.L,tired=P.STRESS.includes(t),sum=Object.values(y.plan).reduce((a,b)=>a+b,0)||1,w=k=>(y.plan[k]||0)/sum;
     const all=Move.hours(y,env.role)-(env.hands?P.HOURS[env.role]:0),mine=env.hands?0:P.HOURS[env.role]/all;
     let hrs=all*pushH*(.12+.88*y.Es);const crash=y.crash>0;if(crash)hrs*=.5;hrs-=Math.min(hrs*.3,P.MEET*Math.max(0,Move.meets(y).length-1)+P.READYUP[1]*(y.prp||[]).length);
     env.cash=Math.max(0,env.cash+hrs*.04*P.RAISE*4+P.GIVE*(y.alum||0)-P.WEEKLY-P.PER*n0);
@@ -44,7 +45,7 @@ const Move={
     // follow-up comes out of the week before anything else, for last week's conversations
     const F=P.FOLLOW[y.follow],want=(y.want||0),cap=y.L*1.5*y.Et+hrs*.3,fast=want<.01?F:F*Math.min(1,cap/want);hrs-=Math.min(hrs*.3,Math.max(0,want*F-y.L*1.5*y.Et));
     // hours for each job. Hours nobody can use flow on: coaching to training, training to sharing.
-    const h={};for(const k of['share','train','coach','map','part','pray'])h[k]=hrs*w(k);const good=k=>SEASON[t]?.[0]===k?P.SEASON:1;
+    const h={};for(const k of['share','train','coach','map','part','pray','fund'])h[k]=hrs*w(k);out.raised=P.FUND[0]*h.fund/(1+h.fund/(P.FUND[1]+n0*P.FUND[2]));env.cash+=out.raised;const good=k=>SEASON[t]?.[0]===k?P.SEASON:1;
     const care=Math.max(0,(A0+y.L)/P.COACH*1.1-y.L*P.COACH_L/P.COACH*y.Et);if(h.coach>care){h.train+=h.coach-care;h.coach=care}
     const canTrain=y.M*P.TRAIN_CAP*(good('train')>1?1.7:1);let useT=canTrain/(P.TRAIN*good('train'));if(h.train>useT){h.share+=h.train-useT;h.train=useT}
     // who hears this week
